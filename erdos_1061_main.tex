@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=0.90in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting solutions to the divisor-sum equation in Erdos Problem 1061}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\sig}{\sigma}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\dist}{dist}
+
+\title{Counting solutions to the divisor-sum equation\\ in Erd\H{o}s Problem 1061}
+\author{Research draft}
+\date{19 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S(x)$ count ordered positive integer pairs $(a,b)$ with $a+b\le x$
+and $\sigma(a)+\sigma(b)=\sigma(a+b)$. For each fixed $R>0$, the number
+of such pairs with $\gcd(a,b)=3600$, divided by $x(\log x)^R$, tends
+to infinity. This answers Erd\H{o}s's question whether $S(x)\sim Cx$ in
+the negative. The lower bound uses Li's ruling with its denominator
+fixed at one and Bienvenu's theorem on prime patterns. In the other
+direction, simultaneous constraints on prime valuations give
+$S(x)\le x^2\exp\{-c(\log\log\log x)^{3/2}\}$ for every fixed
+$0<c<1/6$ and all sufficiently large $x$. The order of growth between
+these bounds remains open.
+\end{abstract}
+
+\section{The question and the bounds}
+Write $\sigma(n)=\sum_{d\mid n}d$ and $\N=\{1,2,\ldots\}$. Erd\H{o}s
+asked how many positive pairs satisfy
+$\sigma(a)+\sigma(b)=\sigma(a+b)$ with $a+b\le x$, and in particular
+whether their number is asymptotic to $Cx$ for some $C>0$
+\cite[B15]{Guy}, \cite{Bloom}. We count ordered pairs and denote by
+$S_{3600}(x)$ the count restricted to $\gcd(a,b)=3600$. The unrestricted count is
+\[
+ S(x)=\#\{(a,b)\in\N^2:a+b\le x,\ \sigma(a)+\sigma(b)=\sigma(a+b)\}.
+\]
+
+\begin{theorem}[Lower bound at a fixed gcd]\label{thm:lower}
+For every fixed $\kappa>0$ and all sufficiently large $x$,
+\begin{equation}\label{eq:goal}
+ S_{3600}(x)\gg_\kappa x(\log x)^{\kappa-6}.
+\end{equation}
+Consequently, for every fixed $R>0$,
+\[
+ \lim_{x\to\infty}\frac{S_{3600}(x)}{x(\log x)^R}
+ =\lim_{x\to\infty}\frac{S(x)}{x(\log x)^R}=+\infty .
+\]
+\end{theorem}
+
+\begin{theorem}[Upper bound for all pairs]\label{thm:upper}
+For every fixed $0<c<1/6$ there exists $x_0(c)$ such that for all
+real $x\ge x_0(c)$,
+\[
+ S(x)\le x^2\exp\!\bigl\{-c(\log\log\log x)^{3/2}\bigr\}.
+\]
+In particular, $S(x)\ll_B x^2/(\log\log x)^B$ for every fixed $B>0$.
+\end{theorem}
+
+The answer to the linear-asymptotic question is no. By
+Theorem~\ref{thm:lower}, $S(x)/x\to\infty$.
+Theorem~\ref{thm:upper} shows that the proportion
+of all positive pairs with $a+b\le x$ that solve the equation tends to zero.
+Section~\ref{sec:open} describes the gap between the two estimates and
+the separate density question about which integers occur as sums.
+
+Li's preprint~\cite[Theorem~1.1]{Li} states the unrestricted lower
+bound. His Theorem~1.3 also implies the fixed-gcd conclusion by counting
+coprime pairs $(u,v)$ for which $(3600u,3600v)$ solves the equation.
+Section~\ref{sec:lower} uses his equal-abundancy triple and quadratic
+ruling, fixes the ruling denominator at one, and obtains the lower
+bound directly from the count of coprime pairs in~\eqref{eq:cores}.
+The analytic input is Bienvenu's theorem~\cite[Proposition~2.1]{Bienvenu}.
+Section~\ref{sec:upper} proves the upper bound independently by applying
+Siegel--Walfisz and the Hal\'asz--Montgomery--Tenenbaum mean-value theorem
+to a growing collection of valuations. This research draft awaits
+independent refereeing and formal verification.
+
+All logarithms are natural. Implicit constants are absolute unless a
+dependence is indicated.
+
+\section{Lower bound from six primes on ruling planes}\label{sec:lower}
+Two identities in six primes will turn a coprime pair $(u,v)$ into a
+solution $(3600u,3600v)$. The problem is to find enough distinct pairs
+at each scale. We count prime points on a family of affine planes and
+control how often different points produce the same pair.
+
+\subsection{The prime-pattern input}\label{sec:input}
+For integer affine forms $\Psi=(\psi_1,\ldots,\psi_t)$ on $\Z^d$, let $\dot\psi_i$ denote the linear part, and define
+\[\|\Psi\|_{N,B}=(\log N)^{-B}\left(\sum_i\frac{|\psi_i(0)|}{N}+\sum_{i,j}|\dot\psi_i(e_j)|\right).\]
+For a prime $p$, put
+\[\beta_p=p^{-d}\sum_{n\in\F_p^d}\prod_{i=1}^t\frac{p}{p-1}\chi_{\psi_i(n)\ne0\ (p)}.\]
+Here $\chi$ denotes the indicator of the displayed condition. A system is admissible when its forms have pairwise nonproportional linear parts and $\beta_p>0$ for all $p$. We use the following specialization of Bienvenu~\cite[Proposition 2.1]{Bienvenu}. For fixed $d,t,A,B,L$, uniformly for admissible $\Psi$ with $\|\Psi\|_{N,B}\le L$ and convex $K\subset[-N,N]^d$ satisfying $\vol(K)\gg N^d(\log N)^{-A}$ and $\Psi(K)\subset[N^{9/10},\infty)^t$,
+\begin{equation}\label{eq:bienvenu}
+\sum_{n\in K\cap\Z^d}\prod_{i=1}^t\Lambda'(\psi_i(n))
+=\vol(K)\prod_p\beta_p\,(1+o_{d,t,A,B,L}(1)),
+\end{equation}
+where $\Lambda'(m)=\log m$ for prime $m$ and $0$ otherwise. The implicit constant in the volume lower bound is fixed in each application. We invoke this theorem as a black box; its proof is not reproduced here.
+
+\subsection{An activated six-prime construction}\label{sec:construction}
+Put $(K,M,N_0)=3600(15,31,508)=(54000,111600,1828800)$. Direct calculation gives
+\begin{equation}\label{eq:abundancy}
+\frac{\sig(K)}K=\frac{\sig(M)}M=\frac{\sig(N_0)}{N_0}=\frac{806}{225}.
+\end{equation}
+Suppose six pairwise distinct primes $p_i>127$ satisfy
+\begin{align}
+15p_1p_2+31p_3p_4&=508p_5p_6,\label{eq:quad}\\
+15(p_1+p_2)+31(p_3+p_4)-508(p_5+p_6)&=462.\label{eq:linear}
+\end{align}
+Since $15+31-508=-462$, adding the equations and constants yields
+\[15(p_1+1)(p_2+1)+31(p_3+1)(p_4+1)=508(p_5+1)(p_6+1).\]
+By \eqref{eq:abundancy} and multiplicativity,
+\[(a,b)=(Kp_1p_2,Mp_3p_4)\]
+is a solution. Define the reduced core and perimeter by
+\begin{equation}\label{eq:core}u=15p_1p_2,\quad v=31p_3p_4,\quad h=u+v=508p_5p_6.\end{equation}
+The six primes avoid the fixed prime divisors and are distinct, hence $(u,v)=1$.
+
+\subsection{Ruling planes and geometry}\label{sec:planes}
+For real $\alpha,\beta,\gamma$, define affine forms in $(r,s)$ by
+\begin{align*}
+x_1&=-1+(1/15-\beta)r-\gamma s,\\
+x_2&=-1-462\beta+(-462\beta^2-\beta)r+(\alpha-462\beta\gamma-\gamma)s,\\
+x_3&=-1-\beta r+(1/31-\gamma)s,\\
+x_4&=-1-462\gamma+(-\alpha-462\beta\gamma-\beta)r+(-462\gamma^2-\gamma)s,\\
+x_5&=-1-\beta r-\gamma s,\\
+x_6&=\bigl(15(x_1+x_2)+31(x_3+x_4)-508x_5-462\bigr)/508.
+\end{align*}
+Direct expansion shows that these forms satisfy \eqref{eq:quad}--\eqref{eq:linear} identically. The geometric origin is as follows. Put $y_i=x_i-x_5$ for $1\le i\le4$, $y_5=x_5$, $\zeta=x_5+1$,
+\[U=(15y_1,31y_3,462y_5),\qquad V=(y_2,y_4,\zeta),\]
+and define the skew matrix
+\[A_{\alpha,\beta,\gamma}=\begin{pmatrix}0&\alpha&\beta\\-\alpha&0&\gamma\\-\beta&-\gamma&0\end{pmatrix}.\]
+The two prime equations become $U\cdot V=0$ together with $\zeta-y_5=1$; the displayed forms parameterize the slice of $V=A_{\alpha,\beta,\gamma}U$ by the latter affine equation.
+
+Let $Z\ge100$, and restrict parameters and variables to
+\begin{equation}\label{eq:box}
+Z^2\le\alpha\le2Z^2,\qquad Z\le\beta,\gamma\le2Z,
+\end{equation}
+\begin{equation}\label{eq:region}
+\mathcal R_T=\{(r,s):-2T\le r\le-T,\ |s|\le10^{-5}|r|\},\qquad T\ge10.
+\end{equation}
+Write $\rho=-r$. Direct bounds give
+\begin{align}\label{eq:height}
+0.99Z\rho&\le x_1,x_3,x_5\le3Z\rho,\\
+460Z^2\rho&\le x_2,x_4\le2000Z^2\rho,\qquad
+10Z^2\rho\le x_6\le600Z^2\rho.\notag
+\end{align}
+For example, the coefficient of $\rho$ in the lower bound for $x_2$ is at least
+$462Z^2+Z-10^{-5}(1850Z^2+2Z)>461Z^2$; its constant term has absolute value at most $1+924Z$, which costs less than $Z^2\rho$. The other bounds for $x_1,\ldots,x_5$ are analogous, and the $x_6$ bounds follow from $508x_5x_6=15x_1x_2+31x_3x_4$. In particular,
+\begin{equation}\label{eq:hbound}
+5000Z^3T^2\le508x_5x_6\le4000000Z^3T^2.
+\end{equation}
+The linear parts are pairwise nonproportional in \eqref{eq:box}. To see this, the fifteen determinants, up to nonzero rational factors, are
+\begin{gather*}
+15\alpha\beta-\alpha+462\beta\gamma+\gamma,\quad
+15\beta+31\gamma-1,\quad \gamma(15\alpha+462\gamma+1),\quad\gamma,\\
+(15\alpha+462\gamma+1)(15\beta+31\gamma-1),\quad
+\beta(31\alpha-462\beta-1),\quad \alpha(\alpha+\beta-\gamma),\\
+\alpha\beta,\quad(\alpha+\beta-\gamma)(31\alpha-462\beta-1),\\
+31\alpha\gamma-\alpha-462\beta\gamma-\beta,\quad\beta,\quad
+(31\alpha-462\beta-1)(15\beta+31\gamma-1),\\
+\alpha\gamma,\quad(\alpha+\beta-\gamma)(15\alpha+462\gamma+1),\quad
+15\alpha\beta+31\alpha\gamma+\beta-\gamma.
+\end{gather*}
+All are positive for $Z\ge100$. The least immediate one satisfies
+$31\alpha\gamma-\alpha-462\beta\gamma-\beta\ge31Z^3-1850Z^2-2Z>0$.
+
+Two different parameter triples yield distinct affine planes. Their homogeneous graph spaces intersect in the kernel of the nonzero skew matrix $A_\theta-A_{\theta'}$, which has rank 2; the intersection is a line through the origin. Its intersection with $\zeta-y_5=1$ has at most one point. The affine slice spans its graph space, so distinct graphs cannot have the same affine slice. Thus any two distinct ruling planes meet in at most one point.
+
+\subsection{An integral lattice and local conditions}\label{sec:local}
+Set
+\[P_0=2\cdot3\cdot5\cdot7\cdot11\cdot31\cdot127,\qquad W=508P_0=4619990760.\]
+We take $\alpha,\beta,\gamma\in W\Z$. Write $r=15y_1$, $s=31y_3$, and define $t=x_5$. Then
+\begin{align*}
+t&=-1-15\beta y_1-31\gamma y_3,\\
+y_2&=-462\beta-6930\beta^2y_1+(31\alpha-14322\beta\gamma)y_3,\\
+y_4&=-462\gamma+(-15\alpha-6930\beta\gamma)y_1-14322\gamma^2y_3,
+\end{align*}
+and $x_i=y_i+t$ for $1\le i\le4$, $x_5=t$. The first five coordinates are integral for integral $y_1,y_3$. Since all parameters are divisible by $W$, the sixth is integral precisely when
+\begin{equation}\label{eq:lattice}15y_1+31y_3\equiv46\pmod{508}.\end{equation}
+Indeed, its numerator is congruent to $15y_1+31y_3-46$ modulo 508. As $15^{-1}\equiv271\pmod{508}$, all solutions of \eqref{eq:lattice} are
+\begin{equation}\label{eq:basis}y_3=m,\qquad y_1=274+235m+508n,\qquad(m,n)\in\Z^2.\end{equation}
+The change of coordinates $(m,n)\mapsto(r,s)$ has absolute determinant $15\cdot31\cdot508$. Its inverse sends $\mathcal R_T$ into $[-C_1T,C_1T]^2$ for an absolute $C_1$, and its pullback has area $\asymp T^2$. The six resulting affine forms $\psi_i(m,n)$ have integer coefficients and constants $O(Z^2)$, uniformly in the parameter box.
+
+For every $p\mid W$, the point $(y_1,y_3)=(0,3918)$ lies on \eqref{eq:lattice}. It gives
+\[(x_1,\ldots,x_6)\equiv(-1,-1,3917,-1,-1,239)\pmod p.\]
+For the sixth coordinate one must reduce its numerator modulo $W=508P_0$ before dividing by 508: the numerator is $508\cdot239$ modulo $W$. Both 3917 and 239 are coprime to $W$. This gives a simultaneous unit point at each $p\mid W$.
+
+For $p\nmid W$, the coordinate transformation is invertible modulo $p$. The forms $x_1,x_3,x_5$ have constant term $-1$, and cannot vanish identically. The other three vanish identically exactly in the following respective systems:
+\begin{align}
+\alpha&\equiv0,&462\beta+1&\equiv0,\label{eq:bad1}\\
+\alpha&\equiv0,&462\gamma+1&\equiv0,\label{eq:bad2}\\
+31\alpha-462\beta-1&\equiv0,&15\alpha+462\gamma+1&\equiv0\pmod p.\label{eq:bad3}
+\end{align}
+For completeness, the first two follow by substituting $\beta=-1/462$ and $\gamma=-1/462$, giving $x_2=\alpha s$ and $x_4=-\alpha r$. For the third set
+\[E=462(15\beta+31\gamma)+46,\quad D_1=31\alpha-462\beta-1,\quad D_2=15\alpha+462\gamma+1.\]
+Then
+\[508x_6(0,0)=-E,\quad 508\partial_r x_6+\beta E=-D_1,\quad 508\partial_s x_6+\gamma E=D_2,\quad 15D_1-31D_2=-E.\]
+These identities prove the equivalence since $508$ is invertible modulo $p$.
+
+Call a parameter triple \emph{good} when it avoids all three systems at every $p\nmid W$. For such a triple all six forms are nonzero modulo every $p\nmid W$. Since $p\ge13$, their zero sets cover at most $6p$ points of $\F_p^2$, and
+\begin{equation}\label{eq:beta}
+\beta_p\ge(1-6/p)(1-1/p)^{-6}\qquad(p\nmid W).
+\end{equation}
+For $p\mid W$ the witness gives $\beta_p\ge p^{-2}(1-1/p)^{-6}$. The product of these lower bounds is an absolute positive constant, because the logarithm of the bound in \eqref{eq:beta} is $O(p^{-2})$. Thus every good system has a uniformly positive singular series.
+
+\subsection{The full parameter sieve}\label{sec:sieve}
+\begin{lemma}\label{lem:sieve}
+There are absolute constants $Z_0,c_2>0$ such that for every $Z\ge Z_0$, at least $c_2Z^4$ triples $(\alpha,\beta,\gamma)\in(W\Z)^3$ in \eqref{eq:box} are good.
+\end{lemma}
+\begin{proof}
+Write $(\alpha,\beta,\gamma)=W(a,b,c)$. For $p\nmid W$, multiplication by $W$ is invertible and each of \eqref{eq:bad1}--\eqref{eq:bad3} has rank two in $(a,b,c)$. Indeed, $p$ divides neither $462$ nor $31$; the coefficient rows in the third system are $(31,-462,0)$ and $(15,0,462)$. Each bad set has $p$ of the $p^3$ residues, so their union has at most $3p$.
+
+Fix a cutoff $P>127$, and let $M_P=\prod_{p\le P,\,p\nmid W}p$. By the Chinese remainder theorem, the fraction of residue triples modulo $M_P$ surviving all these exclusions is at least
+\[\vartheta:=\prod_{p\nmid W}(1-3/p^2)>0,\]
+independently of $P$. The three intervals for $(a,b,c)$ have lengths at least $Z^2/(2W),Z/(2W),Z/(2W)$ once $Z\ge2W$. If each has length at least $4M_P$, each residue appears at least a fraction $1/(2M_P)$ of its interval length. The number surviving the small-prime exclusions is consequently at least
+\begin{equation}\label{eq:small}
+c_0Z^4,\qquad c_0=\vartheta/(64W^3)>0.
+\end{equation}
+The constant $c_0$ is independent of $P$, although the threshold for $Z$ depends on $P$.
+
+We bound triples bad at some $p>P$ by counting \emph{all} integer triples in the surrounding box, dropping the divisibility by $W$. For \eqref{eq:bad1}, the number for a fixed $p$ is at most
+\[(L_\alpha/p+1)(L_\beta/p+1)L_\gamma
+\ll Z^4/p^2+Z^3/p+Z^2,\]
+where the interval lengths satisfy $L_\alpha\ll Z^2$ and $L_\beta,L_\gamma\ll Z$. The second system is symmetric. For the third, choose $\alpha$ first and count the prescribed residue classes of $\beta,\gamma$:
+\[L_\alpha(L_\beta/p+1)(L_\gamma/p+1)
+\ll Z^4/p^2+Z^3/p+Z^2.\]
+In the first two systems a bad prime divides $0<\alpha\le2Z^2$. In the third it divides the positive integer
+\[0<31\alpha-462\beta-1\le72Z^2,\]
+where positivity holds for $Z\ge100$. Consequently, with an absolute implied constant,
+\begin{align*}
+E_{\rm tail}&\ll Z^4\sum_{p>P}p^{-2}
+ +Z^3\sum_{p\le72Z^2}p^{-1}+Z^2\pi(72Z^2)\\
+&\ll Z^4/P+Z^3\log Z+Z^4/\log Z.
+\end{align*}
+The last estimate uses the classical bound $\pi(X)\ll X/\log X$~\cite{HW} and elementary bounds on the other two sums. Choose $P$ first so that the first term is at most $c_0Z^4/4$. Then increase $Z_0$, depending on this fixed $P$, so that complete blocks exist and the remaining terms are at most $c_0Z^4/4$. Subtracting the tail from \eqref{eq:small} leaves at least $c_0Z^4/2$ good triples. The order of choice is noncircular because $c_0$ does not depend on $P$.
+\end{proof}
+
+\subsection{Counting solutions with gcd exactly 3600}\label{sec:count}
+Fix $\kappa>0$ and take $Z\le C_\kappa(\log T)^\kappa$ and a good parameter triple. Use \eqref{eq:basis} and let $\mathcal K$ be the pullback of $\mathcal R_T$. Apply \eqref{eq:bienvenu} with $d=2$, $t=6$, $N=\lceil C_1T\rceil$, $A=1$, and $B=2\kappa+2$. The linear coefficients and constants are $O(Z^2)$, so the normalized size is uniformly bounded. The body has volume $\asymp T^2$, all values are at least $N^{9/10}$ for large $T$, and the forms have pairwise nonproportional linear parts. Section~\ref{sec:local} gives admissibility and a uniform positive singular-series bound. By \eqref{eq:height}, each prime value is $O(Z^2T)$ and contributes a logarithmic weight $O_\kappa(\log T)$. Thus, uniformly over good triples,
+\begin{equation}\label{eq:primecount}
+\#\{(m,n)\in\mathcal K\cap\Z^2:\psi_1,\ldots,\psi_6\text{ prime}\}
+\gg_\kappa \frac{T^2}{(\log T)^6}.
+\end{equation}
+To remove coordinate collisions, each equation $\psi_i=\psi_j$ is a genuine line and has $O(T)$ integer points in the containing box. This loss is negligible in \eqref{eq:primecount}; \eqref{eq:height} also makes all primes exceed 127 for large $T$.
+
+Let $Y$ be large, take $Z=\lfloor(\log Y)^\kappa\rfloor$ and $T=(Y/(4000000Z^3))^{1/2}$. Then $\log T\asymp_\kappa\log Y$ and $Z\le C_\kappa(\log T)^\kappa$. Lemma~\ref{lem:sieve} and \eqref{eq:primecount} give $\gg_\kappa Z^4T^2/(\log T)^6$ prime-point incidences. There are $O(Z^4)$ planes and two distinct planes meet in at most one point, so the overlap loss is $O(Z^8)$, negligible since
+\[\frac{Z^8}{Z^4T^2/(\log T)^6}\ll_\kappa\frac{Z^7(\log Y)^6}{Y}\longrightarrow0.\]
+The resulting sextuples produce cores \eqref{eq:core} with $Y/800\le h\le Y$ by \eqref{eq:hbound}. Let $\mathcal C(Y)$ be the set of distinct ordered cores so obtained. Each core determines the three unordered prime pairs by unique factorization, so at most $2^3=8$ sextuples produce it. Hence
+\begin{equation}\label{eq:cores}
+\#\mathcal C(Y)\gg_\kappa\frac{YZ}{(\log Y)^6}.
+\end{equation}
+
+Set $Y=x/3600$. By the construction in Section~\ref{sec:construction}, each $(u,v)\in\mathcal C(Y)$ gives a solution $(a,b)=(3600u,3600v)$ with
+\[
+ a+b=3600h\le x,\qquad \gcd(a,b)=3600\gcd(u,v)=3600.
+\]
+The map $(u,v)\mapsto(a,b)$ is injective. Since $Z=\lfloor(\log Y)^\kappa\rfloor$ and $\log Y\sim\log x$, equation~\eqref{eq:cores} gives
+\[
+ S_{3600}(x)\ge\#\mathcal C(Y)\gg_\kappa x(\log x)^{\kappa-6},
+\]
+as asserted in \eqref{eq:goal}. For fixed $R>0$, take $\kappa=R+7$. Then $S_{3600}(x)/(x(\log x)^R)\gg_R\log x\to\infty$. Since $S(x)\ge S_{3600}(x)$, the unrestricted count satisfies the same limit. This proves Theorem~\ref{thm:lower}.
+
+\section{Upper bound from simultaneous valuations}\label{sec:upper}
+Write $d=a+b$. For each prime $q$, the equality
+$\sigma(a)+\sigma(b)=\sigma(d)$ forces a tie among the $q$-adic
+valuations of the three divisor sums. We first reduce the count to
+a bound for the number of integers having a prescribed vector of
+valuations, then prove that bound uniformly as the vector length grows.
+
+\subsection{Pairs with equal valuation vectors}
+Put
+\[
+ U=\log x,\quad L=\log U,\quad \ell=\log L,\qquad
+ m=\lfloor\sqrt \ell/3\rfloor,\quad r=3m .
+\]
+Take $x$ sufficiently large that $m\ge1$, and let $q_1<\cdots<q_r$ be
+the first $r$ odd primes. For a prime $q$, write
+$F_q(n)=v_q(\sigma(n))$, where $v_q$ denotes the exponent of $q$.
+For $J\subseteq\{1,\ldots,r\}$ with $|J|=m$, use increasing order
+on $J$ to form $F_J(n)=(F_{q_j}(n))_{j\in J}$. Define
+\[
+ N_J(k)=\#\{n\in\N:n\le x,\ F_J(n)=k\},
+ \qquad k\in\Z_{\ge0}^{\,m}.
+\]
+For a solution, put $d=a+b$ and $v=\min(F_q(a),F_q(b),F_q(d))$.
+This minimum occurs at least twice. Otherwise, dividing
+$\sigma(a)+\sigma(b)-\sigma(d)=0$ by $q^v$ would leave exactly one
+nonzero term modulo $q$. Assign a pair attaining the minimum to each $q_j$. One of
+the three pairs receives at least $m$ primes. For a fixed pair and
+a fixed $m$-subset $J$ of those primes, the two arguments have the
+same $F_J$ value. Each of $(a,b),(a,d),(b,d)$ determines the original
+ordered pair, and all its entries are at most $x$. The number of
+possibilities for that choice is therefore at most
+$\sum_k N_J(k)^2\le\lfloor x\rfloor\max_k N_J(k)$. Hence
+\begin{equation}\label{eq:reduction}
+ S(x)\le 3\binom{r}{m}\,x\,\max_{|J|=m,\,k}N_J(k).
+\end{equation}
+
+\subsection{Prime progressions and uniform twisted sums}
+Let
+\[
+ Q=q_r\prod_{j=1}^r q_j,\qquad H=L^{1/5},\qquad y=\exp H,
+ \qquad T=L^{m+2}.
+\]
+The prime number theorem gives $q_r\ll r\log(2r)$. Consequently
+\begin{equation}\label{eq:scales}
+ \log Q\ll\sqrt \ell\log(2\ell)=o(\ell),\qquad
+ Q\le L^{1/10}=H^{1/2},\qquad \log(2T)=O(\ell^{3/2})
+\end{equation}
+for sufficiently large $x$. The first estimate implies the second.
+All implied constants from here to the final choice of $c$ are absolute.
+
+Fix $J$ with $|J|=m$. For each $i\in J$, define
+$d_i=q_i\prod_{j\in J}q_j\le Q$. The Chinese remainder theorem gives
+a reduced residue class $b_i\bmod d_i$ specified by
+\[
+ b_i\equiv q_i-1\pmod{q_i^2},\qquad
+ b_i\equiv1\pmod{q_j}\quad(j\in J,\ j\ne i).
+\]
+For any prime $p$ in this class, $p+1\equiv q_i\bmod q_i^2$ and
+$p+1\equiv2\bmod q_j$ for $j\ne i$ in $J$. As all $q_j$ are odd
+and $\sigma(p)=p+1$, we have $F_J(p)=e_i$, the $i$th coordinate
+vector indexed by $J$. Thus these prime sets are disjoint for fixed
+$J$. Write $\delta_i=1/\varphi(d_i)$, so $\delta_i\ge1/Q$.
+
+\begin{lemma}\label{lem:prime}
+There is an absolute $\eta>0$ such that, with
+$\varepsilon_x=\exp(-\eta L^{1/10})$, the formula
+\begin{equation}\label{eq:twist}
+ \sum_{\substack{w<p\le z\\p\equiv b\bmod d}}\frac{p^{-it}}p
+ =\frac{1}{\varphi(d)}
+   \int_{\log w}^{\log z}\frac{\exp(-itv)}{v}\,dv
+   +O(\varepsilon_x)
+\end{equation}
+holds simultaneously for all $1\le d\le Q$, $(b,d)=1$,
+$y\le w\le z\le x$, and real $|t|\le2T$. Sums indexed by $p$ run over
+primes.
+\end{lemma}
+\begin{proof}
+The Siegel--Walfisz theorem \cite[Theorem~12.1]{Kouk} with exponent
+$1/2$ gives, for $s\ge y$ and $d\le Q\le(\log s)^{1/2}$,
+\[
+ \pi(s;d,b)=\frac{\Li(s)}{\varphi(d)}+E(s;d,b),\qquad
+ |E(s;d,b)|\le C s\exp(-\alpha\sqrt{\log s})
+\]
+with fixed $C,\alpha>0$. Here $\pi(s;d,b)$ counts primes in the
+specified class and $\Li'(s)=1/\log s$. Partial summation against
+$f_t(s)=s^{-1-it}$ gives the displayed integral in \eqref{eq:twist}.
+The two endpoint errors are $O(\exp(-\alpha\sqrt H))$. Since
+$|f_t'(s)|\le(1+|t|)s^{-2}$, the integrated error is at most
+\[
+ C(1+2T)\int_H^\infty\exp(-\alpha\sqrt v)\,dv
+ =2C(1+2T)
+    \left(\frac{\sqrt H}{\alpha}+\frac{1}{\alpha^2}\right)
+    \exp(-\alpha\sqrt H).
+\]
+Now $\sqrt H=L^{1/10}=\exp(\ell/10)$, while the logarithm of the
+prefactor is $O(\ell^{3/2})=o(\sqrt H)$ by \eqref{eq:scales}. Taking,
+for example, $\eta=\alpha/2$ proves the assertion. The exponent in
+Siegel--Walfisz was fixed before choosing any modulus, so the same
+error and threshold apply to every $J$. The threshold inherits the
+ineffectivity of the classical Siegel--Walfisz constant.
+\end{proof}
+
+\subsection{The full frequency range}
+For $\theta\in\T^J$, where $\T=\mathbb R/\Z$, set
+\[
+ g_\theta(n)=\exp(2\pi i\,\theta\cdot F_J(n)),\qquad
+ \Delta(\theta,t)=\sum_{p\le x}
+   \frac{1-\operatorname{Re}(g_\theta(p)p^{-it})}{p}.
+\]
+Multiplicativity of $\sigma$ on coprime arguments makes $F_J$ additive
+on those arguments. Thus $g_\theta$ is multiplicative and
+$|g_\theta(n)|=1$ for every $n$, including prime powers. Write
+$\|\theta_i\|=\dist(\theta_i,\Z)$ using any real representative.
+
+\begin{lemma}\label{lem:distance}
+There are absolute $b_0,C_0>0$ such that for all sufficiently large
+$x$, every $m$-subset $J$, every $\theta\in\T^J$ and every $|t|\le2T$,
+\begin{equation}\label{eq:distance}
+ \Delta(\theta,t)\ge b_0\frac{L}{Q}\sum_{i\in J}\|\theta_i\|^2
+                   -\frac{C_0}{L}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each summand of $\Delta$ is nonnegative. We may restrict to the
+disjoint progressions just constructed, on each of which
+$g_\theta(p)=\exp(2\pi i\theta_i)$.
+
+\emph{Small twists, $|t|\le U^{-1/2}$.}
+Take $z_-=\exp(\sqrt U/L)$ and keep $y<p\le z_-$. For large $x$,
+$H<\sqrt U/L$. By \eqref{eq:twist} at $t=0$, the reciprocal-prime
+mass of this interval in class $i$ is
+\[
+ \delta_i\!\left(\frac{L}{2}-\frac65\ell\right)
+    +O(\varepsilon_x)\ \ge\ \frac{\delta_i L}{3}.
+\]
+Here $\log\log z_-=L/2-\ell$, $\log H=\ell/5$, and
+$\delta_iL\ge L/Q\ge L^{9/10}$, so one threshold works for all $i,J$.
+On this interval $|t\log p|\le 1/L$. For real $s,v$,
+\[
+ 1-\cos(s-v)\ge\tfrac12(1-\cos s)-(1-\cos v).
+\]
+This follows by squaring $|\e^{is}-1|\le|\e^{is}-\e^{iv}|+|\e^{iv}-1|$.
+The sum of the subtracted terms, with weights $1/p$, is at most
+$(2L^2)^{-1}\sum_{p\le x}1/p\ll1/L$ by the prime number theorem and
+partial summation. Disjointness counts each prime at most once in
+this error. Using $1-\cos(2\pi u)=2\sin^2(\pi u)\ge8\|u\|^2$ gives
+\[
+ \Delta(\theta,t)\ge \frac{4L}{3}\sum_{i\in J}\delta_i\|\theta_i\|^2
+                         -O(1/L).
+\]
+
+\emph{Larger twists, $U^{-1/2}\le |t|\le2T$.}
+Take $z_+=\exp(\sqrt U)$ and keep $z_+<p\le x$. The untwisted mass in
+class $i$ is $\delta_i L/2+O(\varepsilon_x)$ by \eqref{eq:twist}.
+Integration by parts gives
+\[
+ \left|\int_{\sqrt U}^U\frac{\exp(-itv)}v\,dv\right|
+ \le\frac{1}{|t|}
+ \left(\frac{1}{\sqrt U}+\frac1U+\int_{\sqrt U}^U\frac{dv}{v^2}\right)
+ =\frac{2}{|t|\sqrt U}\le2 .
+\]
+The twisted sum in that class has modulus at most
+$2\delta_i+O(\varepsilon_x)$. Subtracting its rotated real part from
+the untwisted mass therefore gives at least
+$\delta_i(L/2-2)-O(\varepsilon_x)\ge\delta_i L/3$. Again
+$\delta_i L\ge L^{9/10}$ makes this uniform. Summing over $i$ and
+using $\|\theta_i\|^2\le1/4$ proves \eqref{eq:distance} in this range
+as well. Both estimates include $|t|=U^{-1/2}$.
+\end{proof}
+
+\subsection{Joint level sets and the final count}
+The Hal\'asz--Montgomery--Tenenbaum theorem in
+\cite[p.~1192, following (1.2)]{GS} applies to every multiplicative
+$g$ with $|g(n)|\le1$, every $x\ge3$, and every $T\ge1$. It gives
+\[
+ \left|\frac1x\sum_{n\le x}g(n)\right|
+ \ll (1+M)\e^{-M}+T^{-1/2},\qquad
+ M=\min_{|t|\le2T}\sum_{p\le x}
+           \frac{1-\operatorname{Re}(g(p)p^{-it})}{p},
+\]
+with an absolute implied constant. Apply the theorem to $g_\theta$.
+Since $(1+M)\e^{-M}\le2\e^{-M/2}$ for $M\ge0$,
+Lemma~\ref{lem:distance} gives absolute constants $K,b_1>0$ with
+\begin{equation}\label{eq:mean}
+ \left|\frac1x\sum_{n\le x}g_\theta(n)\right|
+ \le K\left[\exp\!\left(-b_1\frac LQ\sum_{i\in J}\|\theta_i\|^2\right)
+              +T^{-1/2}\right].
+\end{equation}
+The factor $\exp(C_0/(2L))$ is absorbed into $K$ once for the entire
+vector.
+
+With normalized Haar measure $d\theta$ on $\T^J$, character
+orthogonality gives
+\[
+ \frac{N_J(k)}x
+ =\int_{\T^J}\exp(-2\pi i\,\theta\cdot k)
+              \left(\frac1x\sum_{n\le x}g_\theta(n)\right)d\theta .
+\]
+The Gaussian in \eqref{eq:mean} factors into $m$ one-dimensional
+integrals. Each integral is bounded by
+\[
+ \int_{\mathbb R}\exp(-b_1Lu^2/Q)\,du=C_1\sqrt{Q/L},
+ \qquad C_1=\sqrt{\pi/b_1}.
+\]
+The torus has mass one, so the $T^{-1/2}$ term is integrated once.
+Substituting the integrated bound into \eqref{eq:reduction} gives
+\begin{equation}\label{eq:final}
+ \frac{S(x)}{x^2}\le
+ 3K\binom{3m}{m}\left[\left(C_1\sqrt{Q/L}\right)^m
+                               + T^{-1/2}\right].
+\end{equation}
+We have $\binom{3m}{m}\le2^{3m}$, and the logarithms of the two
+terms in brackets are respectively
+\[
+ -\tfrac12m\ell+\tfrac12m\log Q+m\log C_1,\qquad
+ -\tfrac12(m+2)\ell .
+\]
+Since $\log Q=o(\ell)$ and $m=\sqrt \ell/3+O(1)$, each logarithm is
+$-\ell^{3/2}/6+o(\ell^{3/2})$. The logarithm of the prefactor in
+\eqref{eq:final} is $O(m)$, and taking the sum of two terms costs at
+most another $\log 2$ in the logarithm. This proves
+the displayed upper bound of Theorem~\ref{thm:upper} for every fixed $0<c<1/6$.
+Finally, $c \ell^{3/2}>B\ell$ for sufficiently large $x$ at each fixed
+$B$, giving the asserted bound by $x^2L^{-B}$.
+
+\section{What remains open}\label{sec:open}
+The two estimates leave open whether $S(x)=x^{1+o(1)}$. Given
+Theorem~\ref{thm:lower}, this amounts to asking whether
+$S(x)\ll_\varepsilon x^{1+\varepsilon}$ for every $\varepsilon>0$.
+For example, growth on the scale $x\exp(\sqrt{\log x})$ and growth on
+the scale $x^{3/2}$ are both compatible with the theorems. Distinguishing
+these possibilities would narrow the gap. Determining a sharp order of
+growth or an asymptotic formula is a further question.
+
+Guy~\cite[B15]{Guy} also records a question about the density of the
+integers that occur as sums. To state it, let
+\[
+ r_\sigma(n)=\#\{1\le a<n:\sigma(a)+\sigma(n-a)=\sigma(n)\},\qquad
+ D(x)=\#\{n\le x:n\in\N,\ r_\sigma(n)>0\}.
+\]
+The pair count $S(x)=\sum_{n\le x}r_\sigma(n)$ weights each sum by its
+number of representations. In $D(x)$ each represented sum contributes
+once. For instance, when $\gcd(m,6)=1$, multiplicativity gives
+$\sigma(m)+\sigma(2m)=4\sigma(m)=\sigma(3m)$. Hence every such $3m$
+is represented, and $\liminf_{x\to\infty}D(x)/x\ge 1/9$ since the
+eligible $m$ occupy two of the six residue classes modulo~$6$.
+It remains open here whether $D(x)/x$ converges and what its limit would be.
+
+\begin{thebibliography}{9}
+\bibitem{Bienvenu} P.-Y. Bienvenu, \emph{A higher-dimensional Siegel--Walfisz theorem}, Acta Arith. \textbf{179} (2017), 79--100, \href{https://doi.org/10.4064/aa8600-10-2016}{doi:10.4064/aa8600-10-2016}.
+\bibitem{Bloom} T. F. Bloom, \emph{Erd\H{o}s Problem \#1061}, \url{https://www.erdosproblems.com/1061}.
+\bibitem{GS} A. Granville and K. Soundararajan, Decay of mean values
+of multiplicative functions, \emph{Canad. J. Math.} \textbf{55}
+(2003), 1191--1230. \href{https://doi.org/10.4153/CJM-2003-047-0}{doi:10.4153/CJM-2003-047-0}.
+\bibitem{Guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B15.
+\bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford University Press, 2008.
+\bibitem{Kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},
+Graduate Studies in Mathematics, vol.~203, American Mathematical Society,
+Theorem~12.1. \href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
+\bibitem{Li} E. Li, \emph{A resolution of Erd\H{o}s Problem 1061 on the sum-of-divisors function}, arXiv:2606.25849, version 1, 24 June 2026, \url{https://arxiv.org/abs/2606.25849}.
+\end{thebibliography}
+\end{document}

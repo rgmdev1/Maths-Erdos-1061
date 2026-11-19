@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An upper bound for the divisor-sum equation in Erdos Problem 1061}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\dist}{dist}
+\title{An upper bound for the divisor-sum equation\\
+in Erd\H{o}s Problem 1061}
+\author{Research draft}
+\date{19 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S(x)$ count the ordered positive solutions of
+$\sigma(a)+\sigma(b)=\sigma(a+b)$ with $a+b\le x$. We prove
+$S(x)\le x^2\exp\{-c(\log\log\log x)^{3/2}\}$ for all sufficiently
+large $x$, for example with $c=1/8$. A solution forces two of its
+three divisor sums to have equal valuations at many primes. We bound
+the resulting joint level sets using Hal\'asz's mean-value theorem.
+Two intervals of primes give uniform estimates over the full range
+of twists as the number of valuations grows.
+\end{abstract}
+
+\section{The counting reduction}
+Write $\sigma(n)=\sum_{d\mid n}d$ and take $\N=\{1,2,\ldots\}$.
+The counting function in Erd\H{o}s Problem~1061 \cite{Bloom} is
+\[
+ S(x)=\#\{(a,b)\in\N^2:a+b\le x,\ \sigma(a)+\sigma(b)=\sigma(a+b)\}.
+\]
+\begin{theorem}\label{thm:main}
+For every fixed $0<c<1/6$ there exists $x_0(c)$ such that, for all
+real $x\ge x_0(c)$,
+\[
+ S(x)\le x^2\exp\!\bigl\{-c(\log\log\log x)^{3/2}\bigr\}.
+\]
+In particular, $S(x)\ll_B x^2/(\log\log x)^B$ for every fixed $B>0$.
+\end{theorem}
+
+All logarithms are natural. Put
+\[
+ U=\log x,\quad L=\log U,\quad h=\log L,\qquad
+ m=\lfloor\sqrt h/3\rfloor,\quad r=3m .
+\]
+Take $x$ sufficiently large that $m\ge1$, and let $q_1<\cdots<q_r$ be
+the first $r$ odd primes. For a prime $q$, write
+$F_q(n)=v_q(\sigma(n))$, where $v_q$ denotes the exponent of $q$.
+For $J\subseteq\{1,\ldots,r\}$ with $|J|=m$, use increasing order
+on $J$ to form $F_J(n)=(F_{q_j}(n))_{j\in J}$. Define
+\[
+ N_J(k)=\#\{n\in\N:n\le x,\ F_J(n)=k\},
+ \qquad k\in\Z_{\ge0}^{\,m}.
+\]
+For a solution, put $d=a+b$ and $v=\min(F_q(a),F_q(b),F_q(d))$.
+This minimum occurs at least twice. Otherwise, dividing
+$\sigma(a)+\sigma(b)-\sigma(d)=0$ by $q^v$ would leave exactly one
+nonzero term modulo $q$. Assign a pair attaining the minimum to each $q_j$. One of
+the three pairs receives at least $m$ primes. For a fixed pair and
+a fixed $m$-subset $J$ of those primes, the two arguments have the
+same $F_J$ value. Each of $(a,b),(a,d),(b,d)$ determines the original
+ordered pair, and all its entries are at most $x$. The number of
+possibilities for that choice is therefore at most
+$\sum_k N_J(k)^2\le\lfloor x\rfloor\max_k N_J(k)$. Hence
+\begin{equation}\label{eq:reduction}
+ S(x)\le 3\binom{r}{m}\,x\,\max_{|J|=m,\,k}N_J(k).
+\end{equation}
+
+\section{Prime progressions and uniform twisted sums}
+Let
+\[
+ Q=q_r\prod_{j=1}^r q_j,\qquad H=L^{1/5},\qquad y=\exp H,
+ \qquad T=L^{m+2}.
+\]
+The prime number theorem gives $q_r\ll r\log(2r)$. Consequently
+\begin{equation}\label{eq:scales}
+ \log Q\ll\sqrt h\log(2h)=o(h),\qquad
+ Q\le L^{1/10}=H^{1/2},\qquad \log(2T)=O(h^{3/2})
+\end{equation}
+for sufficiently large $x$. The first estimate implies the second.
+All implied constants from here to the final choice of $c$ are absolute.
+
+Fix $J$ with $|J|=m$. For each $i\in J$, define
+$d_i=q_i\prod_{j\in J}q_j\le Q$. The Chinese remainder theorem gives
+a reduced residue class $b_i\bmod d_i$ specified by
+\[
+ b_i\equiv q_i-1\pmod{q_i^2},\qquad
+ b_i\equiv1\pmod{q_j}\quad(j\in J,\ j\ne i).
+\]
+For any prime $p$ in this class, $p+1\equiv q_i\bmod q_i^2$ and
+$p+1\equiv2\bmod q_j$ for $j\ne i$ in $J$. As all $q_j$ are odd
+and $\sigma(p)=p+1$, we have $F_J(p)=e_i$, the $i$th coordinate
+vector indexed by $J$. Thus these prime sets are disjoint for fixed
+$J$. Write $\delta_i=1/\varphi(d_i)$, so $\delta_i\ge1/Q$.
+
+\begin{lemma}\label{lem:prime}
+There is an absolute $\eta>0$ such that, with
+$\varepsilon_x=\exp(-\eta L^{1/10})$, the formula
+\begin{equation}\label{eq:twist}
+ \sum_{\substack{w<p\le z\\p\equiv b\bmod d}}\frac{p^{-it}}p
+ =\frac{1}{\varphi(d)}
+   \int_{\log w}^{\log z}\frac{\exp(-itv)}{v}\,dv
+   +O(\varepsilon_x)
+\end{equation}
+holds simultaneously for all $1\le d\le Q$, $(b,d)=1$,
+$y\le w\le z\le x$, and real $|t|\le2T$. Sums indexed by $p$ run over
+primes.
+\end{lemma}
+\begin{proof}
+The Siegel--Walfisz theorem \cite[Theorem~12.1]{Kouk} with exponent
+$1/2$ gives, for $s\ge y$ and $d\le Q\le(\log s)^{1/2}$,
+\[
+ \pi(s;d,b)=\frac{\Li(s)}{\varphi(d)}+E(s;d,b),\qquad
+ |E(s;d,b)|\le C s\exp(-\alpha\sqrt{\log s})
+\]
+with fixed $C,\alpha>0$. Here $\pi(s;d,b)$ counts primes in the
+specified class and $\Li'(s)=1/\log s$. Partial summation against
+$f_t(s)=s^{-1-it}$ gives the displayed integral in \eqref{eq:twist}.
+The two endpoint errors are $O(\exp(-\alpha\sqrt H))$. Since
+$|f_t'(s)|\le(1+|t|)s^{-2}$, the integrated error is at most
+\[
+ C(1+2T)\int_H^\infty\exp(-\alpha\sqrt v)\,dv
+ =2C(1+2T)
+    \left(\frac{\sqrt H}{\alpha}+\frac{1}{\alpha^2}\right)
+    \exp(-\alpha\sqrt H).
+\]
+Now $\sqrt H=L^{1/10}=\exp(h/10)$, while the logarithm of the
+prefactor is $O(h^{3/2})=o(\sqrt H)$ by \eqref{eq:scales}. Taking,
+for example, $\eta=\alpha/2$ proves the assertion. The exponent in
+Siegel--Walfisz was fixed before choosing any modulus, so the same
+error and threshold apply to every $J$. The threshold inherits the
+ineffectivity of the classical Siegel--Walfisz constant.
+\end{proof}
+
+\section{The full frequency range}
+For $\theta\in\T^J$, where $\T=\mathbb R/\Z$, set
+\[
+ g_\theta(n)=\exp(2\pi i\,\theta\cdot F_J(n)),\qquad
+ \Delta(\theta,t)=\sum_{p\le x}
+   \frac{1-\operatorname{Re}(g_\theta(p)p^{-it})}{p}.
+\]
+Multiplicativity of $\sigma$ on coprime arguments makes $F_J$ additive
+on those arguments. Thus $g_\theta$ is multiplicative and
+$|g_\theta(n)|=1$ for every $n$, including prime powers. Write
+$\|\theta_i\|=\dist(\theta_i,\Z)$ using any real representative.
+
+\begin{lemma}\label{lem:distance}
+There are absolute $b_0,C_0>0$ such that for all sufficiently large
+$x$, every $m$-subset $J$, every $\theta\in\T^J$ and every $|t|\le2T$,
+\begin{equation}\label{eq:distance}
+ \Delta(\theta,t)\ge b_0\frac{L}{Q}\sum_{i\in J}\|\theta_i\|^2
+                   -\frac{C_0}{L}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each summand of $\Delta$ is nonnegative. We may restrict to the
+disjoint progressions just constructed, on each of which
+$g_\theta(p)=\exp(2\pi i\theta_i)$.
+
+\emph{Small twists, $|t|\le U^{-1/2}$.}
+Take $z_-=\exp(\sqrt U/L)$ and keep $y<p\le z_-$. For large $x$,
+$H<\sqrt U/L$. By \eqref{eq:twist} at $t=0$, the reciprocal-prime
+mass of this interval in class $i$ is
+\[
+ \delta_i\!\left(\frac{L}{2}-\frac65h\right)
+    +O(\varepsilon_x)\ \ge\ \frac{\delta_i L}{3}.
+\]
+Here $\log\log z_-=L/2-h$, $\log H=h/5$, and
+$\delta_iL\ge L/Q\ge L^{9/10}$, so one threshold works for all $i,J$.
+On this interval $|t\log p|\le 1/L$. For real $s,v$,
+\[
+ 1-\cos(s-v)\ge\tfrac12(1-\cos s)-(1-\cos v).
+\]
+This follows by squaring $|\e^{is}-1|\le|\e^{is}-\e^{iv}|+|\e^{iv}-1|$.
+The sum of the subtracted terms, with weights $1/p$, is at most
+$(2L^2)^{-1}\sum_{p\le x}1/p\ll1/L$ by the prime number theorem and
+partial summation. Disjointness counts each prime at most once in
+this error. Using $1-\cos(2\pi u)=2\sin^2(\pi u)\ge8\|u\|^2$ gives
+\[
+ \Delta(\theta,t)\ge \frac{4L}{3}\sum_{i\in J}\delta_i\|\theta_i\|^2
+                         -O(1/L).
+\]
+
+\emph{Larger twists, $U^{-1/2}\le |t|\le2T$.}
+Take $z_+=\exp(\sqrt U)$ and keep $z_+<p\le x$. The untwisted mass in
+class $i$ is $\delta_i L/2+O(\varepsilon_x)$ by \eqref{eq:twist}.
+Integration by parts gives
+\[
+ \left|\int_{\sqrt U}^U\frac{\exp(-itv)}v\,dv\right|
+ \le\frac{1}{|t|}
+ \left(\frac{1}{\sqrt U}+\frac1U+\int_{\sqrt U}^U\frac{dv}{v^2}\right)
+ =\frac{2}{|t|\sqrt U}\le2 .
+\]
+The twisted sum in that class has modulus at most
+$2\delta_i+O(\varepsilon_x)$. Subtracting its rotated real part from
+the untwisted mass therefore gives at least
+$\delta_i(L/2-2)-O(\varepsilon_x)\ge\delta_i L/3$. Again
+$\delta_i L\ge L^{9/10}$ makes this uniform. Summing over $i$ and
+using $\|\theta_i\|^2\le1/4$ proves \eqref{eq:distance} in this range
+as well. Both estimates include $|t|=U^{-1/2}$.
+\end{proof}
+
+\section{Joint level sets and the final count}
+The Hal\'asz--Montgomery--Tenenbaum theorem in
+\cite[p.~1192, following (1.2)]{GS} applies to every multiplicative
+$g$ with $|g(n)|\le1$, every $x\ge3$, and every $T\ge1$. It gives
+\[
+ \left|\frac1x\sum_{n\le x}g(n)\right|
+ \ll (1+M)\e^{-M}+T^{-1/2},\qquad
+ M=\min_{|t|\le2T}\sum_{p\le x}
+           \frac{1-\operatorname{Re}(g(p)p^{-it})}{p},
+\]
+with an absolute implied constant. Apply the theorem to $g_\theta$.
+Since $(1+M)\e^{-M}\le2\e^{-M/2}$ for $M\ge0$,
+Lemma~\ref{lem:distance} gives absolute constants $K,b_1>0$ with
+\begin{equation}\label{eq:mean}
+ \left|\frac1x\sum_{n\le x}g_\theta(n)\right|
+ \le K\left[\exp\!\left(-b_1\frac LQ\sum_{i\in J}\|\theta_i\|^2\right)
+              +T^{-1/2}\right].
+\end{equation}
+The factor $\exp(C_0/(2L))$ is absorbed into $K$ once for the entire
+vector.
+
+With normalized Haar measure $d\theta$ on $\T^J$, character
+orthogonality gives
+\[
+ \frac{N_J(k)}x
+ =\int_{\T^J}\exp(-2\pi i\,\theta\cdot k)
+              \left(\frac1x\sum_{n\le x}g_\theta(n)\right)d\theta .
+\]
+The Gaussian in \eqref{eq:mean} factors into $m$ one-dimensional
+integrals. Each integral is bounded by
+\[
+ \int_{\mathbb R}\exp(-b_1Lu^2/Q)\,du=C_1\sqrt{Q/L},
+ \qquad C_1=\sqrt{\pi/b_1}.
+\]
+The torus has mass one, so the $T^{-1/2}$ term is integrated once.
+Substituting the integrated bound into \eqref{eq:reduction} gives
+\begin{equation}\label{eq:final}
+ \frac{S(x)}{x^2}\le
+ 3K\binom{3m}{m}\left[\left(C_1\sqrt{Q/L}\right)^m
+                               + T^{-1/2}\right].
+\end{equation}
+We have $\binom{3m}{m}\le2^{3m}$, and the logarithms of the two
+terms in brackets are respectively
+\[
+ -\tfrac12mh+\tfrac12m\log Q+m\log C_1,\qquad
+ -\tfrac12(m+2)h .
+\]
+Since $\log Q=o(h)$ and $m=\sqrt h/3+O(1)$, each logarithm is
+$-h^{3/2}/6+o(h^{3/2})$. The logarithm of the prefactor in
+\eqref{eq:final} is $O(m)$, and taking the sum of two terms costs at
+most another $\log 2$ in the logarithm. This proves
+Theorem~\ref{thm:main} for each $c<1/6$ in its stated range.
+Finally, $c h^{3/2}>Bh$ for sufficiently large $x$ at each fixed
+$B$, giving the asserted bound by $x^2L^{-B}$.
+
+\begin{thebibliography}{9}
+\bibitem{Bloom} T.~F. Bloom, Erd\H{o}s Problem 1061.
+\url{https://www.erdosproblems.com/1061}.
+\bibitem{GS} A. Granville and K. Soundararajan, Decay of mean values
+of multiplicative functions, \emph{Canad. J. Math.} \textbf{55}
+(2003), 1191--1230. \href{https://doi.org/10.4153/CJM-2003-047-0}{doi:10.4153/CJM-2003-047-0}.
+\bibitem{Kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},
+Graduate Studies in Mathematics, vol.~203, American Mathematical Society,
+Theorem~12.1. \href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
+\end{thebibliography}
+\end{document}
