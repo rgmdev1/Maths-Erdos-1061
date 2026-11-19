@@ -4,9 +4,11 @@
 \usepackage[hmargin=1in,vmargin=0.90in]{geometry}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Counting solutions to the divisor-sum equation in Erdos Problem 1061}}
+\hypersetup{pdftitle={Counting solutions to the divisor-sum equation in Erdos Problem 1061},pdfauthor={Richard F. Gall}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
 \newcommand{\N}{\mathbb N}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
@@ -14,7 +16,7 @@
 \DeclareMathOperator{\vol}{vol}
 
 \title{Counting solutions to the divisor-sum equation\\ in Erd\H{o}s Problem 1061}
-\author{Research draft}
+\author{Richard F. Gall}
 \date{19 November 2026}
 
 \begin{document}
@@ -107,9 +109,9 @@ Here $\chi$ denotes the indicator of the displayed condition. A system is admiss
 where $\Lambda'(m)=\log m$ for prime $m$ and $0$ otherwise. The implicit constant in the volume lower bound is fixed in each application. We invoke this theorem as a black box; its proof is not reproduced here.
 
 \subsection{An activated six-prime construction}\label{sec:construction}
-Put $(K,M,N_0)=3600(15,31,508)=(54000,111600,1828800)$. Direct calculation gives
+Put $(K_0,M_0,N_0)=3600(15,31,508)=(54000,111600,1828800)$. Direct calculation gives
 \begin{equation}\label{eq:abundancy}
-\frac{\sig(K)}K=\frac{\sig(M)}M=\frac{\sig(N_0)}{N_0}=\frac{806}{225}.
+\frac{\sig(K_0)}{K_0}=\frac{\sig(M_0)}{M_0}=\frac{\sig(N_0)}{N_0}=\frac{806}{225}.
 \end{equation}
 Suppose six pairwise distinct primes $p_i>127$ satisfy
 \begin{align}
@@ -119,7 +121,7 @@ Suppose six pairwise distinct primes $p_i>127$ satisfy
 Since $15+31-508=-462$, adding the equations and constants yields
 \[15(p_1+1)(p_2+1)+31(p_3+1)(p_4+1)=508(p_5+1)(p_6+1).\]
 By \eqref{eq:abundancy} and multiplicativity,
-\[(a,b)=(Kp_1p_2,Mp_3p_4)\]
+\[(a,b)=(K_0p_1p_2,M_0p_3p_4)\]
 is a solution. Define the reduced core and perimeter by
 \begin{equation}\label{eq:core}u=15p_1p_2,\quad v=31p_3p_4,\quad h=u+v=508p_5p_6.\end{equation}
 The six primes avoid the fixed prime divisors and are distinct, hence $(u,v)=1$.
@@ -135,10 +137,10 @@ x_5&=-1-\beta r-\gamma s,\\
 x_6&=\bigl(15(x_1+x_2)+31(x_3+x_4)-508x_5-462\bigr)/508.
 \end{align*}
 Direct expansion shows that these forms satisfy \eqref{eq:quad}--\eqref{eq:linear} identically. The geometric origin is as follows. Put $y_i=x_i-x_5$ for $1\le i\le4$, $y_5=x_5$, $\zeta=x_5+1$,
-\[U=(15y_1,31y_3,462y_5),\qquad V=(y_2,y_4,\zeta),\]
+\[\mathbf{U}=(15y_1,31y_3,462y_5),\qquad \mathbf{V}=(y_2,y_4,\zeta),\]
 and define the skew matrix
 \[A_{\alpha,\beta,\gamma}=\begin{pmatrix}0&\alpha&\beta\\-\alpha&0&\gamma\\-\beta&-\gamma&0\end{pmatrix}.\]
-The two prime equations become $U\cdot V=0$ together with $\zeta-y_5=1$; the displayed forms parameterize the slice of $V=A_{\alpha,\beta,\gamma}U$ by the latter affine equation.
+The two prime equations become $\mathbf{U}\cdot\mathbf{V}=0$ together with $\zeta-y_5=1$; the displayed forms parameterize the slice of $\mathbf{V}=A_{\alpha,\beta,\gamma}\mathbf{U}$ by the latter affine equation.
 
 Let $Z\ge100$, and restrict parameters and variables to
 \begin{equation}\label{eq:box}
@@ -201,9 +203,9 @@ For $p\nmid W$, the coordinate transformation is invertible modulo $p$. The form
 31\alpha-462\beta-1&\equiv0,&15\alpha+462\gamma+1&\equiv0\pmod p.\label{eq:bad3}
 \end{align}
 For completeness, the first two follow by substituting $\beta=-1/462$ and $\gamma=-1/462$, giving $x_2=\alpha s$ and $x_4=-\alpha r$. For the third set
-\[E=462(15\beta+31\gamma)+46,\quad D_1=31\alpha-462\beta-1,\quad D_2=15\alpha+462\gamma+1.\]
+\[\Delta=462(15\beta+31\gamma)+46,\quad D_1=31\alpha-462\beta-1,\quad D_2=15\alpha+462\gamma+1.\]
 Then
-\[508x_6(0,0)=-E,\quad 508\partial_r x_6+\beta E=-D_1,\quad 508\partial_s x_6+\gamma E=D_2,\quad 15D_1-31D_2=-E.\]
+\[508x_6(0,0)=-\Delta,\quad 508\partial_r x_6+\beta \Delta=-D_1,\quad 508\partial_s x_6+\gamma \Delta=D_2,\quad 15D_1-31D_2=-\Delta.\]
 These identities prove the equivalence since $508$ is invertible modulo $p$.
 
 Call a parameter triple \emph{good} when it avoids all three systems at every $p\nmid W$. For such a triple all six forms are nonzero modulo every $p\nmid W$. Since $p\ge13$, their zero sets cover at most $6p$ points of $\F_p^2$, and
@@ -237,11 +239,11 @@ In the first two systems a bad prime divides $0<\alpha\le2Z^2$. In the third it 
 \[0<31\alpha-462\beta-1\le72Z^2,\]
 where positivity holds for $Z\ge100$. Consequently, with an absolute implied constant,
 \begin{align*}
-E_{\rm tail}&\ll Z^4\sum_{p>P}p^{-2}
+N_{\rm tail}&\ll Z^4\sum_{p>P}p^{-2}
  +Z^3\sum_{p\le72Z^2}p^{-1}+Z^2\pi(72Z^2)\\
-&\ll Z^4/P+Z^3\log Z+Z^4/\log Z.
+&\ll Z^4/P+Z^3\log\log Z+Z^4/\log Z.
 \end{align*}
-The last estimate uses the classical bound $\pi(X)\ll X/\log X$~\cite{HW} and elementary bounds on the other two sums. Choose $P$ first so that the first term is at most $c_0Z^4/4$. Then increase $Z_0$, depending on this fixed $P$, so that complete blocks exist and the remaining terms are at most $c_0Z^4/4$. Subtracting the tail from \eqref{eq:small} leaves at least $c_0Z^4/2$ good triples. The order of choice is noncircular because $c_0$ does not depend on $P$.
+Here $\sum_{p>P}p^{-2}\ll 1/P$, while the prime reciprocal estimate $\sum_{p\le X}1/p\ll\log\log X$ and $\pi(X)\ll X/\log X$ bound the other two terms~\cite{HW}. Choose $P$ first so that the first term is at most $c_0Z^4/4$. Then increase $Z_0$, depending on this fixed $P$, so that complete blocks exist and the remaining terms are at most $c_0Z^4/4$. Subtracting the tail from \eqref{eq:small} leaves at least $c_0Z^4/2$ good triples. The order of choice is noncircular because $c_0$ does not depend on $P$.
 \end{proof}
 
 \subsection{Counting solutions with gcd exactly 3600}\label{sec:count}
@@ -269,8 +271,8 @@ The map $(u,v)\mapsto(a,b)$ is injective. Since $Z=\lfloor(\log Y)^\kappa\rfloor
 \]
 as asserted in \eqref{eq:goal}. For fixed $R>0$, take $\kappa=R+7$. Then $S_{3600}(x)/(x(\log x)^R)\gg_R\log x\to\infty$. Since $S(x)\ge S_{3600}(x)$, the unrestricted count satisfies the same limit. This proves Theorem~\ref{thm:lower}.
 
-\section{A logarithmic upper bound via two large primes}\label{sec:upper}
-Write $e(t)=\exp(2\pi i t)$ and $U=\log x$. Take $Y=\exp(\sqrt U)$
+\section{An upper bound of order \texorpdfstring{$x^2/(\log x)^2$}{x squared over (log x) squared}}\label{sec:upper}
+Write $e(t)=\exp(2\pi i t)$ and $U=\log x$. Take $z=\exp(\sqrt U)$
 and $x$ sufficiently large. All constants in this section are absolute.
 The proof uses the two largest prime factors of one entry of a solution.
 When $n=mrp$ and these primes $r,p$ occur to exponent one,
@@ -291,7 +293,7 @@ of the proof at this $x$.
 Write $P^+(m)$ for the largest prime factor of $m$, with $P^+(1)=1$.
 Let $G$ be the set of integers $n\le x$ with a representation
 \begin{equation}\label{eq:regular}
- n=mrp,\qquad p>r>\max(Y,P^+(m)),\qquad
+ n=mrp,\qquad p>r>\max(z,P^+(m)),\qquad
  p,r\ \text{prime},\qquad Q\nmid\sigma(m).
 \end{equation}
 The ordered factorization is unique because $p$ and $r$ are the
@@ -299,38 +301,38 @@ largest and second largest prime factors. Let $E$ be its complement
 in $[1,x]\cap\mathbb N$.
 
 \begin{lemma}\label{lem:exceptional}
-There is a set $B\subseteq[1,x]\cap\mathbb N$ of size $O(xU^{-10})$
-such that every $n\in E\setminus B$ has the form
+There is a set $\mathcal B\subseteq[1,x]\cap\mathbb N$ of size $O(xU^{-10})$
+such that every $n\in E\setminus \mathcal B$ has the form
 \begin{equation}\label{eq:oneprime}
  n=sp,\qquad s\le x^{1/10},\qquad p>x^{2/5}\ \text{prime},
  \qquad (p,s)=1 .
 \end{equation}
 \end{lemma}
 \begin{proof}
-Put into $B$ all $n\le\sqrt x$, all $n$ with $Q\mid\sigma(n)$, all
-$n$ divisible by a square $p^2$ with $p>Y$ prime, and all $n$ having
-a divisor $s>x^{1/10}$ with $P^+(s)\le Y$. The first three sets
-have combined size $O(\sqrt x+xU^{-79}+x/Y)$ by
-\eqref{eq:aux-modulus} and the estimate $\sum_{j>Y}j^{-2}\ll1/Y$.
+Put into $\mathcal B$ all $n\le\sqrt x$, all $n$ with $Q\mid\sigma(n)$, all
+$n$ divisible by a square $p^2$ with $p>z$ prime, and all $n$ having
+a divisor $s>x^{1/10}$ with $P^+(s)\le z$. The first three sets
+have combined size $O(\sqrt x+xU^{-79}+x/z)$ by
+\eqref{eq:aux-modulus} and the estimate $\sum_{j>z}j^{-2}\ll1/z$.
 For the fourth set use $x/s$ as the bound for the multiples of $s$.
-With $t=1/\log Y$ we have
+With $t=1/\log z$ we have
 \[
- \sum_{\substack{s>x^{1/10}\\P^+(s)\le Y}}\frac1s
- \le \exp(-tU/10)\prod_{p\le Y}(1-p^{-1+t})^{-1}
- \ll \exp(-\sqrt U/10)(\log Y)^{O(1)}\ll U^{-10}.
+ \sum_{\substack{s>x^{1/10}\\P^+(s)\le z}}\frac1s
+ \le \exp(-tU/10)\prod_{p\le z}(1-p^{-1+t})^{-1}
+ \ll \exp(-\sqrt U/10)(\log z)^{O(1)}\ll U^{-10}.
 \]
 Indeed $p^t\le\exp(1)$ on this range, so the linear terms in the
-logarithm of the product sum to $O(\log\log Y)$ by Mertens' theorem
+logarithm of the product sum to $O(\log\log z)$ by Mertens' theorem
 \cite{HW}. For $t\le1/4$ the higher terms have bounded sum.
-This proves the bound for $|B|$.
+This proves the bound for $|\mathcal B|$.
 
-If $n\notin B$ has at least two primes above $Y$, its two largest
+If $n\notin \mathcal B$ has at least two primes above $z$, its two largest
 primes each occur once. Removing them leaves a cofactor $m$ with
 $\sigma(m)\mid\sigma(n)$, so $Q\nmid\sigma(m)$ and $n\in G$.
-An $n\notin B$ cannot have all its primes at most $Y$, since then
-$n>\sqrt x$ would itself be an excluded divisor. Thus $n\in E\setminus B$
-has exactly one prime $p>Y$, occurring once. Its cofactor $s$ has
-$P^+(s)\le Y$ and hence $s\le x^{1/10}$. As $n>\sqrt x$, this gives
+An $n\notin \mathcal B$ cannot have all its primes at most $z$, since then
+$n>\sqrt x$ would itself be an excluded divisor. Thus $n\in E\setminus \mathcal B$
+has exactly one prime $p>z$, occurring once. Its cofactor $s$ has
+$P^+(s)\le z$ and hence $s\le x^{1/10}$. As $n>\sqrt x$, this gives
 $p>x^{2/5}$ and proves \eqref{eq:oneprime}.
 \end{proof}
 
@@ -351,7 +353,7 @@ By multiplicativity, the phase in \eqref{eq:hybrid} is
  \beta pr+\gamma(p+r)+\gamma.
 \]
 Partition each prime variable into intervals $(P,2P]$ and $(R,2R]$
-whose lower endpoints are $2^jY$ for integers $j\ge0$. In a nonempty
+whose lower endpoints are $2^jz$ for integers $j\ge0$. In a nonempty
 rectangle $PR\le x/m$. For fixed $r\in(R,2R]$ the allowed $p$ lie in
 the interval
 \[
@@ -362,14 +364,14 @@ We claim that the sum in each such rectangle is $O(PRU^{-18})$,
 including with these interval restrictions.
 
 Let $H=\lfloor PR/U^{40}\rfloor$. By Dirichlet approximation there
-are coprime integers $a,d$ with $1\le d\le H$ such that
-$\xi=\beta-a/d$ satisfies $|\xi|\le1/(dH)\le1/d^2$. Here
-$H\ge PR/(2U^{40})$ for large $x$, since $P,R\ge Y$.
+are coprime integers $\ell,q$ with $1\le q\le H$ such that
+$\xi=\beta-\ell/q$ satisfies $|\xi|\le1/(qH)\le1/q^2$. Here
+$H\ge PR/(2U^{40})$ for large $x$, since $P,R\ge z$.
 
-\emph{Denominators $d>U^{40}$.}
+\emph{Denominators $q>U^{40}$.}
 Remove the constant phase. Write the rectangle sum as
 \[
- B=\sum_{P<j\le2P} u_j
+ \Sigma=\sum_{P<j\le2P} u_j
         \sum_{R<k\le2R} v_k\,\chi_{j\in I_k}\,e(\beta jk),
  \qquad |u_j|,|v_k|\le1 .
 \]
@@ -380,50 +382,51 @@ sum on $I_k\cap I_{k'}$, an interval. The diagonal contributes
 $O(P^2R)$ after Cauchy--Schwarz. Grouping the other terms by
 $b=|k-k'|$ yields
 \[
- |B|^2\ll PR\left[P+
+ |\Sigma|^2\ll PR\left[P+
      \sum_{1\le b\le 2R}\min(P,\|\beta b\|^{-1})\right],
 \]
-where $\|u\|$ is the distance to the nearest integer and the minimum
-equals $P$ at integers. In a block of $\lfloor d/2\rfloor$ consecutive
-$b$ the points $\beta b\bmod1$ are $1/(2d)$-separated. Indeed, for
-$0<|j|\le d/2$ one has $\|aj/d\|\ge1/d$ and $|j\xi|\le1/(2d)$.
+where $\|\theta\|$ is the distance from $\theta$ to the nearest integer and the minimum
+equals $P$ at integers. In a block of $\lfloor q/2\rfloor$ consecutive
+$b$ the points $\beta b\bmod1$ are $1/(2q)$-separated. Indeed, for
+$0<|j|\le q/2$ one has $\|\ell j/q\|\ge1/q$ and $|j\xi|\le1/(2q)$.
 Grouping points by distance from the nearest integer now bounds the
-sum in each block by $O(P+d\log(2d))$. There are $O(1+R/d)$ blocks.
+sum in each block by $O(P+q\log(2q))$. There are $O(1+R/q)$ blocks.
 Consequently
 \[
- \frac{|B|^2}{P^2R^2}\ll
- \frac1R+\frac1d+\frac{\log(2d)}P+
-                  \frac{d\log(2d)}{PR}.
+ \frac{|\Sigma|^2}{P^2R^2}\ll
+ \frac1R+\frac1q+\frac{\log(2q)}P+
+                  \frac{q\log(2q)}{PR}.
 \]
-Here $d\le PR/U^{40}$, $\log(2d)\ll U$, and $P,R\ge\exp(\sqrt U)$.
+Here $q\le PR/U^{40}$, $\log(2q)\ll U$, and $P,R\ge\exp(\sqrt U)$.
 The right side is $O(U^{-39})$, which proves the claim in this case.
 
-\emph{Denominators $d\le U^{40}$.}
+\emph{Denominators $q\le U^{40}$.}
 Fix $r$. Apart from a constant of modulus one, its prime sum is
 \[
- \sum_{p\in I_r} e\bigl((ar/d+c/Q)p\bigr)e(\xi rp).
+ \sum_{p\in I_r} e\bigl((\ell r/q+c/Q)p\bigr)e(\xi rp).
 \]
-Set $M=dQ$. We have $(d,Q)=1$ and $M\le2U^{120}<Y$ for sufficiently
-large $x$. The average $K_r$ of $e((ar/d+c/Q)b)$ over the units $b$
+Set $M=qQ$. We have $(q,Q)=1$ and $M\le2U^{120}<z$ for sufficiently
+large $x$. The average $K_r$ of $e((\ell r/q+c/Q)b)$ over the units $b$
 modulo $M$ factors by the Chinese remainder theorem. Its factor at
-$Q$ is $-1/(Q-1)$ because $Q\nmid c$, and the factor at $d$ has
-modulus at most one. Thus $|K_r|\le1/(Q-1)$, also when $d=1$.
+$Q$ is $-1/(Q-1)$ because $Q\nmid c$, and the factor at $q$ has
+modulus at most one. Thus $|K_r|\le1/(Q-1)$, also when $q=1$.
 
-For $P\le s\le2P$ we have $M\le(\log s)^{242}$. Applying
+For $P\le w\le2P$ we have $M\le(\log w)^{242}$. Applying
 Siegel--Walfisz \cite[Theorem~12.1]{Kouk} to the reduced residue
 classes modulo $M$ and summing with their phases gives, uniformly
 for every subinterval $I\subseteq(P,2P]$,
 \[
- \sum_{p\in I} e\bigl((ar/d+c/Q)p\bigr)
+ \sum_{p\in I} e\bigl((\ell r/q+c/Q)p\bigr)
  = K_r\int_I\frac{du}{\log u}
-   +O\!\left(MP\exp(-c_0\sqrt{\log P})\right)
+   +O\!\left(MP\exp(-c_{\rm SW}\sqrt{\log P})\right)
 \]
-for a constant $c_0>0$. Every prime in the interval is coprime to
+for a constant $c_{\rm SW}>0$. Every prime in the interval is coprime to
 $M$. Partial summation inserts $e(\xi ru)$ in the integral and
-multiplies the error bound by $O(1+|\xi|RP)=O(U^{40})$. The new
-integral, including $K_r$, has modulus $O(P/Q)$. Since
-$\sqrt{\log P}\ge U^{1/4}$ and $M\le2U^{120}$, the total is
-$O(PU^{-18})$ for each $r$. Summing over $O(R)$ indices proves
+multiplies the error bound by $O(1+|\xi|RP)=O(U^{40})$. The main term,
+including $K_r$, is $O(P/Q)=O(PU^{-80})$. Since $\sqrt{\log P}\ge U^{1/4}$
+and $M\le2U^{120}$, the error is
+$O(PU^{160}\exp(-c_{\rm SW}U^{1/4}))=o(P/Q)$ uniformly in $r$.
+The total is therefore $O(PU^{-18})$ for each $r$. Summing over $O(R)$ indices proves
 the rectangle claim. The exponent $242$ in Siegel--Walfisz is
 fixed before $x$ varies, and its implied constant may be ineffective.
 
@@ -434,21 +437,21 @@ Uniqueness in \eqref{eq:regular} now gives \eqref{eq:hybrid}.
 \end{proof}
 
 \subsection{Counting additive triples}
-For $A\subseteq[1,x]\cap\mathbb N$ write
+For $\mathcal A\subseteq[1,x]\cap\mathbb N$ write
 \[
- F_{A,h}(\alpha)=\sum_{n\in A} e\!\left(\alpha n+h\sigma(n)/Q\right)
+ F_{\mathcal A,h}(\alpha)=\sum_{n\in \mathcal A} e\!\left(\alpha n+h\sigma(n)/Q\right)
 \]
-and write $F_h$ for the sum on the full interval. For $A_1,A_2,A_3$
-in this interval, the number of triples $a+b=d$ in $A_1\times A_2
-\times A_3$ with $\sigma(a)+\sigma(b)\equiv\sigma(d)\pmod Q$ is
+and write $F_h$ for the sum on the full interval. For $\mathcal A_1,\mathcal A_2,\mathcal A_3$
+in this interval, the number of triples $a+b=d$ in $\mathcal A_1\times \mathcal A_2
+\times \mathcal A_3$ with $\sigma(a)+\sigma(b)\equiv\sigma(d)\pmod Q$ is
 exactly
 \begin{equation}\label{eq:orthogonal}
  \frac1Q\sum_{h=0}^{Q-1}\int_0^1
-   F_{A_1,h}(\alpha)F_{A_2,h}(\alpha)
-                 \overline{F_{A_3,h}(\alpha)}\,d\alpha .
+   F_{\mathcal A_1,h}(\alpha)F_{\mathcal A_2,h}(\alpha)
+                 \overline{F_{\mathcal A_3,h}(\alpha)}\,d\alpha .
 \end{equation}
 This is orthogonality for the integer equality and for the congruence.
-Take one $A_i=G$ and the other two to be the full interval. The term
+Take one $\mathcal A_i=G$ and the other two to be the full interval. The term
 $h=0$, including its factor $1/Q$, is at most $x^2/Q$ by counting
 the pairs with $a+b=d$. For $1\le h<Q$, the integral has modulus at
 most $\sup_\alpha|F_{G,h}(\alpha)|\int_0^1|F_h(\alpha)|^2\,d\alpha$,
@@ -460,21 +463,21 @@ Every exact solution satisfies the congruence. Summing over the three
 positions of an entry in $G$ therefore contributes $O(x^2U^{-10})$.
 A fixed value of any one of $a,b,d$ allows at most $x$ choices for
 the ordered pair $(a,b)$, since $a+b=d$. Thus the solutions with an
-entry in the set $B$ of Lemma~\ref{lem:exceptional} also contribute
-$O(x|B|)=O(x^2U^{-10})$.
+entry in the set $\mathcal B$ of Lemma~\ref{lem:exceptional} also contribute
+$O(x|\mathcal B|)=O(x^2U^{-10})$.
 
 \subsection{Triples with one large prime in each entry}\label{sec:endpoint}
-It remains to count solutions with all three entries in $E\setminus B$.
+It remains to count solutions with all three entries in $E\setminus \mathcal B$.
 Apply \eqref{eq:oneprime} and write
 \[
- (a,b,d)=(s_1p_1,s_2p_2,s_3p_3),\qquad A_i=\sigma(s_i).
+ (a,b,d)=(s_1p_1,s_2p_2,s_3p_3),\qquad \sigma_i=\sigma(s_i).
 \]
 Here $1\le s_i\le x^{1/10}$, $p_i>x^{2/5}$, and $p_i\nmid s_i$.
 The primes in different entries may coincide. Since
-$\sigma(s_ip_i)=A_i(p_i+1)$, the two exact equations become
+$\sigma(s_ip_i)=\sigma_i(p_i+1)$, the two exact equations become
 \begin{align}
  s_1p_1+s_2p_2-s_3p_3&=0,\label{eq:cofactor-linear}\\
- A_1p_1+A_2p_2-A_3p_3&=A_3-A_1-A_2.\label{eq:sigma-linear}
+ \sigma_1p_1+\sigma_2p_2-\sigma_3p_3&=\sigma_3-\sigma_1-\sigma_2.\label{eq:sigma-linear}
 \end{align}
 
 If the coefficient matrix has rank two over $\mathbb Q$, choose two
@@ -483,10 +486,10 @@ column determines the other two uniquely. There are at most $x$
 choices for the free prime and at most $x^{3/10}$ ordered cofactor
 triples. These solutions contribute $O(x^{13/10})$.
 
-In rank one, $A_i/s_i$ has a common positive value $\rho$. The
+In rank one, $\sigma_i/s_i$ has a common positive value $\rho$. The
 left side of \eqref{eq:sigma-linear} is then $\rho$ times the left
 side of \eqref{eq:cofactor-linear}. Consistency forces
-$A_3=A_1+A_2$, and therefore $s_3=s_1+s_2$. Write
+$\sigma_3=\sigma_1+\sigma_2$, and therefore $s_3=s_1+s_2$. Write
 \[
  s_1=gu,\qquad s_2=gv,\qquad (u,v)=1,\qquad k=u+v.
 \]
@@ -517,8 +520,8 @@ bounds the rank-one contribution by a constant times
  \sum_{k\ge2}\frac1{\varphi(k)}
           \sum_{u=1}^{k-1}\frac1{u(k-u)}.
 \end{equation}
-The innermost sum is $2H_{k-1}/k$, where
-$H_j=\sum_{i=1}^j1/i$. Also $\varphi(k)\ge\sqrt{k/2}$: for
+Since $1/[u(k-u)]=(1/u+1/(k-u))/k$, the innermost sum is at most
+$2(1+\log k)/k$. Also $\varphi(k)\ge\sqrt{k/2}$: for
 $p^a\parallel k$ the factor $\varphi(p^a)^2/p^a=p^{a-2}(p-1)^2$
 is at least one except at $p^a=2$, where it is $1/2$.
 Thus the $k$-sum is bounded by a constant times
@@ -532,6 +535,26 @@ Combining the three counts gives
 \]
 Increasing the constant on a bounded interval gives the stated
 estimate for all $x\ge3$. This proves Theorem~\ref{thm:upper}.
+
+\begin{remark}[A conditional exponent of ten]
+The rank-one case requires positive integers $s_1,s_2,s_3$ with
+\[
+ s_1+s_2=s_3,\qquad
+ \frac{\sigma(s_1)}{s_1}=\frac{\sigma(s_2)}{s_2}=\frac{\sigma(s_3)}{s_3}.
+\]
+An exhaustive search found no such triple with $s_3\le 2\cdot10^6$.
+It grouped the integers up to that limit by the reduced fraction
+$\sigma(n)/n$ and tested pairwise sums within each group, allowing
+equal summands. Existence beyond the search range remains undecided here.
+
+If no such triple exists at any height, the rank-one contribution vanishes.
+Under this hypothesis the remaining estimates give
+\[
+ S(x)\ll \frac{x^2}{(\log x)^{10}}+x^{13/10}
+       \ll \frac{x^2}{(\log x)^{10}}.
+\]
+Theorem~\ref{thm:upper} gives exponent two unconditionally.
+\end{remark}
 
 \section{What remains open}\label{sec:open}
 The two estimates leave open whether $S(x)=x^{1+o(1)}$. Given
@@ -562,8 +585,8 @@ It remains open here whether $D(x)/x$ converges and what its limit would be.
 \bibitem{Guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B15.
 \bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford University Press, 2008.
 \bibitem{Kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},
-Graduate Studies in Mathematics, vol.~203, American Mathematical Society,
-Theorems~12.1 and~20.1. \href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
+Graduate Studies in Mathematics, vol.~203, American Mathematical Society, 2019.
+\href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
 \bibitem{Li} E. Li, \emph{A resolution of Erd\H{o}s Problem 1061 on the sum-of-divisors function}, arXiv:2606.25849, version 1, 24 June 2026, \url{https://arxiv.org/abs/2606.25849}.
 \end{thebibliography}
 \end{document}
