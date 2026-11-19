@@ -26,10 +26,10 @@ of such pairs with $\gcd(a,b)=3600$, divided by $x(\log x)^R$, tends
 to infinity. This answers Erd\H{o}s's question whether $S(x)\sim Cx$ in
 the negative. The lower bound uses Li's ruling with its denominator
 fixed at one and Bienvenu's theorem on prime patterns. In the other
-direction, for every fixed $0<\delta<2$ we obtain
-$S(x)\ll_\delta x^2/(\log x)^\delta$ by estimating exponential sums
-over the two largest prime factors of an integer. The order of growth
-between these bounds remains open.
+direction, we prove $S(x)\ll x^2/(\log x)^2$. A Fourier estimate
+treats entries with two large prime factors. In the remaining triples,
+the two defining equations give a congruence between primes whenever
+their coefficient rows are proportional. The order of growth remains open.
 \end{abstract}
 
 \section{The question and the bounds}
@@ -56,11 +56,11 @@ Consequently, for every fixed $R>0$,
 \end{theorem}
 
 \begin{theorem}[Upper bound for all pairs]\label{thm:upper}
-For every fixed $0<\delta<2$ and all $x\ge3$,
+For all real $x\ge3$,
 \[
- S(x)\ll_\delta \frac{x^2}{(\log x)^\delta}.
+ S(x)\ll \frac{x^2}{(\log x)^2}
 \]
-In particular $S(x)\ll x^2/\log x$.
+with an absolute implied constant.
 \end{theorem}
 
 The answer to the linear-asymptotic question is no. By
@@ -80,7 +80,9 @@ The analytic input is Bienvenu's theorem~\cite[Proposition~2.1]{Bienvenu}.
 Section~\ref{sec:upper} proves the upper bound independently. It keeps
 $a+b=d$ as an integer equality and imposes the divisor-sum equation
 modulo one prime. The two largest prime factors give cancellation in
-the associated Fourier sum. This research draft awaits
+the associated Fourier sum. For triples outside this estimate, the
+two exact equalities give linear equations in the remaining primes.
+This research draft awaits
 independent refereeing and formal verification.
 
 All logarithms are natural. Implicit constants are absolute unless a
@@ -268,8 +270,8 @@ The map $(u,v)\mapsto(a,b)$ is injective. Since $Z=\lfloor(\log Y)^\kappa\rfloor
 as asserted in \eqref{eq:goal}. For fixed $R>0$, take $\kappa=R+7$. Then $S_{3600}(x)/(x(\log x)^R)\gg_R\log x\to\infty$. Since $S(x)\ge S_{3600}(x)$, the unrestricted count satisfies the same limit. This proves Theorem~\ref{thm:lower}.
 
 \section{A logarithmic upper bound via two large primes}\label{sec:upper}
-Write $e(t)=\exp(2\pi i t)$ and $U=\log x$. Fix $0<\eta<1$ and put
-$Y=\exp(U^\eta)$. We work with sufficiently large $x$ depending on $\eta$.
+Write $e(t)=\exp(2\pi i t)$ and $U=\log x$. Take $Y=\exp(\sqrt U)$
+and $x$ sufficiently large. All constants in this section are absolute.
 The proof uses the two largest prime factors of one entry of a solution.
 When $n=mrp$ and these primes $r,p$ occur to exponent one,
 $\sigma(n)=\sigma(m)(r+1)(p+1)$. This supplies both a bilinear term
@@ -297,35 +299,39 @@ largest and second largest prime factors. Let $E$ be its complement
 in $[1,x]\cap\mathbb N$.
 
 \begin{lemma}\label{lem:exceptional}
-We have $|E|\ll_\eta xU^{-1+\eta}$.
+There is a set $B\subseteq[1,x]\cap\mathbb N$ of size $O(xU^{-10})$
+such that every $n\in E\setminus B$ has the form
+\begin{equation}\label{eq:oneprime}
+ n=sp,\qquad s\le x^{1/10},\qquad p>x^{2/5}\ \text{prime},
+ \qquad (p,s)=1 .
+\end{equation}
 \end{lemma}
 \begin{proof}
-The integers divisible by some $p^2$ with $p>Y$ number at most
-$x\sum_{j>Y}j^{-2}\ll x/Y$. Outside this set, any integer with at
-least two prime factors above $Y$ has the required ordered factorization.
-If $Q\mid\sigma(m)$ then $Q\mid\sigma(n)$ by multiplicativity, so
-\eqref{eq:aux-modulus} accounts for these exceptions.
+Put into $B$ all $n\le\sqrt x$, all $n$ with $Q\mid\sigma(n)$, all
+$n$ divisible by a square $p^2$ with $p>Y$ prime, and all $n$ having
+a divisor $s>x^{1/10}$ with $P^+(s)\le Y$. The first three sets
+have combined size $O(\sqrt x+xU^{-79}+x/Y)$ by
+\eqref{eq:aux-modulus} and the estimate $\sum_{j>Y}j^{-2}\ll1/Y$.
+For the fourth set use $x/s$ as the bound for the multiples of $s$.
+With $t=1/\log Y$ we have
+\[
+ \sum_{\substack{s>x^{1/10}\\P^+(s)\le Y}}\frac1s
+ \le \exp(-tU/10)\prod_{p\le Y}(1-p^{-1+t})^{-1}
+ \ll \exp(-\sqrt U/10)(\log Y)^{O(1)}\ll U^{-10}.
+\]
+Indeed $p^t\le\exp(1)$ on this range, so the linear terms in the
+logarithm of the product sum to $O(\log\log Y)$ by Mertens' theorem
+\cite{HW}. For $t\le1/4$ the higher terms have bounded sum.
+This proves the bound for $|B|$.
 
-It remains to count integers of the form $sv$, where $P^+(s)\le Y$
-and $v$ is either one or a prime. For $s\le\sqrt x$, the prime number
-theorem bounds the number of possibilities for $v$ by $O(x/(sU))$,
-including $v=1$. Mertens' product estimate~\cite{HW} gives
-\[
- \sum_{P^+(s)\le Y}\frac1s
-     =\prod_{p\le Y}(1-1/p)^{-1}\ll\log Y.
-\]
-For $s>\sqrt x$, use $x/s$ as the bound for $v$. Put
-$t=1/\log Y$. Then
-\[
- \sum_{\substack{s>\sqrt x\\P^+(s)\le Y}}\frac1s
- \le \exp(-tU/2)\prod_{p\le Y}(1-p^{-1+t})^{-1}
- \ll \exp(-U^{1-\eta}/2)(\log Y)^{O(1)}.
-\]
-Indeed $p^t\le \exp(1)$ for $p\le Y$, and for $t\le1/4$ the
-quadratic and higher terms in the logarithm of the product sum to
-$O(1)$. The linear terms sum to $O(\log\log Y)$ by Mertens' theorem.
-This tail is $O_\eta(U^{-2})$. The contribution from $s\le\sqrt x$
-is $O(x\log Y/U)$, which proves the lemma.
+If $n\notin B$ has at least two primes above $Y$, its two largest
+primes each occur once. Removing them leaves a cofactor $m$ with
+$\sigma(m)\mid\sigma(n)$, so $Q\nmid\sigma(m)$ and $n\in G$.
+An $n\notin B$ cannot have all its primes at most $Y$, since then
+$n>\sqrt x$ would itself be an excluded divisor. Thus $n\in E\setminus B$
+has exactly one prime $p>Y$, occurring once. Its cofactor $s$ has
+$P^+(s)\le Y$ and hence $s\le x^{1/10}$. As $n>\sqrt x$, this gives
+$p>x^{2/5}$ and proves \eqref{eq:oneprime}.
 \end{proof}
 
 \subsection{A Fourier bound for the remaining integers}
@@ -334,7 +340,7 @@ For the set $G$ in \eqref{eq:regular},
 \begin{equation}\label{eq:hybrid}
  \sup_{\substack{\alpha\in\mathbb R\\1\le h<Q,\ h\in\mathbb Z}}
  \left|\sum_{n\in G}e\!\left(\alpha n+\frac{h\sigma(n)}Q\right)\right|
- \ll_\eta xU^{-10}.
+ \ll xU^{-10}.
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -352,7 +358,7 @@ the interval
  I_r=(P,2P]\cap(r,\infty)\cap(0,x/(mr)] .
 \]
 The remaining restrictions on $r$ are primality and $r>P^+(m)$.
-We claim that the sum in each such rectangle is $O_\eta(PRU^{-18})$,
+We claim that the sum in each such rectangle is $O(PRU^{-18})$,
 including with these interval restrictions.
 
 Let $H=\lfloor PR/U^{40}\rfloor$. By Dirichlet approximation there
@@ -389,8 +395,8 @@ Consequently
  \frac1R+\frac1d+\frac{\log(2d)}P+
                   \frac{d\log(2d)}{PR}.
 \]
-Here $d\le PR/U^{40}$, $\log(2d)\ll U$, and $P,R\ge\exp(U^\eta)$.
-The right side is $O_\eta(U^{-39})$, which proves the claim in this case.
+Here $d\le PR/U^{40}$, $\log(2d)\ll U$, and $P,R\ge\exp(\sqrt U)$.
+The right side is $O(U^{-39})$, which proves the claim in this case.
 
 \emph{Denominators $d\le U^{40}$.}
 Fix $r$. Apart from a constant of modulus one, its prime sum is
@@ -403,27 +409,27 @@ modulo $M$ factors by the Chinese remainder theorem. Its factor at
 $Q$ is $-1/(Q-1)$ because $Q\nmid c$, and the factor at $d$ has
 modulus at most one. Thus $|K_r|\le1/(Q-1)$, also when $d=1$.
 
-For $P\le s\le2P$ we have $M\le(\log s)^{121/\eta}$. Applying
+For $P\le s\le2P$ we have $M\le(\log s)^{242}$. Applying
 Siegel--Walfisz \cite[Theorem~12.1]{Kouk} to the reduced residue
 classes modulo $M$ and summing with their phases gives, uniformly
 for every subinterval $I\subseteq(P,2P]$,
 \[
  \sum_{p\in I} e\bigl((ar/d+c/Q)p\bigr)
  = K_r\int_I\frac{du}{\log u}
-   +O_\eta\!\left(MP\exp(-c_0\sqrt{\log P})\right)
+   +O\!\left(MP\exp(-c_0\sqrt{\log P})\right)
 \]
 for a constant $c_0>0$. Every prime in the interval is coprime to
 $M$. Partial summation inserts $e(\xi ru)$ in the integral and
 multiplies the error bound by $O(1+|\xi|RP)=O(U^{40})$. The new
 integral, including $K_r$, has modulus $O(P/Q)$. Since
-$\sqrt{\log P}\ge U^{\eta/2}$ and $M\le2U^{120}$, the total is
-$O_\eta(PU^{-18})$ for each $r$. Summing over $O(R)$ indices proves
-the rectangle claim. The exponent $121/\eta$ in Siegel--Walfisz is
+$\sqrt{\log P}\ge U^{1/4}$ and $M\le2U^{120}$, the total is
+$O(PU^{-18})$ for each $r$. Summing over $O(R)$ indices proves
+the rectangle claim. The exponent $242$ in Siegel--Walfisz is
 fixed before $x$ varies, and its implied constant may be ineffective.
 
 Finally there are $O(U^2)$ rectangles for each $m$, each with
 $PR\le x/m$ if nonempty. Their bounds sum over $m\le x$ to
-$O_\eta(xU^{-16}\sum_{m\le x}1/m)=O_\eta(xU^{-15})$.
+$O(xU^{-16}\sum_{m\le x}1/m)=O(xU^{-15})$.
 Uniqueness in \eqref{eq:regular} now gives \eqref{eq:hybrid}.
 \end{proof}
 
@@ -448,18 +454,84 @@ the pairs with $a+b=d$. For $1\le h<Q$, the integral has modulus at
 most $\sup_\alpha|F_{G,h}(\alpha)|\int_0^1|F_h(\alpha)|^2\,d\alpha$,
 whichever position is restricted. Parseval gives
 $\int_0^1|F_h|^2=\lfloor x\rfloor$. Lemma~\ref{lem:hybrid} therefore
-bounds \eqref{eq:orthogonal} by $x^2/Q+O_\eta(x^2U^{-10})$.
+bounds \eqref{eq:orthogonal} by $x^2/Q+O(x^2U^{-10})$.
 
-An exact solution satisfies the congruence. Summing the last bound
-over the three possible positions of an entry in $G$ counts every
-solution with at least one such entry. In the remaining solutions
-both $a$ and $b$ belong to $E$, giving at most $|E|^2$ ordered
-pairs. By Lemma~\ref{lem:exceptional} and $Q\ge U^{80}$,
+Every exact solution satisfies the congruence. Summing over the three
+positions of an entry in $G$ therefore contributes $O(x^2U^{-10})$.
+A fixed value of any one of $a,b,d$ allows at most $x$ choices for
+the ordered pair $(a,b)$, since $a+b=d$. Thus the solutions with an
+entry in the set $B$ of Lemma~\ref{lem:exceptional} also contribute
+$O(x|B|)=O(x^2U^{-10})$.
+
+\subsection{Triples with one large prime in each entry}\label{sec:endpoint}
+It remains to count solutions with all three entries in $E\setminus B$.
+Apply \eqref{eq:oneprime} and write
 \[
- S(x)\ll_\eta x^2\bigl(U^{-80}+U^{-10}+U^{-2+2\eta}\bigr).
+ (a,b,d)=(s_1p_1,s_2p_2,s_3p_3),\qquad A_i=\sigma(s_i).
 \]
-For each fixed $0<\delta<2$ take $\eta=1-\delta/2$.
-This proves Theorem~\ref{thm:upper}.
+Here $1\le s_i\le x^{1/10}$, $p_i>x^{2/5}$, and $p_i\nmid s_i$.
+The primes in different entries may coincide. Since
+$\sigma(s_ip_i)=A_i(p_i+1)$, the two exact equations become
+\begin{align}
+ s_1p_1+s_2p_2-s_3p_3&=0,\label{eq:cofactor-linear}\\
+ A_1p_1+A_2p_2-A_3p_3&=A_3-A_1-A_2.\label{eq:sigma-linear}
+\end{align}
+
+If the coefficient matrix has rank two over $\mathbb Q$, choose two
+columns with nonzero determinant. Fixing the prime in the remaining
+column determines the other two uniquely. There are at most $x$
+choices for the free prime and at most $x^{3/10}$ ordered cofactor
+triples. These solutions contribute $O(x^{13/10})$.
+
+In rank one, $A_i/s_i$ has a common positive value $\rho$. The
+left side of \eqref{eq:sigma-linear} is then $\rho$ times the left
+side of \eqref{eq:cofactor-linear}. Consistency forces
+$A_3=A_1+A_2$, and therefore $s_3=s_1+s_2$. Write
+\[
+ s_1=gu,\qquad s_2=gv,\qquad (u,v)=1,\qquad k=u+v.
+\]
+Equation~\eqref{eq:cofactor-linear} gives $up_1+vp_2=kp_3$.
+Reducing modulo $k$ and using $(u,k)=1$ gives
+\begin{equation}\label{eq:prime-congruence}
+ p_2\equiv p_1\pmod k .
+\end{equation}
+For an upper bound we count all pairs of primes satisfying this
+congruence and $p_i\le x/s_i$ for $i=1,2$. Each such pair determines
+at most one $p_3$. We retain the lower bound on $p_1$ so that
+$p_1>x^{2/5}>k$, since $k=s_3/g\le x^{1/10}$. The residue in
+\eqref{eq:prime-congruence} is thus a unit even if $p_1=p_2$.
+
+The prime number theorem gives $O(x/(s_1 U))$ choices for $p_1$.
+For each, the Brun--Titchmarsh inequality
+\cite[Theorem~20.1]{Kouk} with $X=x/s_2$ gives
+\[
+ \#\{p_2\le X:p_2\equiv p_1\pmod k\}
+ \ll\frac{X}{\varphi(k)\log(2X/k)}
+ \ll\frac{x}{s_2\varphi(k)U}.
+\]
+Here $X/k\ge x^{4/5}$, so the bound is uniform in the cofactors.
+Extending the sum of these nonnegative estimates to all $g,u,v\ge1$
+bounds the rank-one contribution by a constant times
+\begin{equation}\label{eq:endpoint-sum}
+ \frac{x^2}{U^2}\sum_{g\ge1}\frac1{g^2}
+ \sum_{k\ge2}\frac1{\varphi(k)}
+          \sum_{u=1}^{k-1}\frac1{u(k-u)}.
+\end{equation}
+The innermost sum is $2H_{k-1}/k$, where
+$H_j=\sum_{i=1}^j1/i$. Also $\varphi(k)\ge\sqrt{k/2}$: for
+$p^a\parallel k$ the factor $\varphi(p^a)^2/p^a=p^{a-2}(p-1)^2$
+is at least one except at $p^a=2$, where it is $1/2$.
+Thus the $k$-sum is bounded by a constant times
+$\sum_{k\ge2}\log(2k)/k^{3/2}<\infty$. Both sums in
+\eqref{eq:endpoint-sum} contribute absolute constants.
+
+Combining the three counts gives
+\[
+ S(x)\ll x^2 U^{-10}+x^{13/10}+\frac{x^2}{U^2}
+       \ll \frac{x^2}{(\log x)^2}.
+\]
+Increasing the constant on a bounded interval gives the stated
+estimate for all $x\ge3$. This proves Theorem~\ref{thm:upper}.
 
 \section{What remains open}\label{sec:open}
 The two estimates leave open whether $S(x)=x^{1+o(1)}$. Given
@@ -491,7 +563,7 @@ It remains open here whether $D(x)/x$ converges and what its limit would be.
 \bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford University Press, 2008.
 \bibitem{Kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},
 Graduate Studies in Mathematics, vol.~203, American Mathematical Society,
-Theorem~12.1. \href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
+Theorems~12.1 and~20.1. \href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
 \bibitem{Li} E. Li, \emph{A resolution of Erd\H{o}s Problem 1061 on the sum-of-divisors function}, arXiv:2606.25849, version 1, 24 June 2026, \url{https://arxiv.org/abs/2606.25849}.
 \end{thebibliography}
 \end{document}
