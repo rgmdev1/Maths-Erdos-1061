@@ -26,6 +26,11 @@ up to sum $x$ is $\kappa x+O_\epsilon(x^{3/7+\epsilon})$, where
 $\kappa$ is positive exactly when a witness exists.
 At every height, a witness is impossible if two of $a/g,b/g,(a+b)/g$
 are powers of primes below 1,000, where $g=\gcd(a,b)$.
+Independently, any witness with at most four distinct primes across
+these three reduced entries must have $a+b>2.5\times10^{62}$.
+Such a witness at any height would give a new solution to the
+Goormaghtigh equation. Witnesses involving five or more primes
+remain possible above the unrestricted $10^{15}$ search bound.
 The exact order of growth remains unresolved, and the manuscript awaits
 independent review. See the [public problem record](https://www.erdosproblems.com/1061).
 
@@ -39,6 +44,11 @@ Section 5 gives a sharp count when the prime factors of $a/g$, $b/g$
 and $(a+b)/g$ belong to a fixed finite set, where $g=\gcd(a,b)$ can
 be arbitrary. For the prime set $\{2,3\}$ the count of ordered pairs
 is $(101/324)x+O(1)$.
+Section 5 also determines the count when those reduced entries use at
+most two distinct primes of any size. It is
+$c_2x+O(\log x/\log\log x)$ with $c_2=0.4274760656063457\ldots$.
+The coefficient is an explicit sum over primes of the form $2^r\pm1$,
+with one extra term from the consecutive prime powers 8 and 9.
 
 The [fixed-denominator note](erdos_1061_fixed_denominator.pdf) and
 [earlier upper-bound note](erdos_1061_growing_dimension_upper_bound.pdf)
@@ -117,6 +127,16 @@ give equal relative indices. Neither 3 nor 7 completes that pair.
 
 ~~~sh
 python3 checks/check_prime_power_pairs.py
+~~~
+
+The four-prime height bound uses a separate exact search for integers
+whose digits are all ones in two bases, with at least three digits in
+each. Combining the search with published results of Bennett, Garbuz
+and Marten leaves only 31 and 8191 through $10^{35}$. The script uses
+the Python standard library.
+
+~~~sh
+python3 checks/check_repunit_height.py
 ~~~
 
 To rebuild the main PDF in the build directory, run the following

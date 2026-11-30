@@ -800,69 +800,99 @@ and $e=v_p(g)$. Its contribution to $I(gn)/I(g)$ is
 For a prescribed common value $\lambda>1$, the prime exponents of
 $g$ at distinct reduced entries can therefore be chosen independently.
 
+Write $R_j(z)=1+z+\cdots+z^{j-1}$. The following form of the
+two-prime abundancy result of Ryan~\cite[Theorem~1.2]{Ryan2013}
+applies after the primes outside two reduced entries have cancelled.
+We include the argument to cover zero exponents in $g$ as well.
+
 \begin{lemma}\label{lem:repunit}
-Suppose $u,v,u+v$ are all prime powers. They occur in $\mathcal H$
-for some $g$ if and only if one integer has a representation
-$1+z+\cdots+z^{m_z}$, $m_z\ge2$, in each of the three bases
-$z\in\{u,v,u+v\}$. This is impossible if one of the bases is $2$,
-or if at least two bases are at most $10^5$.
+Let $s=p^a$ and $t=q^b$ be positive powers of distinct primes.
+For some $g$, the two relative indices $I(gs)/I(g)$ and
+$I(gt)/I(g)$ equal a given $\lambda>1$ if and only if
+\[
+ 1+\frac{1}{\lambda-1}=R_i(s)=R_j(t)
+ \quad\text{for integers }i,j\ge3 .
+\]
+In that case $v_p(g)=a(i-1)-1$ and $v_q(g)=b(j-1)-1$.
 \end{lemma}
 \begin{proof}
-Put $T=1/(\lambda-1)$. For each base $z=p^a$ the identity
-$T(z-1)=z(p^{e+1}-1)$ has integral right side. Since
-$(u+v-1)-(u-1)-(v-1)=1$, it follows that $T$ is an integer.
-Now $p^a-1$ divides $p^{e+1}-1$, so $a\mid e+1$ by the gcd
-identity for powers. Writing $e+1=am_z$ gives
-$T=z+\cdots+z^{m_z}$. In particular $T$ is divisible by all
-three pairwise coprime bases, so it exceeds each base and every
-$m_z$ is at least two. Conversely, given the three representations
-of $T+1$, set $v_p(g)=am_z-1$ at each of the three primes.
-The displayed formula gives $F_z(e)=1+1/T$ in every case.
+Put $T=1/(\lambda-1)$, $m=v_p(g)+1$, $n=v_q(g)+1$.
+Then $T=s(p^m-1)/(s-1)=t(q^n-1)/(t-1)$.
+Set $d=(a,m)$, $X=p^d$, $A=a/d$ and $M=m/d$.
+The reduced denominator of $T$ is $D=R_A(X)$ and its numerator
+is $N=X^A R_M(X)$, since $(p^a-1,p^m-1)=p^d-1$.
+In particular $D+N=R_{A+M}(X)$. The same calculation in base
+$Y=q^{(b,n)}$ represents both $D$ and $D+N$ as repunits in $Y$.
+If $D>1$, this gives two distinct common repunits of lengths at
+least two in the fixed distinct bases $X,Y$. The uniqueness
+theorem of He and Togb\'e~\cite{HT} excludes this. Thus $D=1$,
+$a\mid m$ and $b\mid n$. We obtain
+$T+1=R_{1+m/a}(s)=R_{1+n/b}(t)$. The integer $T$ is divisible
+by $st$, so it exceeds each base and both lengths are at least three.
+Conversely, assigning the two stated valuations gives the required
+relative indices by the formula for $F_z$.
+\end{proof}
 
-If a base is $2$, the other two are odd and differ by two.
-Then $T\equiv 2\bmod 4$ from the base $2$ representation. One
-odd base satisfies $z\equiv3\bmod 4$. Since $T$ is even, $m_z$
-is even, and pairing consecutive powers in $z+\cdots+z^{m_z}$
-gives $4\mid T$, a contradiction.
-For two distinct bases at most $10^5$, Bennett, Garbuz and Marten
-\cite[Theorem~3]{BGM} prove that the only pairs with a common
-repunit of length at least three are $(2,5)$ and $(2,90)$.
-Both include the excluded base $2$.
+The same integer must be a repunit in all three bases when all
+three reduced entries are prime powers, and the three prescribed
+valuations then suffice. If one entry is $2$, the other two are
+odd and differ by two (the entries exceed one). One odd base
+$z$ is $3\bmod4$. From base $2$ we have $T\equiv2\bmod4$.
+In base $z$, an even sum $T=z+\cdots+z^{j-1}$ has an even number
+of terms, and each consecutive pair sums to $0\bmod4$.
+This contradiction excludes such a triple.
+
+\begin{theorem}\label{thm:repunit-height}
+If a triple in $\mathcal H$ has two reduced prime-power entries
+$s<t$, their common repunit $1+1/(\lambda-1)$ exceeds $10^{35}$,
+$t>10^5$, and $g(u+v)>2.5\cdot10^{62}$.
+Consequently, up to that height every witness needs at least five
+distinct prime divisors of $uv(u+v)$. Under the Goormaghtigh
+conjecture the same five-prime requirement holds at every height.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:repunit} the pair gives a solution of the
+Goormaghtigh equation $R_i(s)=R_j(t)$ with $i>j\ge3$. The
+two known solutions have bases $(2,5)$ and $(2,90)$. The second
+has a composite base with two prime divisors. For the first,
+additivity forces the third entry to be $3$ or $7$, both excluded
+by the preceding parity argument. Bennett, Garbuz and Marten
+\cite[Theorems~2--4]{BGM} classify all solutions with $t\le10^5$
+or $i\le5$, giving $t>10^5$ and $i\ge6$.
+
+For completeness, the accompanying
+\texttt{checks/check\_repunit\_height.py} checks every remaining
+value up to $B=10^{35}$ with exact integer arithmetic. For each
+$6\le i\le\lfloor\log_2(B+1)\rfloor$ and $3\le j<i$, enumerate
+$2\le s\le\lfloor B^{1/(i-1)}\rfloor$. A pair of lengths already
+classified by \cite[Theorem~4]{BGM} may be omitted, as may a
+length $j$ with $R_j(100001)>B$. The computation removes residues
+$s\bmod63$ for which $R_i(s)$ is outside the image of $R_j$
+modulo $63$. For $V=R_i(s)\le B$ the only possible partner is
+$t=\lfloor V^{1/(j-1)}\rfloor$, since $t^{j-1}<R_j(t)<(t+1)^{j-1}$
+for $j\ge3$. Testing $R_j(t)=V$ leaves no further solutions.
+
+Now $T=1/(\lambda-1)\ge10^{35}$. From
+$p^m=1+(1-1/s)T>T/2$ and its counterpart at $q$ we have
+$g\ge p^{m-1}q^{n-1}>T^2/(4pq)$. Since $p\le s$, $q\le t$,
+$u+v\ge t$, and $s^5\le T$ by $i\ge6$, it follows that
+\[
+ g(u+v)>\frac{T^2}{4s}\ge\frac{T^{9/5}}4\ge2.5\cdot10^{62}.
+\]
+With at most four primes distributed among the three pairwise
+coprime entries exceeding one, at least two entries must be prime
+powers. The Goormaghtigh conjecture asserts that the two solutions
+already excluded are the only ones at any height.
 \end{proof}
 
 \begin{remark}[Four-prime exclusion]
-No triple in $\mathcal H$ has $uv(u+v)$ supported on $\{2,3,5,7\}$,
-regardless of $g$. We use the complete unit-equation tables of
-von K\"anel and Matschke~\cite{vKM}. The largest sum in their table
-for primes up to $17$ is $H=27{,}295{,}744$. Restricting to primes
-up to $7$ gives $63$ reduced triples up to order. Of these, $23$
-contain $1$. Each remaining triple has at least two prime-power
-entries by pairwise coprimality.
-
-For such entries $s=p^a<t=q^b$, equality of their relative indices
-requires $T=s(p^m-1)/(s-1)=t(q^n-1)/(t-1)$ with $m,n\ge1$.
-The denominator of $T$ divides both $(s-1)/(p-1)$ and $(t-1)/(q-1)$.
-When these are coprime, $T$ is an integer divisible by $st$, and the
-argument of Lemma~\ref{lem:repunit} gives a common repunit of length at
-least three in both bases. In $34$ of the triples one can choose
-such $s,t\le10^5$. The small-base theorem~\cite[Theorem~3]{BGM}
-leaves only $(2,5)$ among pairs of prime powers. In this case the
-third entry is $3$ or $7$, and Lemma~\ref{lem:repunit} excludes both.
-
-For the remaining six triples take the pairs
-\[
- (4,25),\ (9,49),\ (25,49),\ (25,81),\ (49,625),\ (81,256).
-\]
-Write $A=s(t-1)$, $B=t(s-1)$ and divide both by $\gcd(A,B)$ to
-obtain $A',B'$. The necessary equation is
-$B'q^n+(A'-B')=A'p^m$. Its three entries are pairwise coprime
-since $p\nmid B'$, $q\nmid A'$ and $(A',B')=1$. In each of the
-six cases all prime factors of $A'B'(A'-B')$ are at most $17$.
-The height bound therefore gives $A'p^m\le H$. Direct enumeration
-of these powers gives no solution in any case.
-The accompanying \texttt{checks/check\_four\_prime\_support.py}
-verifies the counts and the six exclusions using the single
-published height bound.
+The unit-equation tables of von K\"anel and Matschke~\cite{vKM}
+give largest sum $27{,}295{,}744$ for primes up to $17$.
+Restricting to $\{2,3,5,7\}$ gives $63$ reduced triples up to
+order. Of these, $23$ contain $1$. Each of the other $40$ has a
+pair of prime-power entries at most $10^5$, as verified by
+\texttt{checks/check\_four\_prime\_support.py}. Thus
+Theorem~\ref{thm:repunit-height} excludes all $63$ for every $g$.
 \end{remark}
 
 \begin{theorem}\label{thm:two-powers}
@@ -879,7 +909,7 @@ relative indices is equivalent to
 \[
  T=\frac{s(p^m-1)}{s-1}=\frac{t(q^n-1)}{t-1}.
 \]
-Here $T$ can be rational. We first bound all four exponents. Write
+We bound all four exponents directly. Write
 $A=s(t-1)$, $B=t(s-1)$, $K=\max(a,b)$ and $J=\max(m,n)$.
 The equation is $Ap^m-Bq^n=A-B=t-s$. Consequently
 \[
@@ -1385,35 +1415,80 @@ on $M$ belongs to $\mathcal D(u,v)$, and $kd\le y$. Its contribution
 to $c(P_y)$ is at least $y^{-1}\prod_{p\le y}(1-1/p)$.
 Mertens' product theorem and Theorem~\ref{thm:lower} give the claim.
 
-\begin{remark}[An explicit coefficient]
-For $P=\{2,3\}$, write $\Phi_6(t)=\#\{h\in\N:h\le t,\ (h,6)=1\}$.
-Then for every $x\ge0$,
+\subsection{Two distinct primes of arbitrary size}
+Let $S_{\le2}(x)$ count the pairs for which $uv(u+v)$ has at
+most two distinct prime divisors. The primes may vary with the pair.
+
+\begin{theorem}\label{thm:any-two}
+As $x\to\infty$,
+\[
+ S_{\le2}(x)=c_2x+O\left(\frac{\log x}{\log\log x}\right),
+ \qquad c_2=0.4274760656063457\ldots .
+\]
+The coefficient is the convergent series
+\[
+ c_2=\frac{1}{162}
+   +\sum_{\substack{r\ge1\\2^r+1\ {\rm prime}}}\frac{2}{(2^r+1)^2}
+   +\sum_{\substack{r\ge2\\2^r-1\ {\rm prime}}}
+       \frac{2(2^r-2)}{4^r(2^r-1)} .
+\]
+\end{theorem}
+\begin{proof}
+Since $u,v,u+v$ are pairwise coprime, one is $1$. The pair $(g,g)$
+never works since $I(2g)>I(g)$. Hence the reduced entries, up to
+interchange of the summands, are $1,s,t$, where $s=p^a$ and
+$t=s+1=q^b$ are powers of distinct primes. Put $m=v_p(g)+1$
+and $n=v_q(g)+1$. Dividing the divisor-sum equation by $\sigma(g)$
+and subtracting $1+s=t$ gives
+\[
+ \frac{s-1}{p^m-1}=\frac{t-1}{q^n-1},
+ \qquad (s-1)q^n=p^{a+m}-1 .
+\]
+Thus $p^a-1\mid p^{a+m}-1$ and $a\mid m$.
+Write $k=1+m/a$. Then $R_k(s)=q^n$ with $q\mid s+1$.
+Reduction modulo $q$ gives $2\mid k$, since for odd $k$ the
+alternating sum is $1$. Write $k=2h$. Then
+\[
+ q^n=(s+1)R_h(s^2),\qquad v_q(R_h(s^2))=v_q(h).
+\]
+The valuation equality follows by lifting the exponent, also for
+$q=2$ since then $s^2\equiv1\bmod8$. For $h>1$ the factor
+$R_h(s^2)>h$ cannot equal $q^{v_q(h)}$. Thus $k=2$, $m=a$
+and $n=b$. Conversely these valuations give a solution by the
+displayed equation. Exactly the multipliers
+$g=p^{a-1}q^{b-1}w$ with $(w,pq)=1$ occur.
+
+One of $s,t$ is $2^r$. An odd prime power $q^b$ greater than one
+can lie one unit from $2^r$ with $b>1$ only for $(2^r,q^b)=(8,9)$.
+Indeed, for $b>1$ odd each of $q^b\pm1$ has an odd factor
+$(q^b\pm1)/(q\pm1)>1$. For even $b$ we have $q^b+1\equiv2\bmod8$,
+and $q^b-1$ is a power of two only when $q^{b/2}-1$ and
+$q^{b/2}+1$ are $2$ and $4$. The other cases are therefore exactly
+the odd primes $2^r\pm1$.
+
+Put $d=p^{a-1}q^{b-1}$. Counting the allowed $w\le x/(td)$ in
+both orders gives $2(1-1/p)(1-1/q)x/(td)+O(1)$ per pair of
+prime powers, by inclusion-exclusion. For $(s,t)=(8,9)$ this
+coefficient is $1/162$. Substituting $s=2^r$ or $t=2^r$ gives the
+two sums in the statement. In either case $td\ge4^r/2$ and each
+coefficient is at most $2/4^r$. Truncate at
+$L=\lceil\log_4(2x)\rceil$. Larger exponents give no solutions up
+to $x$ and their coefficient tail contributes $O(x4^{-L})=O(1)$.
+If $2^r-1$ is prime then $r$ is prime, and if $2^r+1$ is prime
+then $r$ is a power of two. Thus the number of individual
+$O(1)$ errors is $O(L/\log L)$ by the elementary prime-counting
+upper bound. For the stated decimal it suffices to test primality
+through $r=32$. The omitted coefficient is at most
+$4\sum_{r>32}4^{-r}<7.3\cdot10^{-20}$.
+\end{proof}
+
+For $P=\{2,3\}$ the classification gives just $(s,t)=(2,3),(3,4),(8,9)$,
+with $td=3,8,108$. Writing $\Phi_6(y)=\#\{w\le y:(w,6)=1\}$ for
+positive integers $w$, we recover the exact count
 \[
  S_{\{2,3\}}(x)=2\bigl(\Phi_6(x/3)+\Phi_6(x/8)+\Phi_6(x/108)\bigr)
               =\frac{101}{324}x+O(1).
 \]
-Indeed, pairwise coprimality forces one reduced entry to be $1$.
-Apart from $(1,1,2)$, the two other entries are consecutive positive
-powers of $2$ and $3$. The only possibilities are $(2,3),(3,4),(8,9)$.
-For $2^s=3^t+1$, reduction modulo $8$ gives $s=2,t=1$.
-For $3^t=2^s+1$ with $t$ odd, $(3^t-1)/2$ is odd and hence $1$.
-For $t$ even, $3^{t/2}-1$ and $3^{t/2}+1$ are powers of two differing
-by two, hence $2$ and $4$.
-
-The pair $(g,g)$ never works since $I(2g)>I(g)$. Write the
-remaining multipliers as $g=2^i3^j h$ with $(h,6)=1$. Substitution
-in $uR_u+vR_v=kR_k$ gives $2^{i+2}=3^{j+1}+1$ for the pair
-$(1,2)$ and $3^{j+2}=2^{i+2}+1$ for $(1,3)$. The preceding list
-gives $2^i3^j=1,2$, respectively. For $(1,8)$ the equation is
-$7\cdot3^{j+1}+1=2^{i+4}$. Modulo $7$ it gives $3\mid i+4$.
-Set $L=2^{(i+4)/3}\ge4$. Then
-$(L-1)(L^2+L+1)=7\cdot3^{j+1}$. If $L\equiv-1\bmod 3$, the
-second factor divides $7$, which is impossible. If $L\equiv1\bmod 3$,
-that factor has exactly one factor of $3$, so it divides $21$.
-This forces $L=4$ and $(i,j)=(2,1)$, which satisfies the equation.
-The three families of sums are therefore $3h,8h,108h$, each with
-two orders for its corresponding pair. Finally $\Phi_6(t)=t/3+O(1)$.
-\end{remark}
 
 \section{What remains open}\label{sec:open}
 Theorem~\ref{thm:limit} reduces positivity of the leading constant to
@@ -1567,6 +1642,9 @@ Ann. of Math. (2) \textbf{155} (2002), 807--836.
 \bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro},
 American Mathematical Society Colloquium Publications, vol.~57, 2010.
 \bibitem{Guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B15.
+\bibitem{HT} B. He and A. Togb\'e, \emph{On the number of solutions of
+Goormaghtigh equation for given $x$ and $y$}, Indag. Math.
+\textbf{19} (2008), \href{https://doi.org/10.1016/S0019-3577(08)80015-8}{65--72}.
 \bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford University Press, 2008.
 \bibitem{Kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},
 Graduate Studies in Mathematics, vol.~203, American Mathematical Society, 2019.
@@ -1588,6 +1666,10 @@ Ser. B \textbf{3} (2016), 1--26.
 \bibitem{Ryan} R. F. Ryan, \emph{Results concerning an equation of
 Goormaghtigh and related topics}, Int. Math. Forum \textbf{1} (2006),
 \href{https://www.m-hikari.com/imf-password/25-28-2006/ryanIMF25-28-2006.pdf}{1195--1206}.
+\bibitem{Ryan2013} R. F. Ryan, \emph{An abundancy result for the two
+prime power case and results for an equations of Goormaghtigh},
+Int. Math. Forum \textbf{8} (2013),
+\href{https://doi.org/10.12988/imf.2013.13042}{427--432}.
 \bibitem{TT} T. Tao and J. Ter\"av\"ainen, \emph{Quantitative bounds for
 Gowers uniformity of the M\"obius and von Mangoldt functions},
 \href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}.
