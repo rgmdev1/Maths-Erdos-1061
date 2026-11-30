@@ -783,8 +783,8 @@ $(1+\log t)/t$ from $1$ to $Y$. For $k>Y$ use
 $\sum_g g^{-2}<2$ and integrate $(1+\log t)t^{-1-s}$ from $Y$
 to infinity. These two estimates give the displayed inequality.
 The height search in Section~\ref{sec:witness-search} gives
-$C_\sigma(10^{12})=0$. Substitution yields
-$0\le C_\sigma<2.11\cdot10^{-8}$.
+$C_\sigma(10^{15})=0$. Substitution yields
+$0\le C_\sigma<4.52\cdot10^{-11}$.
 \end{remark}
 
 \subsection{Restrictions on a triple contributing to the constant}\label{sec:witness-search}
@@ -1029,6 +1029,73 @@ the pairs. Its companion Python check verifies their indices and
 tests both completions.
 \end{remark}
 
+\begin{theorem}\label{thm:odd-height}
+There are no positive integers $a,b$ with $I(a)=I(b)=I(a+b)$ and
+$a+b\le10^{15}$. In any additive triple of equal index, remove from the two entries of
+smallest $2$-adic valuation every common prime power having the
+same positive exponent in both. Of the two resulting odd integers,
+at least one has squarefull part greater than $10^{11}$.
+\end{theorem}
+\begin{proof}
+The three entries divided by their common gcd are pairwise
+coprime, and exactly two are odd. The stripping in the statement
+therefore leaves a primitive odd friendly pair $n<m$. As in the
+preceding search, put $h=(n,m)$, $u=n/h$, $v=m/h$. A third reduced
+entry must be $v-u$ or $v+u$, with relative index $I(n)/I(h)$.
+Both possibilities are tested with unrestricted exponents of the
+multiplier at primes of the third entry.
+
+The squarefull part $D(n)$ is the product of the exact powers
+$p^e\parallel n$ with $e\ge2$. First bound both squarefull parts by
+$Y=10^{11}$ and allow arbitrary $n,m$. The positive rationals under multiplication
+have a basis consisting of $2$ and $I(q)=(q+1)/q$ for odd primes $q$.
+Indeed $q=(q+1)/I(q)$ and $q+1$ has only smaller prime factors.
+Induction proves generation, and the valuation at the largest odd
+prime in any proposed relation proves independence, followed by
+the valuation at $2$. For each of the $252{,}163$ odd squarefull
+cores up to $Y$, including $1$, compute the coordinates of its index.
+They are integers and only finitely many are nonzero.
+
+For candidate cores $A,B$, the coordinate at $2$ must agree, and
+$I(A)/I(B)$ must have every $I(q)$-coordinate in $\{-1,0,1\}$.
+A coordinate $+1$ forces a single factor $q$ into the member with
+core $B$, and a coordinate $-1$ forces it into the member with
+core $A$. This is allowed only when that core is coprime to $q$.
+A zero coordinate cannot add the same singleton to both members,
+by primitivity. Also reject cores sharing an identical prime power.
+These conditions reconstruct every primitive pair uniquely,
+including the case of a unit core. Two unit cores cannot give a
+distinct pair. This yields $2{,}999$ pairs, and none of the $5{,}998$
+complementary entries attains the required relative index.
+
+For the remaining search take $X=10^{15}$. Enumerate the odd members
+$n=Dh\le X$ with $D=D(n)>Y$ by choosing increasing primes for $D$,
+each with exponent at least two, and adjoining a coprime squarefree
+$h$. There are $25{,}097{,}776$ possible $D$ and $822{,}561{,}520$
+members. The necessary denominator and radical bound from the height
+search above leaves $11{,}368{,}808$ members. For each, enumerate
+its odd primitive partners up to $X$ by the following exact recursion.
+If the part of a partner already assigned is $J$, its remaining
+part $H\le X/J$ is coprime to $J$ and must have a specified index
+$t/d=I(n)/I(J)$ in lowest terms. Require $d\mid H$. If $d>1$,
+choose a prime $p\mid d$ and try each exact exponent of $p$ possible
+in $H$ under this divisibility and size bound. Discard exponents
+equal to $v_p(n)>0$. Divide the target by $I(p^e)$ and continue
+with $Jp^e$. Reject a target below one or a denominator not coprime
+to $2J$. A target of one forces $H=1$. For an integer target at
+least two, the least prime of $H$ is at most $47$. Otherwise $H$
+has fewer than ten distinct prime factors since $47^{10}>X$, and
+$I(H)<(47/46)^9<2$. Enumerating its least prime makes this branch
+exhaustive as well. Each recursive choice strictly increases $J$.
+
+The large-core search produces $42$ distinct unordered pairs and
+both completions fail for each. Every witness of height at most $X$
+strips to two members at most $X$, proving the claimed exclusion.
+The Python program \texttt{search\_odd\_abundancy.py} checks the core
+coordinates and completions. Its companion \texttt{search\_odd\_core\_height.cpp}
+enumerates the larger cores.
+\end{proof}
+
 \subsection{Counting the equal-abundancy triples}\label{sec:friendly-count}
 Let $H(x)$ count the ordered pairs $a+b\le x$ with
 $I(a)=I(b)=I(a+b)$. Call an ordered additive triple $(A,B,C)$ of
@@ -1122,7 +1189,7 @@ In particular,
  c_1=\sum_{\mathcal H}\frac{\mathcal S(u,v)}{2g^2kuv}
        \left(\log(s_1s_2s_3)+\frac72\right).
 \]
-If $C_\sigma>0$, then $c_1/C_\sigma>58.76$. If $C_\sigma=0$, all
+If $C_\sigma>0$, then $c_1/C_\sigma>72.57$. If $C_\sigma=0$, all
 the coefficients vanish.
 \end{theorem}
 \begin{proof}
@@ -1224,10 +1291,10 @@ remainder and both extensions in the coefficient formula.
 The area of $\Delta$ is $1/2$. The integrals of $-\log y_i$ for
 $i=1,2,3$ are $3/4,3/4,1/4$, respectively, by one-dimensional
 integration. This gives $c_0$ and $c_1$. Every contributing triple
-has $s_3>10^{12}$ by the height search, and $s_1s_2\ge s_3-1$ by
+has $s_3>10^{15}$ by Theorem~\ref{thm:odd-height}, and $s_1s_2\ge s_3-1$ by
 additivity. When $C_\sigma>0$, dividing $c_1$ by $C_\sigma$ gives
 a weighted average of $\log(s_1s_2s_3)+7/2$, whose terms exceed
-$24\log 10+7/2>58.76$. When $\mathcal H$ is empty every sum is empty.
+$30\log 10+7/2>72.57$. When $\mathcal H$ is empty every sum is empty.
 \end{proof}
 
 \section{The count for a fixed set of primes}\label{sec:support}

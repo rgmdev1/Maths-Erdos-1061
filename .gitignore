@@ -23,6 +23,12 @@
 !/erdos_1061_fixed_denominator.pdf
 !/erdos_1061_growing_dimension_upper_bound.pdf
 
+# C++ compiler and debugger output
+*.o
+*.obj
+*.exe
+*.dSYM/
+
 # Python tooling
 __pycache__/
 *.py[cod]

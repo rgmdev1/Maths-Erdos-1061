@@ -18,9 +18,9 @@ fixed order. If the leading constant is positive, the rescaled count
 approaches it from above.
 If no such triple exists, the draft gives the stronger upper bound
 $S(x)\ll x^2\exp(-\sqrt{\log x\,\log\log x}/200)$.
-A search using prime exponents excludes every such triple with
-$a+b\le 10^{12}$. This bounds the leading constant above by
-$2.11\times10^{-8}$.
+A search using the two odd entries after division by the common gcd
+excludes every such triple with $a+b\le 10^{15}$. This bounds the
+leading constant above by $4.52\times10^{-11}$.
 Section 4 also counts the equal-index triples themselves. Their number
 up to sum $x$ is $\kappa x+O_\epsilon(x^{3/7+\epsilon})$, where
 $\kappa$ is positive exactly when a witness exists.
@@ -77,7 +77,7 @@ the prime factors used in the search.
 python3 checks/search_abundancy_by_factors.py
 ~~~
 
-The height search extends the direct $10^8$ check using the
+An independent height search extends the direct $10^8$ check using the
 prime-exponent restriction above. A C++17 sieve produces 29 pairs at
 $10^{12}$. Python verifies their indices and checks all 58 ways to
 complete them. Allow about 0.5 GB of temporary disk space at this bound.
@@ -86,6 +86,19 @@ complete them. Allow about 0.5 GB of temporary disk space at this bound.
 mkdir -p build
 c++ -std=c++17 -O3 checks/search_primitive_pairs.cpp -o build/search_primitive_pairs
 python3 checks/search_abundancy_by_factors.py --primitive-pairs build/search_primitive_pairs 1000000000000
+~~~
+
+For the $10^{15}$ bound, the Python search handles odd friendly pairs
+whose squarefull parts are both at most $10^{11}$, with no limit on
+their squarefree factors. The C++ search covers larger squarefull parts
+up to the stated height. Python checks both possible completions of
+each pair. The two searches return 2,999 and 42 primitive pairs,
+respectively, and zero witnesses.
+
+~~~sh
+mkdir -p build
+c++ -std=c++17 -O3 checks/search_odd_core_height.cpp -o build/search_odd_core_height
+python3 checks/search_odd_abundancy.py --height-search build/search_odd_core_height 1000000000000000
 ~~~
 
 For reduced entries supported on $\{2,3,5,7\}$, Section 4 excludes
