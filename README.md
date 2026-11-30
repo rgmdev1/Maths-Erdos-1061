@@ -21,6 +21,8 @@ $2.11\times10^{-8}$.
 Section 4 also counts the equal-index triples themselves. Their number
 up to sum $x$ is $\kappa x+O_\epsilon(x^{3/7+\epsilon})$, where
 $\kappa$ is positive exactly when a witness exists.
+At every height, a witness is impossible if two of $a/g,b/g,(a+b)/g$
+are powers of primes below 1,000, where $g=\gcd(a,b)$.
 The exact order of growth remains unresolved, and the manuscript awaits
 independent review. See the [public problem record](https://www.erdosproblems.com/1061).
 
@@ -84,6 +86,15 @@ the Python standard library and the published height bound from the
 
 ~~~sh
 python3 checks/check_four_prime_support.py
+~~~
+
+The broader prime-power test uses the Python standard library. It
+classifies all 14,028 pairs of distinct primes below 1,000 with no
+input bound on any exponent. Only the reduced entries 2 and 5 can
+give equal relative indices. Neither 3 nor 7 completes that pair.
+
+~~~sh
+python3 checks/check_prime_power_pairs.py
 ~~~
 
 To rebuild the main PDF in the build directory, run the following
