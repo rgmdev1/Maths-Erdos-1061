@@ -20,7 +20,7 @@ give background. Each PDF has a corresponding TeX source.
 
 ## Reproducing the checks
 
-The three Python scripts use SymPy to check the algebra in the lower-bound
+These three Python scripts use SymPy to check the algebra in the lower-bound
 construction. Run them from the repository root with SymPy installed.
 
 ~~~sh
@@ -39,8 +39,20 @@ build/search_equal_abundancy 100000000
 ~~~
 
 The expected count is 3,516,621,593 candidate decompositions and zero
-equal-abundancy triples. To rebuild the main PDF in the build directory,
-run the following command with Tectonic installed.
+equal-abundancy triples.
+
+Section 4 also gives a search by prime exponents. It tests a family with
+no upper bound on the common multiplier or the primes in the third entry.
+The expected counts are 186,888 friendly pairs, 373,775 complementary
+cores, and zero witnesses. It uses SymPy for factorization and verifies
+the prime factors used in the search.
+
+~~~sh
+python3 checks/search_abundancy_by_factors.py
+~~~
+
+To rebuild the main PDF in the build directory, run the following
+command with Tectonic installed.
 
 ~~~sh
 mkdir -p build

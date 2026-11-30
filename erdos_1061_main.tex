@@ -702,6 +702,90 @@ The exhaustive search gives $C_\sigma(10^8)=0$, hence
 $0\le C_\sigma<6.32\cdot10^{-5}$.
 \end{remark}
 
+\subsection{Restrictions on a triple contributing to the constant}
+Write $z_1=u$, $z_2=v$, $z_3=u+v$ for the pairwise coprime reduced
+entries of a triple in $\mathcal H$. They all exceed one because
+$I(gn)>I(g)$ for $n>1$, by strict increase at every prime whose
+exponent increases. For a prime power $p^a\parallel n$ put $z=p^a$
+and $e=v_p(g)$. Its contribution to $I(gn)/I(g)$ is
+\[
+ F_z(e)=\frac{z p^{e+1}-1}{z(p^{e+1}-1)}
+       =1+\frac{1-1/z}{p^{e+1}-1}.
+\]
+For a prescribed common value $\lambda>1$, the prime exponents of
+$g$ at distinct reduced entries can therefore be chosen independently.
+
+\begin{lemma}\label{lem:repunit}
+Suppose $u,v,u+v$ are all prime powers. They occur in $\mathcal H$
+for some $g$ if and only if one integer has a representation
+$1+z+\cdots+z^{m_z}$, $m_z\ge2$, in each of the three bases
+$z\in\{u,v,u+v\}$. This is impossible if one of the bases is $2$,
+or if at least two bases are at most $10^5$.
+\end{lemma}
+\begin{proof}
+Put $T=1/(\lambda-1)$. For each base $z=p^a$ the identity
+$T(z-1)=z(p^{e+1}-1)$ has integral right side. Since
+$(u+v-1)-(u-1)-(v-1)=1$, it follows that $T$ is an integer.
+Now $p^a-1$ divides $p^{e+1}-1$, so $a\mid e+1$ by the gcd
+identity for powers. Writing $e+1=am_z$ gives
+$T=z+\cdots+z^{m_z}$. In particular $T$ is divisible by all
+three pairwise coprime bases, so it exceeds each base and every
+$m_z$ is at least two. Conversely, given the three representations
+of $T+1$, set $v_p(g)=am_z-1$ at each of the three primes.
+The displayed formula gives $F_z(e)=1+1/T$ in every case.
+
+If a base is $2$, the other two are odd and differ by two.
+Then $T\equiv 2\bmod 4$ from the base $2$ representation. One
+odd base satisfies $z\equiv3\bmod 4$. Since $T$ is even, $m_z$
+is even, and pairing consecutive powers in $z+\cdots+z^{m_z}$
+gives $4\mid T$, a contradiction.
+For two distinct bases at most $10^5$, Bennett, Garbuz and Marten
+\cite[Theorem~3]{BGM} prove that the only pairs with a common
+repunit of length at least three are $(2,5)$ and $(2,90)$.
+Both include the excluded base $2$.
+\end{proof}
+
+\begin{remark}[Search by prime exponents]
+Let $E$ take the successive values $18,12,9,6,4,3$ on the first
+six primes, and put $E(p)=1$ at every larger prime.
+In any triple in $\mathcal H$, at least two of the reduced entries
+$z_i$ must each contain some prime $p\mid z_i$ with
+$v_p(gz_i)>E(p)$. The following finite computation yields this
+restriction without a bound on $g$ or on the largest prime.
+
+Indeed, suppose two entries satisfy the bounds at every prime
+dividing them. In $A=gz_i$ and $B=gz_j$, remove all common prime
+powers whose exponents are identical. This leaves $I(A)=I(B)$
+and preserves $A/\gcd(A,B)$, $B/\gcd(A,B)$ and the relative
+index $\lambda=I(A)/I(\gcd(A,B))$. Enumerate the exponents up to
+$E(p)$ for $p\le13$. At a larger prime the permitted exponent
+pairs are $(0,0),(1,0),(0,1)$. For the ratio of the two current
+indices, take its largest prime $q>13$ of nonzero valuation $d$.
+Equality forces multiplication of this ratio by $I(q)^d$, with
+$|d|\le1$. All prime divisors of $q+1$ are smaller than $q$.
+Thus this elimination determines all remaining factors, since any
+extra larger prime would be the largest uncancelled prime in the
+ratio. In the implementation the eliminations are
+first made separately on each small-prime index with unrestricted
+integer $d$; additivity of valuations gives their differences for
+a pair. Only equal residual indices and permitted differences survive.
+
+There are $186{,}888$ distinct unordered pairs after removing
+identical prime powers. Let $U,V$ be their coprime reduced entries.
+The third entry must be $w=U+V$ or $w=|U-V|$. For $w>1$ one must
+decide whether $\prod_{p^a\parallel w}F_{p^a}(e_p)=\lambda$.
+With $s$ prime powers remaining and residual target $r>1$, at least
+one factor satisfies $F_{p^a}(e_p)^s\ge r$. Each factor decreases
+to one, so enumerating those exponents and recursing on the
+remaining factors is finite and exhaustive. The program first bounds
+an unfactored part $h$ whose prime divisors are all at least $1000$.
+Its contribution is at most
+$(1000/999)^{\lfloor\log_{1000}h\rfloor}$. It factors surviving
+cases and checks the exact rational target. The accompanying
+\texttt{checks/search\_abundancy\_by\_factors.py} finds no match in
+the $373{,}775$ complementary cases with $w>1$.
+\end{remark}
+
 \section{What remains open}\label{sec:open}
 Theorem~\ref{thm:limit} reduces positivity of the leading constant to
 the existence of a single equal-abundancy additive triple. Its existence
@@ -729,6 +813,9 @@ eligible $m$ occupy two of the six residue classes modulo~$6$.
 It remains open here whether $D(x)/x$ converges and what its limit would be.
 
 \begin{thebibliography}{9}
+\bibitem{BGM} M. A. Bennett, B. Garbuz and A. Marten,
+\emph{Goormaghtigh's equation: small parameters}, Publ. Math. Debrecen
+\textbf{96} (2020), 91--110. \href{https://doi.org/10.5486/PMD.2020.8565}{doi:10.5486/PMD.2020.8565}.
 \bibitem{Bienvenu} P.-Y. Bienvenu, \emph{A higher-dimensional Siegel--Walfisz theorem}, Acta Arith. \textbf{179} (2017), 79--100, \href{https://doi.org/10.4064/aa8600-10-2016}{doi:10.4064/aa8600-10-2016}.
 \bibitem{Bloom} T. F. Bloom, \emph{Erd\H{o}s Problem \#1061}, \url{https://www.erdosproblems.com/1061}.
 \bibitem{Guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B15.
