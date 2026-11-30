@@ -1,0 +1,64 @@
+# Local drafts, duplicate exports, and build directories
+/work/
+/outputs/
+/build/
+
+# TeX build products (the three manuscript PDFs at the root are release copies)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.xdv
+*.dvi
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.pdf
+!/erdos_1061_main.pdf
+!/erdos_1061_fixed_denominator.pdf
+!/erdos_1061_growing_dimension_upper_bound.pdf
+
+# Python tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and operating systems
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*~
+*.swp
+
+# Local configuration, credentials, and private exports
+.env
+.env.*
+.envrc
+.netrc
+.pypirc
+.aws/
+.ssh/
+.gnupg/
+.codex/
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+id_rsa
+id_ed25519
+credentials.json
+client_secret*.json
+*.bundle
+/private/
