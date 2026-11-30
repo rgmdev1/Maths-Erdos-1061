@@ -29,8 +29,8 @@ $x\exp((\log x)^\delta)$ for all sufficiently large $x$. This answers
 Erd\H{o}s's question whether $S(x)\sim Cx$ in the negative. The lower
 bound uses Li's ruling with its denominator fixed at one and quantitative
 Gowers norm estimates for the primes. In the other
-direction, $S(x)(\log x)^3/x^2$ has a finite nonnegative limit.
-We express it as a convergent series. It is positive exactly when
+direction, $S(x)(\log x)^3/x^2$ admits an expansion to every fixed
+order in $1/\log x$. Its limit is positive exactly when
 some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
 Whether such a triple exists remains open here.
 When the coprime entries $a/g,b/g,(a+b)/g$, with $g=\gcd(a,b)$,
@@ -1098,6 +1098,137 @@ in Theorem~\ref{thm:limit}. Summing entire families with primitive
 $C\le Y$ thus gives $C_\sigma$ with error
 $O_\epsilon(Y^{-11/7+\epsilon})$. The earlier explicit bound gives
 a numerical error without an unspecified implied constant.
+
+\subsection{An expansion for the unrestricted count}\label{sec:expansion}
+Let $\Delta=\{(y_1,y_2):y_1,y_2>0,\ y_1+y_2\le1\}$ and set
+$y_3=y_1+y_2$. For $(g,u,v)\in\mathcal H$ put
+$(s_1,s_2,s_3)=(gu,gv,gk)$ and $k=u+v$.
+Write $\ell_i=\log(s_i/y_i)$ and
+$h_j(\ell)=\sum_{a+b+c=j}\ell_1^a\ell_2^b\ell_3^c$, where the
+exponents are nonnegative integers. In particular $h_0=1$.
+
+\begin{theorem}\label{thm:expansion}
+For every fixed integer $J\ge0$, with $U=\log x$,
+\[
+ S(x)=\frac{x^2}{U^3}
+ \left(\sum_{j=0}^J\frac{c_j}{U^j}+O_J(U^{-J-1})\right),
+ \qquad
+ c_j=\sum_{\mathcal H}\frac{\mathcal S(u,v)}{g^2kuv}
+           \int_\Delta h_j(\ell)\,dy_1\,dy_2 .
+\]
+Each coefficient series converges absolutely and $c_0=C_\sigma$.
+In particular,
+\[
+ c_1=\sum_{\mathcal H}\frac{\mathcal S(u,v)}{2g^2kuv}
+       \left(\log(s_1s_2s_3)+\frac72\right).
+\]
+If $C_\sigma>0$, then $c_1/C_\sigma>58.76$. If $C_\sigma=0$, all
+the coefficients vanish.
+\end{theorem}
+\begin{proof}
+Fix $J$, put $M=8(J+6)$, $K=5M$, and set $L=U^M$, $D=x/U^K$.
+The proof of Theorem~\ref{thm:limit} bounds solutions outside
+the rank-one representation by
+$O(x^2\exp(-\sqrt{U\log U}/200)+x^{13/10})$.
+Among the remaining solutions the tail $g>L$ or $k>L$ costs
+$O(x^2U^{-2}L^{-1/2}\log(2L))$ by \eqref{eq:endpoint-sum}.
+With $g,k\le L$ a prime below $D$ gives an entry at most $DL^2$,
+so this truncation costs $O(xDL^2)$. Together these errors are
+$O_J(x^2/U^{J+4})$. The remaining prime triples give solutions
+uniquely, as in the proof of Theorem~\ref{thm:limit}.
+
+We need a prime count with an absolute error saving any fixed power
+of $U$, uniformly for these coefficients. Take arbitrary subintervals
+$I_i\subseteq[D,x]$, restricting $I_3$ also to $[D,x/(gk)]$.
+Let $\Omega$ be the polygon in $(h,t)$ defined by
+$(h+vt,h-ut,h)\in I_1\times I_2\times I_3$.
+For every fixed $B>0$, the sum of the products of the three von Mangoldt weights
+on $\Omega\cap\mathbb Z^2$ equals
+\[
+ \mathcal S(u,v)\operatorname{area}(\Omega)+O_{B,M}(x^2U^{-B}).
+\]
+To see the uniformity, use the prime models $L_0,L_1$ of
+Section~\ref{sec:stretched} with $N=\lfloor x\rfloor$. The estimates
+there imply $\|\Lambda-L_0\|_{U^5[N]}\ll_A U^{-A}$ for every fixed
+$A$. Indeed, if an exceptional zero occurs at level $w$, then
+$1-\beta\ll1/\log w$. Siegel's lower bound
+$1-\beta\gg_\epsilon q_*^{-\epsilon}$ implies
+$q_*\gg_F U^F$ for every fixed $F$. The constants may be ineffective.
+On the prime cyclic group used in Section~\ref{sec:stretched},
+each normalized Fourier coefficient of the zero extension of
+$\Lambda-L_0$ is bounded by its $U^2$ norm and hence by its $U^5$
+norm. The restriction of a real additive character to an interval
+has Fourier coefficient absolute sum $O(\log N)$, uniformly in the
+frequency, by the geometric-sum bound. Thus uniformly in $I,\theta$,
+\[
+ \left|\sum_{n\in I}(\Lambda(n)-L_0(n))e(\theta n)\right|
+       \ll_A xU^{-A}\qquad (I\subseteq[1,N]).
+\]
+Express $u n_1+v n_2=k n_3$ by integration of additive characters.
+Replacing the three weights in turn costs $O_B(x^2U^{-B})$.
+For each replacement use the last supremum and Cauchy--Schwarz for
+the other two Fourier sums. Each has squared integral $O(xU^2)$ by
+Parseval, including after multiplication of its frequency by a
+nonzero integer. This step is uniform in $u,v,k$.
+
+For the $L_0$ weights apply upper and lower Bonferroni sums, through
+two consecutive orders $C_B\log U+O(1)$, to the events that a prime
+$p<w$ divides a form. Their local union density is at most $3/p$.
+As in Section~\ref{sec:stretched}, all squarefree moduli in these
+sums are $d=x^{o(1)}$. The polygon is contained in $[-x,x]^2$ and
+has boundedly many edges. Counting its residue classes modulo $d$
+costs $O(xd+d^2)$ per modulus, by covering its boundary with grid
+squares. The total lattice error is $x^{1+o(1)}$. The tails in the
+local inclusion-exclusion sums are at most
+$\sum_{j>C_B\log U-O(1)}(3\sum_{p<w}1/p)^j/j!$. Taking $C_B$
+sufficiently large saves any required power of $U$, including the
+three normalizing factors $P(w)/\varphi(P(w))$. This leaves area
+times the product of the local factors below $w$. Since $k\le L<w$,
+the missing factors are $1-1/(p-1)^2$ and their product is
+$1+O(1/w)$. This proves the weighted formula.
+
+Discarding proper prime powers costs $O(x^{3/2}U^4)$ per triple of
+cofactors, since fixing one coordinate allows at most $x$ choices
+for a second. Partial summation in the three intervals against
+$1/\log n_i$ now gives the ordinary prime count as the integral of
+$\mathcal S(u,v)/\prod_i\log n_i$ over $\Omega$, with the same
+absolute error. Here the weights are evaluated at the real forms
+$(n_1,n_2,n_3)=(h+vt,h-ut,h)$. Partial summation uses only the
+uniform interval error, since each weight is monotone and bounded
+on $[D,x]$. There are $O(L^3)$ cofactor triples, so we may choose
+$B>3M+J+4$ before summing.
+
+Change variables to $y_i=s_i n_i/x$ for $i=1,2$. The absolute
+Jacobian of $(h,t)\mapsto(n_1,n_2)$ is $k$. Thus
+$dh\,dt=x^2\,dy_1\,dy_2/(g^2kuv)$, and the domain is $\Delta$
+with the strips $y_i<s_iD/x$ removed for $1\le i\le3$. On this
+domain $0\le\ell_i\le K\log U$, so expansion of the three geometric
+series gives
+\[
+ \frac{1}{\prod_i\log n_i}
+ =U^{-3}\left(\sum_{j=0}^J U^{-j}h_j(\ell)
+    +O_J\!\left(U^{-J-1}(1+\max_i\ell_i)^{J+1}\right)\right).
+\]
+Every fixed power of the boundary logarithms $|\log y_i|$ is
+integrable over $\Delta$. Consequently the integral of the moment
+of order $r$ is $O_r((1+\log(gk))^r)$. The convergence estimate of
+Theorem~\ref{thm:limit} still holds with this extra factor. The tail
+for $g>L$ or $k>L$ is $O_r(L^{-1/3})$, using
+$\mathcal S(u,v)\ll k^{1/2}$ and
+$\sum_{u<k}1/[u(k-u)]\ll\log(2k)/k$. Restoring the removed strips
+in each coefficient integral costs
+$O_j((L^2D/x)^{1/2}(1+\log(gk))^j)$ by Cauchy--Schwarz, since their
+total area is $O(L^2D/x)$. These estimates justify the integrated
+remainder and both extensions in the coefficient formula.
+
+The area of $\Delta$ is $1/2$. The integrals of $-\log y_i$ for
+$i=1,2,3$ are $3/4,3/4,1/4$, respectively, by one-dimensional
+integration. This gives $c_0$ and $c_1$. Every contributing triple
+has $s_3>10^{12}$ by the height search, and $s_1s_2\ge s_3-1$ by
+additivity. When $C_\sigma>0$, dividing $c_1$ by $C_\sigma$ gives
+a weighted average of $\log(s_1s_2s_3)+7/2$, whose terms exceed
+$24\log 10+7/2>58.76$. When $\mathcal H$ is empty every sum is empty.
+\end{proof}
 
 \section{The count for a fixed set of primes}\label{sec:support}
 For a finite set $P$ of primes, let $S_P(x)$ count the ordered

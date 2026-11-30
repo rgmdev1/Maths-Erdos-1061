@@ -13,6 +13,9 @@ with greatest common divisor 3600.
 It also gives an argument that $S(x)(\log x)^3/x^2$ tends to an
 explicit nonnegative constant. The constant is positive exactly when
 some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
+Section 4 gives an expansion in inverse powers of $\log x$ to every
+fixed order. If the leading constant is positive, the rescaled count
+approaches it from above.
 If no such triple exists, the draft gives the stronger upper bound
 $S(x)\ll x^2\exp(-\sqrt{\log x\,\log\log x}/200)$.
 A search using prime exponents excludes every such triple with
