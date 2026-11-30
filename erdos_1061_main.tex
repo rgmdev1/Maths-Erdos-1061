@@ -1360,6 +1360,117 @@ the scale $x^{3/2}$ are both compatible with the theorems. Distinguishing
 these possibilities would narrow the gap. Determining a sharp order of
 growth or an asymptotic formula is a further question.
 
+\subsection{A five-prime family at the scale \texorpdfstring{$x^{3/2}$}{x to the power 3/2}}
+There is a way to test for polynomial growth above $x$ without
+assuming an additive triple of equal index. Use the three bases in
+\eqref{eq:abundancy}, assigning two primes to the first summand, one
+to the second, and two to their sum. For distinct primes $p,q,r,s,t>127$
+put
+\[
+ a=3600\cdot31pq,\qquad b=3600\cdot508t,\qquad c=3600\cdot15rs.
+\]
+Let $F(x)$ count the distinct ordered pairs $(a,b)$ of this form with
+$a+b=c\le x$ and $\sigma(a)+\sigma(b)=\sigma(c)$.
+
+\begin{theorem}\label{thm:five-prime}
+We have $F(x)\le S_{3600}(x)$ and $F(x)\ll x^{3/2}/(\log x)^5$
+for $x\ge3$. The multivariate Bateman--Horn conjecture for one
+explicit system of four linear polynomials and one quadratic
+polynomial implies the matching lower bound
+$F(x)\gg x^{3/2}/(\log x)^5$ for all sufficiently large $x$.
+\end{theorem}
+\begin{proof}
+The primes avoid all three bases, and $(31pq,508t)=1$. The two
+equations, using \eqref{eq:abundancy} and subtracting the first
+from the expanded divisor-sum equation, are
+\[
+ 31pq+508t=15rs,\qquad 31(p+q+1)+508=15(r+s+1).
+\]
+Thus for independent coordinates $p,q,r$ the other two are
+\begin{equation}\label{eq:five-prime}
+ 15s=L:=31(p+q)-15r+524,\qquad
+ 508t=Q:=rL-31pq.
+\end{equation}
+Taking $(p,q,r,s,t)=(827,839,1607,1871,46439)$ gives the pair
+\[
+ (a,b)=(77{,}433{,}994{,}800,\ 84{,}927{,}643{,}200).
+\]
+
+For the lower-bound implication, take $m=(15\cdot508)^2$ and
+$(p,q,r)=(-1,47,-1)+m(i,j,k)$ with $(i,j,k)\in\mathbb Z^3$.
+At the base point $(s,t)=(131,-1)$. The formulas for $s,t$ have
+integer coefficients after substitution. At any prime $\ell\mid m$
+the five values at the base point are all units. For $\ell\nmid m$
+we can prescribe $p=r=-1$ and choose $q\ne0$ with
+$31q+508\ne0\bmod\ell$. Then $s=(31q+508)/15$ and $t=-1$ are
+units. Such a choice exists since $\ell>2$ and $31,508$ are coprime.
+The four linear polynomials have pairwise independent linear parts.
+The quadratic part of $Q$ is $16r^2-31(p-r)(q-r)$, of rank three.
+It follows that $t$ is irreducible even over $\mathbb C$.
+
+For all sufficiently large primes $\ell$, each plane has $\ell^2$
+points over $\mathbb F_\ell$, and $Q=0$ has $\ell^2+O(\ell)$.
+Indeed $Q$ is linear in $q$ with coefficient $31(r-p)$, and on
+$r=p$ it reduces to $16r^2+524r$. Any two of the five zero sets
+meet in $O(\ell)$ points. For a plane and $Q$ this follows by
+restricting the quadratic to the plane, which cannot divide its
+rank-three leading part. The proportion $\rho(\ell)$ on their
+union is consequently $5/\ell+O(\ell^{-2})$. The normalized
+local factors are $1+O(\ell^{-2})$, so the singular product on
+the chosen lattice converges to a positive value.
+
+Choose a small fixed box for $(mi,mj,mk)/T$ centered at
+$(14,16,30)$. The limiting values of $s/T$ and $t/T^2$ at its
+center are $32$ and $7456/508$. Thus the five values are positive
+and distinct for large $T$, and $c\ll T^2$. On this box the four
+linear forms alone are prime at $\gg T^3/(\log T)^4$ points by
+\eqref{eq:bienvenu}. This remains true with a constant depending
+on $D$ if we additionally require $(t,D)=1$ for any fixed positive
+integer $D$. Indeed the unit points above give a fixed residue
+class by the Chinese remainder theorem, on which the four forms
+remain admissible. For all five forms simultaneously, Conjecture~A.3
+of Destagnol and Sofos~\cite{DS} predicts $\gg T^3/(\log T)^5$.
+Choosing $T$ a sufficiently small constant times $\sqrt x$ and
+using unique factorization (at most four tuples per pair) gives
+the conditional lower bound.
+
+For the unconditional upper bound, order $p<q$ and $r<s$.
+The second equation gives $q\asymp s$. In a dyadic interval
+$H\le\max(q,s)<2H$, the independent coordinates $q,p,r$ lie in
+a box of side lengths $O(H),O(V),O(V)$ with
+$V=\min(H,x/H)$, from $pq,rs\le x$. Constants in these side
+lengths may be taken fixed. The trivial sum of $O(HV^2)$ for
+$H<\sqrt x/(\log x)^6$ or $H>\sqrt x(\log x)^6$ is
+$O(x^{3/2}/(\log x)^6)$ by geometric summation.
+
+In the middle range all side lengths are at most
+$N=C\sqrt x(\log x)^6$ for a fixed $C$. Sieve the integer polynomial
+$pqrLQ$ on each box, omitting a fixed finite set of primes that
+includes the divisors of $15\cdot508$ and the exceptional primes
+in the density estimate. For squarefree $d$ supported on the
+other primes the density $\rho(d)$ is multiplicative. Counting
+each residue class in the box gives an error
+$O(N^2d+Nd^2+d^3)$ after summing over at most $d^3$ classes.
+For $d\le x^{1/20}$ the total error is $O(x^{11/10+o(1)})$
+per box. The fundamental lemma of the sieve
+\cite[Lemma~6.11]{FI} with dimension five, level $x^{1/20}$ and
+sifting limit $z=x^\eta$ for a sufficiently small fixed $\eta>0$
+therefore gives
+\[
+ \ll HV^2/(\log x)^5+x^{11/10+o(1)}
+\]
+points having no sieving prime below $z$. Here
+$\prod_{\ell<z}(1-\rho(\ell))\asymp(\log z)^{-5}$ over the
+sieving primes. Cases in which one of the five primes is at most
+$z$ cost $O(zN^2)$ per box. For the four linear values, fixing
+one value and two suitable coordinates determines the last. For
+$t$ use the nonzero coefficient $31(r-p)$ of $q$ in $Q$.
+Summing the errors over $O(\log x)$ boxes and using
+$\sum_H HV^2\ll x^{3/2}$ proves the upper bound.
+\end{proof}
+
+\subsection{The density of represented sums}
+
 Guy~\cite[B15]{Guy} also records a question about the density of the
 integers that occur as sums. To state it, let
 \[
@@ -1379,10 +1490,15 @@ It remains open here whether $D(x)/x$ converges and what its limit would be.
 \textbf{96} (2020), 91--110. \href{https://doi.org/10.5486/PMD.2020.8565}{doi:10.5486/PMD.2020.8565}.
 \bibitem{Bienvenu} P.-Y. Bienvenu, \emph{A higher-dimensional Siegel--Walfisz theorem}, Acta Arith. \textbf{179} (2017), 79--100, \href{https://doi.org/10.4064/aa8600-10-2016}{doi:10.4064/aa8600-10-2016}.
 \bibitem{Bloom} T. F. Bloom, \emph{Erd\H{o}s Problem \#1061}, \url{https://www.erdosproblems.com/1061}.
+\bibitem{DS} K. Destagnol and E. Sofos,
+\emph{Rational points and prime values of polynomials in moderately many variables},
+\href{https://arxiv.org/abs/1801.03082}{arXiv:1801.03082}, Appendix~A.
 \bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
 \emph{Linear equations in variables which lie in a multiplicative group},
 Ann. of Math. (2) \textbf{155} (2002), 807--836.
 \href{https://doi.org/10.2307/3062133}{doi:10.2307/3062133}.
+\bibitem{FI} J. Friedlander and H. Iwaniec, \emph{Opera de Cribro},
+American Mathematical Society Colloquium Publications, vol.~57, 2010.
 \bibitem{Guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B15.
 \bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford University Press, 2008.
 \bibitem{Kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},

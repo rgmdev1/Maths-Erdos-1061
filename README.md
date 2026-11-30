@@ -29,6 +29,12 @@ are powers of primes below 1,000, where $g=\gcd(a,b)$.
 The exact order of growth remains unresolved, and the manuscript awaits
 independent review. See the [public problem record](https://www.erdosproblems.com/1061).
 
+Section 6 gives a five-prime family with gcd 3600. Its count is at most
+a constant times $x^{3/2}/(\log x)^5$. A matching lower bound for this
+family would follow from the multivariate Bateman–Horn conjecture for
+four specified linear polynomials and one quadratic polynomial. The
+simultaneous-prime lower bound remains conjectural.
+
 Section 5 gives a sharp count when the prime factors of $a/g$, $b/g$
 and $(a+b)/g$ belong to a fixed finite set, where $g=\gcd(a,b)$ can
 be arbitrary. For the prime set $\{2,3\}$ the count of ordered pairs
