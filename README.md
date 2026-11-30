@@ -15,7 +15,12 @@ explicit nonnegative constant. The constant is positive exactly when
 some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
 If no such triple exists, the draft gives the stronger upper bound
 $S(x)\ll x^2\exp(-\sqrt{\log x\,\log\log x}/200)$.
-An exhaustive search found no such triple with $a+b\le 10^8$.
+A search using prime exponents excludes every such triple with
+$a+b\le 10^{12}$. This bounds the leading constant above by
+$2.11\times10^{-8}$.
+Section 4 also counts the equal-index triples themselves. Their number
+up to sum $x$ is $\kappa x+O_\epsilon(x^{3/7+\epsilon})$, where
+$\kappa$ is positive exactly when a witness exists.
 The exact order of growth remains unresolved, and the manuscript awaits
 independent review. See the [public problem record](https://www.erdosproblems.com/1061).
 
@@ -59,6 +64,17 @@ the prime factors used in the search.
 
 ~~~sh
 python3 checks/search_abundancy_by_factors.py
+~~~
+
+The height search extends the direct $10^8$ check using the
+prime-exponent restriction above. A C++17 sieve produces 29 pairs at
+$10^{12}$. Python verifies their indices and checks all 58 ways to
+complete them. Allow about 0.5 GB of temporary disk space at this bound.
+
+~~~sh
+mkdir -p build
+c++ -std=c++17 -O3 checks/search_primitive_pairs.cpp -o build/search_primitive_pairs
+python3 checks/search_abundancy_by_factors.py --primitive-pairs build/search_primitive_pairs 1000000000000
 ~~~
 
 For reduced entries supported on $\{2,3,5,7\}$, Section 4 excludes

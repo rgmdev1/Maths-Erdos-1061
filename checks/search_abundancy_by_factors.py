@@ -1,4 +1,6 @@
 """Search for additive equal-abundancy triples by prime exponents (Section 4)."""
+import argparse
+import subprocess
 from collections import Counter, defaultdict
 from fractions import Fraction
 from functools import cache
@@ -150,9 +152,31 @@ def complete(n, target):
     return multiplier(known, target)
 
 
+def abundancy(n):
+    sigma = prod((p**(e + 1) - 1) // (p - 1) for p, e in factors(n))
+    return Fraction(sigma, n)
+
+
+def primitive_pairs(executable, limit):
+    """Verify the C++ sieve's output and compute each exact relative index."""
+    rows = subprocess.check_output([executable, limit], text=True)
+    for row in rows.splitlines():
+        n, m, numerator, denominator = map(int, row.split())
+        index = Fraction(numerator, denominator)
+        if abundancy(n) != index or abundancy(m) != index:
+            raise ArithmeticError(f"Invalid friendly pair {n}, {m}")
+        common = gcd(n, m)
+        yield n // common, m // common, index / abundancy(common), common
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--primitive-pairs", nargs=2, metavar=("EXECUTABLE", "LIMIT"),
+                        help="check the pairs returned by the primitive-pair height sieve")
+    args = parser.parse_args()
+    entries = primitive_pairs(*args.primitive_pairs) if args.primitive_pairs else friendly_pairs()
     pairs = candidates = witnesses = 0
-    for u, v, target, g0 in friendly_pairs():
+    for u, v, target, g0 in entries:
         pairs += 1
         for w in (abs(u - v), u + v):
             if w <= 1:
@@ -161,7 +185,10 @@ def main():
             extra = complete(w, target)
             if extra is not None:
                 g = g0 * extra
-                print("Witness", *sorted((g*u, g*v, g*w)), flush=True)
+                a, b, c = sorted((g*u, g*v, g*w))
+                if a + b != c or not abundancy(a) == abundancy(b) == abundancy(c):
+                    raise ArithmeticError("Reconstructed witness failed verification")
+                print("Witness", a, b, c, flush=True)
                 witnesses += 1
     print(f"Friendly pairs {pairs}, complementary cores {candidates}, witnesses {witnesses}")
 
