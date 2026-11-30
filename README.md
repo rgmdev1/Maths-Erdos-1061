@@ -14,6 +14,11 @@ An exhaustive search found no such triple with $a+b\le 10^8$.
 The exact order of growth remains unresolved, and the manuscript awaits
 independent review. See the [public problem record](https://www.erdosproblems.com/1061).
 
+Section 5 gives a sharp count when the prime factors of $a/g$, $b/g$
+and $(a+b)/g$ belong to a fixed finite set, where $g=\gcd(a,b)$ can
+be arbitrary. For the prime set $\{2,3\}$ the count of ordered pairs
+is $(101/324)x+O(1)$.
+
 The [fixed-denominator note](erdos_1061_fixed_denominator.pdf) and
 [earlier upper-bound note](erdos_1061_growing_dimension_upper_bound.pdf)
 give background. Each PDF has a corresponding TeX source.
@@ -49,6 +54,15 @@ the prime factors used in the search.
 
 ~~~sh
 python3 checks/search_abundancy_by_factors.py
+~~~
+
+For reduced entries supported on $\{2,3,5,7\}$, Section 4 excludes
+all 63 reduced triples for every common divisor. The check below uses
+the Python standard library and the published height bound from the
+[von Känel–Matschke tables](https://bmatschke.github.io/solving-classical-diophantine-equations/).
+
+~~~sh
+python3 checks/check_four_prime_support.py
 ~~~
 
 To rebuild the main PDF in the build directory, run the following

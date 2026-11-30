@@ -32,6 +32,9 @@ direction, $S(x)(\log x)^3/x^2$ has a finite nonnegative limit.
 We express it as a convergent series. It is positive exactly when
 some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
 Whether such a triple exists remains open here.
+When the coprime entries $a/g,b/g,(a+b)/g$, with $g=\gcd(a,b)$,
+use only primes from a fixed finite set, the count is linear with
+bounded error and a rational coefficient.
 \end{abstract}
 
 \section{The question and the bounds}
@@ -745,6 +748,41 @@ repunit of length at least three are $(2,5)$ and $(2,90)$.
 Both include the excluded base $2$.
 \end{proof}
 
+\begin{remark}[Four-prime exclusion]
+No triple in $\mathcal H$ has $uv(u+v)$ supported on $\{2,3,5,7\}$,
+regardless of $g$. We use the complete unit-equation tables of
+von K\"anel and Matschke~\cite{vKM}. The largest sum in their table
+for primes up to $17$ is $H=27{,}295{,}744$. Restricting to primes
+up to $7$ gives $63$ reduced triples up to order. Of these, $23$
+contain $1$. Each remaining triple has at least two prime-power
+entries by pairwise coprimality.
+
+For such entries $s=p^a<t=q^b$, equality of their relative indices
+requires $T=s(p^m-1)/(s-1)=t(q^n-1)/(t-1)$ with $m,n\ge1$.
+The denominator of $T$ divides both $(s-1)/(p-1)$ and $(t-1)/(q-1)$.
+When these are coprime, $T$ is an integer divisible by $st$, and the
+argument of Lemma~\ref{lem:repunit} gives a common repunit of length at
+least three in both bases. In $34$ of the triples one can choose
+such $s,t\le10^5$. The small-base theorem~\cite[Theorem~3]{BGM}
+leaves only $(2,5)$ among pairs of prime powers. In this case the
+third entry is $3$ or $7$, and Lemma~\ref{lem:repunit} excludes both.
+
+For the remaining six triples take the pairs
+\[
+ (4,25),\ (9,49),\ (25,49),\ (25,81),\ (49,625),\ (81,256).
+\]
+Write $A=s(t-1)$, $B=t(s-1)$ and divide both by $\gcd(A,B)$ to
+obtain $A',B'$. The necessary equation is
+$B'q^n+(A'-B')=A'p^m$. Its three entries are pairwise coprime
+since $p\nmid B'$, $q\nmid A'$ and $(A',B')=1$. In each of the
+six cases all prime factors of $A'B'(A'-B')$ are at most $17$.
+The height bound therefore gives $A'p^m\le H$. Direct enumeration
+of these powers gives no solution in any case.
+The accompanying \texttt{checks/check\_four\_prime\_support.py}
+verifies the counts and the six exclusions using the single
+published height bound.
+\end{remark}
+
 \begin{remark}[Search by prime exponents]
 Let $E$ take the successive values $18,12,9,6,4,3$ on the first
 six primes, and put $E(p)=1$ at every larger prime.
@@ -786,6 +824,124 @@ cases and checks the exact rational target. The accompanying
 the $373{,}775$ complementary cases with $w>1$.
 \end{remark}
 
+\section{The count for a fixed set of primes}\label{sec:support}
+For a finite set $P$ of primes, let $S_P(x)$ count the ordered
+solutions in $S(x)$ for which $u=a/g$, $v=b/g$ and $k=u+v$ have
+all their prime factors in $P$, where $g=\gcd(a,b)$. The common
+divisor $g$ is unrestricted.
+
+\begin{theorem}\label{thm:support}
+There is a nonnegative rational number $c(P)$ such that
+\[
+ S_P(x)=c(P)x+O_{|P|}(1).
+\]
+For each fixed ordered coprime pair $(u,v)$, put
+$M=\operatorname{rad}(uv(u+v))$, the product of its distinct prime
+divisors. There is a finite set $\mathcal D(u,v)$ of integers
+supported on primes dividing $M$ such that $(gu,gv)$ solves the
+divisor-sum equation exactly when $g=dh$ with $d\in\mathcal D(u,v)$
+and $(h,M)=1$. Its cardinality is bounded in terms of the number of
+prime divisors of $M$ alone.
+\end{theorem}
+\begin{proof}
+The unit-equation theorem of Evertse, Schlickewei and Schmidt
+\cite{ESS} bounds the number of solutions of
+$\sum_{j=1}^m a_jy_j=1$ in a multiplicative subgroup of
+$(\mathbb Q^\times)^m$ of rank $R$, provided the coefficients are
+nonzero and no nonempty subsum on the left vanishes. The bound
+depends only on $m$ and $R$. Apply this first to $u/k+v/k=1$.
+Both coordinates are positive rational numbers supported on $P$,
+so the group of coordinate pairs has rank $2|P|$. The reduced
+denominator of $u/k$ is $k$, so the ratios recover the ordered pair.
+The number of possible pairs is bounded in terms of $|P|$.
+
+Fix such a pair. Each $g$ has a unique factorization $dh$ with $d$
+supported on the primes $Q$ dividing $M$ and $(h,M)=1$. By
+multiplicativity the factor $\sigma(h)$ cancels from the equation.
+Write $X_p=p^{v_p(d)+1}$ for $p\in Q$. For $n\in\{u,v,k\}$ put
+\[
+ R_n(X)=\frac{I(dn)}{I(d)}
+ =\prod_{p^a\parallel n}\left(1+\frac{1-p^{-a}}{X_p-1}\right).
+\]
+The equation is now $uR_u+vR_v-kR_k=0$. Because $u,v,k$ are
+pairwise coprime, varying one $X_p$ in $(1,\infty)$ strictly
+changes exactly one of the three summands. Clearing the denominators
+with $\prod_{p\in Q}(X_p-1)$ gives a nonzero polynomial in which
+each variable has degree at most one. It has at most $2^{|Q|}$
+nonzero monomials.
+
+At a solution, partition the terms of this polynomial into minimal
+vanishing subsums. Within each block, divide the relation by the
+negative of one reference term. The remaining monomial ratios
+satisfy a unit equation with fixed rational coefficients and no
+vanishing subsum. Their tuple lies in a group of rank at most $|Q|$,
+generated by the effects of increasing each $v_p(d)$ by one.
+The unit-equation theorem bounds the number of tuples for each block
+in terms of $|Q|$ alone. A two-term block fixes its single ratio
+directly.
+
+For every $p\in Q$ some block contains both a monomial involving
+$X_p$ and one omitting it. Otherwise every block would remain zero
+as $X_p$ varies, contradicting strict variation of the original
+equation. The $p$-adic valuation of the ratio of these two monomials,
+in that order, is exactly $v_p(d)+1$, since every other variable is
+a power of a different prime. The ratios within the blocks thus
+determine $d$ uniquely. There are boundedly many partitions in
+terms of $|Q|$, which proves the assertion about $\mathcal D(u,v)$.
+
+For each $d\in\mathcal D(u,v)$, inclusion-exclusion counts the
+possible $h$ as
+\[
+ \sum_{s\mid M}\mu(s)\left\lfloor\frac{x}{kds}\right\rfloor
+ =\frac{\varphi(M)}{Mkd}\,x+O(2^{|Q|}).
+\]
+Summing over the disjoint families gives $c(P)$ as a finite sum
+of the displayed rational coefficients. The two uniform bounds
+above give the stated error term.
+\end{proof}
+
+These rational coefficients grow without bound as more primes are
+admitted. More precisely, for $P_y=\{p:p\le y\}$ and every fixed
+$R>0$,
+\[
+ \lim_{y\to\infty}\frac{c(P_y)}{(\log y)^R}=+\infty .
+\]
+Indeed each pair counted by $S_{3600}(y)$ gives a distinct ordered
+reduced pair with $3600k\le y$. The part $d$ of $3600$ supported
+on $M$ belongs to $\mathcal D(u,v)$, and $kd\le y$. Its contribution
+to $c(P_y)$ is at least $y^{-1}\prod_{p\le y}(1-1/p)$.
+Mertens' product theorem and Theorem~\ref{thm:lower} give the claim.
+
+\begin{remark}[An explicit coefficient]
+For $P=\{2,3\}$, write $\Phi_6(t)=\#\{h\in\N:h\le t,\ (h,6)=1\}$.
+Then for every $x\ge0$,
+\[
+ S_{\{2,3\}}(x)=2\bigl(\Phi_6(x/3)+\Phi_6(x/8)+\Phi_6(x/108)\bigr)
+              =\frac{101}{324}x+O(1).
+\]
+Indeed, pairwise coprimality forces one reduced entry to be $1$.
+Apart from $(1,1,2)$, the two other entries are consecutive positive
+powers of $2$ and $3$. The only possibilities are $(2,3),(3,4),(8,9)$.
+For $2^s=3^t+1$, reduction modulo $8$ gives $s=2,t=1$.
+For $3^t=2^s+1$ with $t$ odd, $(3^t-1)/2$ is odd and hence $1$.
+For $t$ even, $3^{t/2}-1$ and $3^{t/2}+1$ are powers of two differing
+by two, hence $2$ and $4$.
+
+The pair $(g,g)$ never works since $I(2g)>I(g)$. Write the
+remaining multipliers as $g=2^i3^j h$ with $(h,6)=1$. Substitution
+in $uR_u+vR_v=kR_k$ gives $2^{i+2}=3^{j+1}+1$ for the pair
+$(1,2)$ and $3^{j+2}=2^{i+2}+1$ for $(1,3)$. The preceding list
+gives $2^i3^j=1,2$, respectively. For $(1,8)$ the equation is
+$7\cdot3^{j+1}+1=2^{i+4}$. Modulo $7$ it gives $3\mid i+4$.
+Set $L=2^{(i+4)/3}\ge4$. Then
+$(L-1)(L^2+L+1)=7\cdot3^{j+1}$. If $L\equiv-1\bmod 3$, the
+second factor divides $7$, which is impossible. If $L\equiv1\bmod 3$,
+that factor has exactly one factor of $3$, so it divides $21$.
+This forces $L=4$ and $(i,j)=(2,1)$, which satisfies the equation.
+The three families of sums are therefore $3h,8h,108h$, each with
+two orders for its corresponding pair. Finally $\Phi_6(t)=t/3+O(1)$.
+\end{remark}
+
 \section{What remains open}\label{sec:open}
 Theorem~\ref{thm:limit} reduces positivity of the leading constant to
 the existence of a single equal-abundancy additive triple. Its existence
@@ -806,10 +962,9 @@ integers that occur as sums. To state it, let
 \]
 The pair count $S(x)=\sum_{n\le x}r_\sigma(n)$ weights each sum by its
 number of representations. In $D(x)$ each represented sum contributes
-once. For instance, when $\gcd(m,6)=1$, multiplicativity gives
-$\sigma(m)+\sigma(2m)=4\sigma(m)=\sigma(3m)$. Hence every such $3m$
-is represented, and $\liminf_{x\to\infty}D(x)/x\ge 1/9$ since the
-eligible $m$ occupy two of the six residue classes modulo~$6$.
+once. The sums $3h,8h,108h$ with $(h,6)=1$ in Section~\ref{sec:support}
+belong to three disjoint families, by their valuations at $2$.
+Each is represented, which gives $\liminf_{x\to\infty}D(x)/x\ge101/648$.
 It remains open here whether $D(x)/x$ converges and what its limit would be.
 
 \begin{thebibliography}{9}
@@ -818,11 +973,19 @@ It remains open here whether $D(x)/x$ converges and what its limit would be.
 \textbf{96} (2020), 91--110. \href{https://doi.org/10.5486/PMD.2020.8565}{doi:10.5486/PMD.2020.8565}.
 \bibitem{Bienvenu} P.-Y. Bienvenu, \emph{A higher-dimensional Siegel--Walfisz theorem}, Acta Arith. \textbf{179} (2017), 79--100, \href{https://doi.org/10.4064/aa8600-10-2016}{doi:10.4064/aa8600-10-2016}.
 \bibitem{Bloom} T. F. Bloom, \emph{Erd\H{o}s Problem \#1061}, \url{https://www.erdosproblems.com/1061}.
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative group},
+Ann. of Math. (2) \textbf{155} (2002), 807--836.
+\href{https://doi.org/10.2307/3062133}{doi:10.2307/3062133}.
 \bibitem{Guy} R. K. Guy, \emph{Unsolved Problems in Number Theory}, 3rd ed., Springer, 2004, Problem B15.
 \bibitem{HW} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, 6th ed., Oxford University Press, 2008.
 \bibitem{Kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},
 Graduate Studies in Mathematics, vol.~203, American Mathematical Society, 2019.
 \href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
 \bibitem{Li} E. Li, \emph{A resolution of Erd\H{o}s Problem 1061 on the sum-of-divisors function}, arXiv:2606.25849, version 1, 24 June 2026, \url{https://arxiv.org/abs/2606.25849}.
+\bibitem{vKM} R. von K\"anel and B. Matschke,
+\emph{Data for elliptic curves and classical Diophantine equations},
+\href{https://bmatschke.github.io/solving-classical-diophantine-equations/}{Table~1
+for the $S$-unit equation}.
 \end{thebibliography}
 \end{document}
