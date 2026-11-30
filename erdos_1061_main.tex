@@ -23,11 +23,12 @@
 \maketitle
 \begin{abstract}
 Let $S(x)$ count ordered positive integer pairs $(a,b)$ with $a+b\le x$
-and $\sigma(a)+\sigma(b)=\sigma(a+b)$. For each fixed $R>0$, the number
-of such pairs with $\gcd(a,b)=3600$, divided by $x(\log x)^R$, tends
-to infinity. This answers Erd\H{o}s's question whether $S(x)\sim Cx$ in
-the negative. The lower bound uses Li's ruling with its denominator
-fixed at one and Bienvenu's theorem on prime patterns. In the other
+and $\sigma(a)+\sigma(b)=\sigma(a+b)$. For some absolute $\delta>0$,
+the number of such pairs with $\gcd(a,b)=3600$ is at least
+$x\exp((\log x)^\delta)$ for all sufficiently large $x$. This answers
+Erd\H{o}s's question whether $S(x)\sim Cx$ in the negative. The lower
+bound uses Li's ruling with its denominator fixed at one and quantitative
+Gowers norm estimates for the primes. In the other
 direction, $S(x)(\log x)^3/x^2$ has a finite nonnegative limit.
 We express it as a convergent series. It is positive exactly when
 some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
@@ -58,6 +59,11 @@ Consequently, for every fixed $R>0$,
  \lim_{x\to\infty}\frac{S_{3600}(x)}{x(\log x)^R}
  =\lim_{x\to\infty}\frac{S(x)}{x(\log x)^R}=+\infty .
 \]
+More precisely, for some absolute $\delta>0$ and all sufficiently
+large $x$,
+\begin{equation}\label{eq:stretched-lower}
+ S_{3600}(x)\ge x\exp\bigl((\log x)^\delta\bigr).
+\end{equation}
 \end{theorem}
 
 \begin{theorem}[Upper bound for all pairs]\label{thm:upper}
@@ -85,7 +91,9 @@ coprime pairs $(u,v)$ for which $(3600u,3600v)$ solves the equation.
 Section~\ref{sec:lower} uses his equal-abundancy triple and quadratic
 ruling, fixes the ruling denominator at one, and obtains the lower
 bound directly from the count of coprime pairs in~\eqref{eq:cores}.
-The analytic input is Bienvenu's theorem~\cite[Proposition~2.1]{Bienvenu}.
+Bienvenu's theorem~\cite[Proposition~2.1]{Bienvenu} suffices for
+\eqref{eq:goal}. We obtain \eqref{eq:stretched-lower} by combining
+Leng's Gowers norm estimate with bounds of Tao and Ter\"av\"ainen.
 Section~\ref{sec:upper} proves the preliminary upper bound independently. It keeps
 $a+b=d$ as an integer equality and imposes the divisor-sum equation
 modulo one prime. The two largest prime factors give cancellation in
@@ -276,24 +284,116 @@ The map $(u,v)\mapsto(a,b)$ is injective. Since $Z=\lfloor(\log Y)^\kappa\rfloor
 \[
  S_{3600}(x)\ge\#\mathcal C(Y)\gg_\kappa x(\log x)^{\kappa-6},
 \]
-as asserted in \eqref{eq:goal}. For fixed $R>0$, take $\kappa=R+7$. Then $S_{3600}(x)/(x(\log x)^R)\gg_R\log x\to\infty$. Since $S(x)\ge S_{3600}(x)$, the unrestricted count satisfies the same limit. This proves Theorem~\ref{thm:lower}.
+as asserted in \eqref{eq:goal}. For fixed $R>0$, take $\kappa=R+7$. Then $S_{3600}(x)/(x(\log x)^R)\gg_R\log x\to\infty$. Since $S(x)\ge S_{3600}(x)$, the unrestricted count satisfies the same limit.
+
+\subsection{A quantitative lower bound}\label{sec:stretched}
+We now take $Z=\exp((\log Y)^\eta)$ with a fixed small $\eta>0$ and
+$T=(Y/(4000000Z^3))^{1/2}$. The lattice pullback of $\mathcal R_T$
+contains an axis-parallel rectangle $B$ with both sides $\asymp T$,
+since it is a translate of $T$ times a fixed polygon with interior.
+Use the six forms in the coordinates of \eqref{eq:basis}. Choose
+$N=\lceil C Z^2T\rceil$ with a fixed $C$ large enough that their
+values on $B$ lie in $[2,N]$. All their linear coefficients are
+$O(Z^2)$.
+
+Let $\Lambda$ be the von Mangoldt function. Put
+$w=\exp((\log N)^{1/10})$, $P(w)=\prod_{p<w}p$, and
+$L_0(n)=\mathbf1_{(n,P(w))=1} P(w)/\varphi(P(w))$. If there
+is an exceptional real primitive character $\chi$ at level $w$,
+write $q_*$ for its conductor and $\beta$ for its exceptional
+zero, and put $L_1(n)=L_0(n)(1-\chi(n)n^{\beta-1})$. Otherwise
+put $L_1=L_0$. We use the normalized interval Gowers norm $U^5[N]$.
+For some absolute $a,b>0$, Leng~\cite[Theorem~7]{Leng} and
+Tao--Ter\"av\"ainen~\cite[Theorem~2.5]{TT} give, respectively,
+\[
+ \|\Lambda-L_1\|_{U^5[N]}\ll e^{-(\log N)^a},
+ \qquad \|L_1-L_0\|_{U^5[N]}\ll q_*^{-b},
+\]
+where the second error is zero in the absence of an exceptional
+character. Fix $0<\eta<\min(a,1/4)$.
+
+To track the growing coefficients, embed $[1,N]$ in a prime field
+of order $l$ between $64N$ and $128N$, extending the three functions
+by zero. Every pair of linear parts stays independent modulo $l$,
+since its nonzero integer determinant is $O(Z^4)<l$. For a product
+of six functions along these forms, changing one factor by $f$
+changes the sum on $B$ by at most
+\begin{equation}\label{eq:boxcomparison}
+ O\bigl(N^2(\log N)^7\|f\|_{U^5[N]}\bigr)
+\end{equation}
+when the other five factors have supremum $O(\log N)$, as do all
+three functions here. Indeed the interval indicators for the two
+sides of $B$ each have Fourier coefficient absolute sum $O(\log l)$
+by the geometric-sum bound. Each resulting additive character on
+the plane factors through two independent linear parts. Absorb the
+phases in the corresponding functions. Five Cauchy--Schwarz steps
+over the field give the generalized von Neumann bound by the $U^5$
+norm of the chosen factor times the five supremum bounds
+\cite[proof of Theorem~5]{Leng}. At each step use a direction
+annihilating one remaining form and nonzero on the chosen form.
+Linear phases preserve this norm. Extension by zero costs at most
+an absolute factor in the interval norm since $l>64N$ unwraps the
+five-dimensional additive cubes. Multiplication by $l^2$ changes
+the average to a sum and proves \eqref{eq:boxcomparison}.
+
+For a good parameter triple the $L_0$ product has sum $\gg T^2$
+on $B$, uniformly. Here are details of the sieve at this larger
+value of $Z$. Let $\rho_p$ be the proportion modulo $p$ for which
+some $\psi_i$ vanishes. Section~\ref{sec:local} shows
+$\prod_{p<w}(1-\rho_p)\gg(\varphi(P(w))/P(w))^6$ and
+$\sum_{p<w}\rho_p\ll\log\log N$. Apply the lower Bonferroni
+inequality to the bad-prime events, through an odd integer
+$J=C_2\log\log N+O(1)$. By the Chinese remainder theorem, the
+intersection for the primes dividing a squarefree $d$ has density
+$\prod_{p\mid d}\rho_p$. Counting residue pairs in $B$ costs at
+most $O(Td+d^2)$ beyond area times density. All moduli used are
+$d\le w^J=T^{o(1)}$, so the total counting error is $T^{1+o(1)}$.
+The tail in the corresponding product of local densities is bounded
+by $\sum_{j>J}(\sum_{p<w}\rho_p)^j/j!\ll(\log N)^{-20}$ on
+choosing $C_2$ sufficiently large. Mertens' theorem now gives the
+claimed bound after inserting the six normalizing factors.
+
+Choose a fixed $D$ with $Db>10$. If $q_*>Z^D$, telescoping the
+six factors and using \eqref{eq:boxcomparison} with both norm
+estimates gives an error $o(T^2 Z^{-1/4})$ between the $\Lambda$
+and $L_0$ sums. Indeed $N^2\ll T^2Z^4$ and $\log N\asymp\log Y$.
+The same conclusion holds without an exceptional character. For
+$q_*\le Z^D$ use Siegel's bound $1-\beta\gg_\epsilon
+q_*^{-\epsilon}$, with $\epsilon=1/(24D)$. For every $n\ge2$,
+$1-n^{\beta-1}\gg 1-\beta$. Thus the $L_1$ product on $B$ is
+pointwise at least a constant times $Z^{-1/4}$ times the $L_0$
+product. Comparing $\Lambda$ with $L_1$ alone again costs
+$o(T^2 Z^{-1/4})$. In every case the $\Lambda$ sum is
+$\gg T^2 Z^{-1/4}$. The threshold may be ineffective.
+
+There are $O(\sqrt N\log N)$ proper prime powers up to $N$, and
+each equation fixing one prime-power value has $O(T)$ points in
+$B$. Discarding these and the coordinate collisions costs
+$T^{3/2+o(1)}$ in the weighted sum. Dividing by $(\log N)^6$
+therefore gives $\gg T^2 Z^{-1/4}/(\log Y)^6$ distinct prime points
+per good plane. The sieve still gives $\gg Z^4$ planes and the
+overlap loss $O(Z^8)$ is $Y^{o(1)}$. Dividing by the same
+multiplicity bound of eight yields $\gg YZ^{3/4}/(\log Y)^6$
+distinct cores. With $Y=x/3600$, this proves
+\eqref{eq:stretched-lower}, for instance with $\delta=\eta/2$.
 
 \section{An upper bound of order \texorpdfstring{$x^2/(\log x)^2$}{x squared over (log x) squared}}\label{sec:upper}
-Write $e(t)=\exp(2\pi i t)$ and $U=\log x$. Take $z=\exp(\sqrt U)$
-and $x$ sufficiently large. All constants in this section are absolute.
+Write $e(t)=\exp(2\pi i t)$ and $U=\log x$. Take
+$z=\exp(\sqrt{U\log U})$, $D=z^{1/40}$ and $x$ sufficiently
+large. All constants in this section are absolute.
 The proof uses the two largest prime factors of one entry of a solution.
 When $n=mrp$ and these primes $r,p$ occur to exponent one,
 $\sigma(n)=\sigma(m)(r+1)(p+1)$. This supplies both a bilinear term
 and a nonzero linear term in the exponential sums below.
 
 \subsection{The exceptional integers}
-Choose a prime $Q\in[U^{80},2U^{80}]$ such that
+Choose a prime $Q\in[D^5,2D^5]$ such that
 \begin{equation}\label{eq:aux-modulus}
- \#\{n\le x:Q\mid\sigma(n)\}\ll xU^{-79}.
+ \#\{n\le x:Q\mid\sigma(n)\}\ll xU/D^5.
 \end{equation}
 To see that one exists, note that $\sigma(n)\le n^2\le x^2$ has at
-most $2U/(80\log U)$ distinct prime divisors in this interval. Sum
-over $n$ and average over the $\gg U^{80}/\log U$ primes there, using
+most $2U/\log(D^5)$ distinct prime divisors in this interval. Sum
+over $n$ and average over the $\gg D^5/\log D$ primes there, using
 the prime number theorem. This choice of $Q$ is fixed for the rest
 of the proof at this $x$.
 
@@ -308,7 +408,7 @@ largest and second largest prime factors. Let $E$ be its complement
 in $[1,x]\cap\mathbb N$.
 
 \begin{lemma}\label{lem:exceptional}
-There is a set $\mathcal B\subseteq[1,x]\cap\mathbb N$ of size $O(xU^{-10})$
+There is a set $\mathcal B\subseteq[1,x]\cap\mathbb N$ of size $O(xz^{-1/80})$
 such that every $n\in E\setminus \mathcal B$ has the form
 \begin{equation}\label{eq:oneprime}
  n=sp,\qquad s\le x^{1/10},\qquad p>x^{2/5}\ \text{prime},
@@ -319,17 +419,17 @@ such that every $n\in E\setminus \mathcal B$ has the form
 Put into $\mathcal B$ all $n\le\sqrt x$, all $n$ with $Q\mid\sigma(n)$, all
 $n$ divisible by a square $p^2$ with $p>z$ prime, and all $n$ having
 a divisor $s>x^{1/10}$ with $P^+(s)\le z$. The first three sets
-have combined size $O(\sqrt x+xU^{-79}+x/z)$ by
+have combined size $O(\sqrt x+xU/D^5+x/z)$ by
 \eqref{eq:aux-modulus} and the estimate $\sum_{j>z}j^{-2}\ll1/z$.
 For the fourth set use $x/s$ as the bound for the multiples of $s$.
-With $t=1/\log z$ we have
+With $t=(\log U)/(4\log z)$ we have
 \[
  \sum_{\substack{s>x^{1/10}\\P^+(s)\le z}}\frac1s
  \le \exp(-tU/10)\prod_{p\le z}(1-p^{-1+t})^{-1}
- \ll \exp(-\sqrt U/10)(\log z)^{O(1)}\ll U^{-10}.
+ \ll \exp\bigl(-(\log z)/40+O(U^{1/4}\log U)\bigr)\ll z^{-1/80}.
 \]
-Indeed $p^t\le\exp(1)$ on this range, so the linear terms in the
-logarithm of the product sum to $O(\log\log z)$ by Mertens' theorem
+Indeed $p^t\le U^{1/4}$ on this range, so the linear terms in the
+logarithm of the product sum to $O(U^{1/4}\log\log z)$ by Mertens' theorem
 \cite{HW}. For $t\le1/4$ the higher terms have bounded sum.
 This proves the bound for $|\mathcal B|$.
 
@@ -349,7 +449,7 @@ For the set $G$ in \eqref{eq:regular},
 \begin{equation}\label{eq:hybrid}
  \sup_{\substack{\alpha\in\mathbb R\\1\le h<Q,\ h\in\mathbb Z}}
  \left|\sum_{n\in G}e\!\left(\alpha n+\frac{h\sigma(n)}Q\right)\right|
- \ll xU^{-10}.
+ \ll xz^{-1/200}.
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -367,15 +467,15 @@ the interval
  I_r=(P,2P]\cap(r,\infty)\cap(0,x/(mr)] .
 \]
 The remaining restrictions on $r$ are primality and $r>P^+(m)$.
-We claim that the sum in each such rectangle is $O(PRU^{-18})$,
+We claim that the sum in each such rectangle is $O(PRz^{-1/100})$,
 including with these interval restrictions.
 
-Let $H=\lfloor PR/U^{40}\rfloor$. By Dirichlet approximation there
+Let $H=\lfloor PR/D\rfloor$. By Dirichlet approximation there
 are coprime integers $\ell,q$ with $1\le q\le H$ such that
 $\xi=\beta-\ell/q$ satisfies $|\xi|\le1/(qH)\le1/q^2$. Here
-$H\ge PR/(2U^{40})$ for large $x$, since $P,R\ge z$.
+$H\ge PR/(2D)$ for large $x$, since $P,R\ge z$.
 
-\emph{Denominators $q>U^{40}$.}
+\emph{Denominators $q>D$.}
 Remove the constant phase. Write the rectangle sum as
 \[
  \Sigma=\sum_{P<j\le2P} u_j
@@ -404,42 +504,33 @@ Consequently
  \frac1R+\frac1q+\frac{\log(2q)}P+
                   \frac{q\log(2q)}{PR}.
 \]
-Here $q\le PR/U^{40}$, $\log(2q)\ll U$, and $P,R\ge\exp(\sqrt U)$.
-The right side is $O(U^{-39})$, which proves the claim in this case.
+Here $q\le PR/D$, $\log(2q)\ll U$, and $P,R\ge z$.
+The right side is $O(U/D)$, whose square root is $O(z^{-1/100})$.
 
-\emph{Denominators $q\le U^{40}$.}
+\emph{Denominators $q\le D$.}
 Fix $r$. Apart from a constant of modulus one, its prime sum is
 \[
  \sum_{p\in I_r} e\bigl((\ell r/q+c/Q)p\bigr)e(\xi rp).
 \]
-Set $M=qQ$. We have $(q,Q)=1$ and $M\le2U^{120}<z$ for sufficiently
-large $x$. The average $K_r$ of $e((\ell r/q+c/Q)b)$ over the units $b$
-modulo $M$ factors by the Chinese remainder theorem. Its factor at
-$Q$ is $-1/(Q-1)$ because $Q\nmid c$, and the factor at $q$ has
-modulus at most one. Thus $|K_r|\le1/(Q-1)$, also when $q=1$.
-
-For $P\le w\le2P$ we have $M\le(\log w)^{242}$. Applying
-Siegel--Walfisz \cite[Theorem~12.1]{Kouk} to the reduced residue
-classes modulo $M$ and summing with their phases gives, uniformly
-for every subinterval $I\subseteq(P,2P]$,
+The reduced denominator $m_0$ of $\ell r/q+c/Q$ is divisible by
+$Q$ because $Q\nmid cq$ and $Q$ is prime. Thus
+$D^5\le m_0\le qQ\le 2D^6$. For any reduced rational frequency
+$a_0/m_0$, the Vinogradov--Vaughan estimate for exponential sums
+over primes \cite[Theorem~17.1]{MV} gives, uniformly for every
+subinterval $I\subseteq(P,2P]$,
 \[
- \sum_{p\in I} e\bigl((\ell r/q+c/Q)p\bigr)
- = K_r\int_I\frac{du}{\log u}
-   +O\!\left(MP\exp(-c_{\rm SW}\sqrt{\log P})\right)
+ \left|\sum_{p\in I}e(a_0p/m_0)\right|
+ \ll \bigl(Pm_0^{-1/2}+P^{4/5}+(Pm_0)^{1/2}\bigr)(\log(2P))^4 .
 \]
-for a constant $c_{\rm SW}>0$. Every prime in the interval is coprime to
-$M$. Partial summation inserts $e(\xi ru)$ in the integral and
-multiplies the error bound by $O(1+|\xi|RP)=O(U^{40})$. The main term,
-including $K_r$, is $O(P/Q)=O(PU^{-80})$. Since $\sqrt{\log P}\ge U^{1/4}$
-and $M\le2U^{120}$, the error is
-$O(PU^{160}\exp(-c_{\rm SW}U^{1/4}))=o(P/Q)$ uniformly in $r$.
-The total is therefore $O(PU^{-18})$ for each $r$. Summing over $O(R)$ indices proves
-the rectangle claim. The exponent $242$ in Siegel--Walfisz is
-fixed before $x$ varies, and its implied constant may be ineffective.
+This follows from the von Mangoldt sum by removing proper prime
+powers and partial summation. Inserting $e(\xi rp)$ by partial
+summation costs $O(1+|\xi|RP)=O(D)$. After division by $P$, the
+result is $O(U^4D(D^{-5/2}+z^{-1/5}+D^3 z^{-1/2}))
+=O(z^{-1/100})$. Summing over $O(R)$ indices proves the claim.
 
 Finally there are $O(U^2)$ rectangles for each $m$, each with
 $PR\le x/m$ if nonempty. Their bounds sum over $m\le x$ to
-$O(xU^{-16}\sum_{m\le x}1/m)=O(xU^{-15})$.
+$O(xU^3z^{-1/100})=O(xz^{-1/200})$.
 Uniqueness in \eqref{eq:regular} now gives \eqref{eq:hybrid}.
 \end{proof}
 
@@ -464,14 +555,14 @@ the pairs with $a+b=d$. For $1\le h<Q$, the integral has modulus at
 most $\sup_\alpha|F_{G,h}(\alpha)|\int_0^1|F_h(\alpha)|^2\,d\alpha$,
 whichever position is restricted. Parseval gives
 $\int_0^1|F_h|^2=\lfloor x\rfloor$. Lemma~\ref{lem:hybrid} therefore
-bounds \eqref{eq:orthogonal} by $x^2/Q+O(x^2U^{-10})$.
+bounds \eqref{eq:orthogonal} by $x^2/Q+O(x^2z^{-1/200})$.
 
 Every exact solution satisfies the congruence. Summing over the three
-positions of an entry in $G$ therefore contributes $O(x^2U^{-10})$.
+positions of an entry in $G$ therefore contributes $O(x^2z^{-1/200})$.
 A fixed value of any one of $a,b,d$ allows at most $x$ choices for
 the ordered pair $(a,b)$, since $a+b=d$. Thus the solutions with an
 entry in the set $\mathcal B$ of Lemma~\ref{lem:exceptional} also contribute
-$O(x|\mathcal B|)=O(x^2U^{-10})$.
+$O(x|\mathcal B|)=O(x^2z^{-1/80})$.
 
 \subsection{Triples with one large prime in each entry}\label{sec:endpoint}
 It remains to count solutions with all three entries in $E\setminus \mathcal B$.
@@ -585,13 +676,16 @@ The following series converges and gives the limit for ordered pairs:
 In particular $S(x)\ll x^2/(\log x)^3$. If there are positive
 integers $a,b$ with $I(a)=I(b)=I(a+b)$, then $C_\sigma>0$ and
 $S(x)\sim C_\sigma x^2/(\log x)^3$. If there are no such integers,
-then $S(x)\ll_A x^2/(\log x)^A$ for every fixed $A>0$.
+then, for all sufficiently large $x$,
+\[
+ S(x)\ll x^2\exp\!\left(-\tfrac{1}{200}\sqrt{\log x\,\log\log x}\right).
+\]
 \end{theorem}
 
 \begin{proof}
 Put $U=\log x$. Section~\ref{sec:upper} bounds solutions having an
 entry in $G$ or $\mathcal B$, and those with a rank-two cofactor
-matrix, by $O(x^2U^{-10}+x^{13/10})$ in total. Every remaining
+matrix, by $O(x^2\exp(-\sqrt{U\log U}/200)+x^{13/10})$ in total. Every remaining
 solution has the rank-one representation from Section~\ref{sec:endpoint},
 with $(g,u,v)\in\mathcal H$. For fixed $g,u,v$ the bound preceding
 \eqref{eq:endpoint-sum} is $O(x^2/(U^2g^2uv\varphi(k)))$.
@@ -667,21 +761,8 @@ $x$. Positivity of the local factors gives $C_\sigma>0$ exactly
 when $\mathcal H$ is nonempty. Dividing $a,b$ by their gcd shows
 that this is equivalent to the stated equal-abundancy condition.
 
-Finally suppose $\mathcal H$ is empty. To obtain the asserted bound
-for any fixed $A$, take an integer $J>2A+20$. In the proof of
-Lemma~\ref{lem:hybrid}, use $U^J$ as the denominator cutoff,
-$\lfloor PR/U^J\rfloor$ as the Dirichlet height, and choose $Q$
-in $[U^{2J},2U^{2J}]$ by the same averaging argument. The exceptional
-count from $Q\mid\sigma(n)$ is $O(xU^{1-2J})$, and the other exceptional
-sets are $O_A(xU^{-A})$ by their displayed bounds. For $q>U^J$ the
-squared normalized rectangle bound is $O(U^{1-J})$. For $q\le U^J$
-the modulus is at most $2U^{3J}\le(\log P)^{6J+2}$. After partial
-summation the error per inner prime sum is
-$O_J(PU^{4J}\exp(-c_J U^{1/4}))$, and the main term is $O(P/Q)$.
-Summation over rectangles and cofactors costs $O(U^3)$ as in the
-lemma. This gives the bound $O_A(xU^{-A})$ in \eqref{eq:hybrid}.
-Orthogonality and the rank-two count now give
-$O_A(x^2U^{-A}+x^{13/10})$, as required.
+If $\mathcal H$ is empty, the rank-one contribution vanishes.
+The bound at the start of the proof then gives the asserted estimate.
 \end{proof}
 
 \begin{remark}[An error bound for computing the constant]
@@ -967,7 +1048,7 @@ belong to three disjoint families, by their valuations at $2$.
 Each is represented, which gives $\liminf_{x\to\infty}D(x)/x\ge101/648$.
 It remains open here whether $D(x)/x$ converges and what its limit would be.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{BGM} M. A. Bennett, B. Garbuz and A. Marten,
 \emph{Goormaghtigh's equation: small parameters}, Publ. Math. Debrecen
 \textbf{96} (2020), 91--110. \href{https://doi.org/10.5486/PMD.2020.8565}{doi:10.5486/PMD.2020.8565}.
@@ -982,7 +1063,15 @@ Ann. of Math. (2) \textbf{155} (2002), 807--836.
 \bibitem{Kouk} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},
 Graduate Studies in Mathematics, vol.~203, American Mathematical Society, 2019.
 \href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
+\bibitem{Leng} J. Leng, \emph{Efficient equidistribution of nilsequences},
+\href{https://arxiv.org/abs/2312.10772}{arXiv:2312.10772}.
 \bibitem{Li} E. Li, \emph{A resolution of Erd\H{o}s Problem 1061 on the sum-of-divisors function}, arXiv:2606.25849, version 1, 24 June 2026, \url{https://arxiv.org/abs/2606.25849}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/571s25/montgomery-vaughanII.pdf}{\emph{Multiplicative
+Number Theory II}}, Chapter~17, Estimates for sums over primes.
+\bibitem{TT} T. Tao and J. Ter\"av\"ainen, \emph{Quantitative bounds for
+Gowers uniformity of the M\"obius and von Mangoldt functions},
+\href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}.
 \bibitem{vKM} R. von K\"anel and B. Matschke,
 \emph{Data for elliptic curves and classical Diophantine equations},
 \href{https://bmatschke.github.io/solving-classical-diophantine-equations/}{Table~1

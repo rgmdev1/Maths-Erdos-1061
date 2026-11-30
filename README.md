@@ -7,9 +7,14 @@ Erdős asked whether $S(x)\sim cx$ for a positive constant $c$.
 
 The [main research draft](erdos_1061_main.pdf) develops a
 fixed-gcd version of [Eric Li's proposed disproof](https://arxiv.org/abs/2606.25849).
+It derives $S(x)\ge x\exp((\log x)^\delta)$ for some fixed
+$\delta>0$ and all sufficiently large $x$, even counting only pairs
+with greatest common divisor 3600.
 It also gives an argument that $S(x)(\log x)^3/x^2$ tends to an
 explicit nonnegative constant. The constant is positive exactly when
 some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
+If no such triple exists, the draft gives the stronger upper bound
+$S(x)\ll x^2\exp(-\sqrt{\log x\,\log\log x}/200)$.
 An exhaustive search found no such triple with $a+b\le 10^8$.
 The exact order of growth remains unresolved, and the manuscript awaits
 independent review. See the [public problem record](https://www.erdosproblems.com/1061).
