@@ -1,0 +1,48 @@
+# Erdős Problem 1061
+
+Let $S(x)$ count ordered positive integer pairs $(a,b)$ with
+$a+b\le x$ and $\sigma(a)+\sigma(b)=\sigma(a+b)$, where
+$\sigma(n)$ is the sum of the positive divisors of $n$.
+Erdős asked whether $S(x)\sim cx$ for a positive constant $c$.
+
+The [main research draft](erdos_1061_main.pdf) develops a
+fixed-gcd version of [Eric Li's proposed disproof](https://arxiv.org/abs/2606.25849).
+It also gives an argument that $S(x)(\log x)^3/x^2$ tends to an
+explicit nonnegative constant. The constant is positive exactly when
+some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
+An exhaustive search found no such triple with $a+b\le 10^8$.
+The exact order of growth remains unresolved, and the manuscript awaits
+independent review. See the [public problem record](https://www.erdosproblems.com/1061).
+
+The [fixed-denominator note](erdos_1061_fixed_denominator.pdf) and
+[earlier upper-bound note](erdos_1061_growing_dimension_upper_bound.pdf)
+give background. Each PDF has a corresponding TeX source.
+
+## Reproducing the checks
+
+The three Python scripts use SymPy to check the algebra in the lower-bound
+construction. Run them from the repository root with SymPy installed.
+
+~~~sh
+python3 checks/check_li_algebra.py
+python3 checks/check_fixed_denominator.py
+python3 checks/check_zero_forms_symbolic.py
+~~~
+
+The equal-abundancy search requires a C++17 compiler. At the full bound
+it uses approximately 400 MB for the table of divisor sums.
+
+~~~sh
+mkdir -p build
+c++ -std=c++17 -O3 checks/search_equal_abundancy.cpp -o build/search_equal_abundancy
+build/search_equal_abundancy 100000000
+~~~
+
+The expected count is 3,516,621,593 candidate decompositions and zero
+equal-abundancy triples. To rebuild the main PDF in the build directory,
+run the following command with Tectonic installed.
+
+~~~sh
+mkdir -p build
+tectonic -o build erdos_1061_main.tex
+~~~

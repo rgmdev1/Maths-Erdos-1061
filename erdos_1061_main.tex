@@ -17,7 +17,7 @@
 
 \title{Counting solutions to the divisor-sum equation\\ in Erd\H{o}s Problem 1061}
 \author{Richard F. Gall}
-\date{19 November 2026}
+\date{30 November 2026}
 
 \begin{document}
 \maketitle
@@ -28,10 +28,10 @@ of such pairs with $\gcd(a,b)=3600$, divided by $x(\log x)^R$, tends
 to infinity. This answers Erd\H{o}s's question whether $S(x)\sim Cx$ in
 the negative. The lower bound uses Li's ruling with its denominator
 fixed at one and Bienvenu's theorem on prime patterns. In the other
-direction, we prove $S(x)\ll x^2/(\log x)^2$. A Fourier estimate
-treats entries with two large prime factors. In the remaining triples,
-the two defining equations give a congruence between primes whenever
-their coefficient rows are proportional. The order of growth remains open.
+direction, $S(x)(\log x)^3/x^2$ has a finite nonnegative limit.
+We express it as a convergent series. It is positive exactly when
+some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
+Whether such a triple exists remains open here.
 \end{abstract}
 
 \section{The question and the bounds}
@@ -65,6 +65,10 @@ For all real $x\ge3$,
 with an absolute implied constant.
 \end{theorem}
 
+Our sharper estimate, Theorem~\ref{thm:limit}, identifies the limit on
+the scale $x^2/(\log x)^3$. Its positivity would give an asymptotic
+formula for the full count.
+
 The answer to the linear-asymptotic question is no. By
 Theorem~\ref{thm:lower}, $S(x)/x\to\infty$.
 Theorem~\ref{thm:upper} shows that the proportion
@@ -79,7 +83,7 @@ Section~\ref{sec:lower} uses his equal-abundancy triple and quadratic
 ruling, fixes the ruling denominator at one, and obtains the lower
 bound directly from the count of coprime pairs in~\eqref{eq:cores}.
 The analytic input is Bienvenu's theorem~\cite[Proposition~2.1]{Bienvenu}.
-Section~\ref{sec:upper} proves the upper bound independently. It keeps
+Section~\ref{sec:upper} proves the preliminary upper bound independently. It keeps
 $a+b=d$ as an integer equality and imposes the divisor-sum equation
 modulo one prime. The two largest prime factors give cancellation in
 the associated Fourier sum. For triples outside this estimate, the
@@ -536,28 +540,173 @@ Combining the three counts gives
 Increasing the constant on a bounded interval gives the stated
 estimate for all $x\ge3$. This proves Theorem~\ref{thm:upper}.
 
-\begin{remark}[A conditional exponent of ten]
+\begin{remark}[A finite search for equal abundancy]
 The rank-one case requires positive integers $s_1,s_2,s_3$ with
 \[
  s_1+s_2=s_3,\qquad
  \frac{\sigma(s_1)}{s_1}=\frac{\sigma(s_2)}{s_2}=\frac{\sigma(s_3)}{s_3}.
 \]
-An exhaustive search found no such triple with $s_3\le 2\cdot10^6$.
-It grouped the integers up to that limit by the reduced fraction
-$\sigma(n)/n$ and tested pairwise sums within each group, allowing
-equal summands. Existence beyond the search range remains undecided here.
+An exhaustive search found no such triple with $s_3\le 10^8$.
+For each $c=s_3$, write $h=\gcd(c,\sigma(c))$, $d=c/h$,
+$t=\sigma(c)/h$. Then $I(c)=t/d$ in lowest terms, with
+$I(n)=\sigma(n)/n$. If $I(a)=I(b)=I(c)$ and $a+b=c$, then
+$(a,b)=(jd,(h-j)d)$ up to order. We tabulated $\sigma(n)$ by
+multiplicativity and tested the two equalities
+$\sigma(jd)=jt$ and $\sigma((h-j)d)=(h-j)t$ for every
+$1\le j\le h/2$. This covers all $3{,}516{,}621{,}593$ candidate
+decompositions, including equal summands. The accompanying program
+\texttt{checks/search\_equal\_abundancy.cpp} reproduces the count.
+\end{remark}
 
-If no such triple exists at any height, the rank-one contribution vanishes.
-Under this hypothesis the remaining estimates give
+\section{The limit on the three-prime scale}\label{sec:limit}
+Write $I(n)=\sigma(n)/n$. Let $\mathcal H$ consist of the ordered
+triples $(g,u,v)$ of positive integers with $(u,v)=1$ and
 \[
- S(x)\ll \frac{x^2}{(\log x)^{10}}+x^{13/10}
-       \ll \frac{x^2}{(\log x)^{10}}.
+ I(gu)=I(gv)=I(gk),\qquad k=u+v .
 \]
-Theorem~\ref{thm:upper} gives exponent two unconditionally.
+Define
+\[
+ \mathcal S(u,v)=
+ \prod_{p\mid uvk}\frac{p}{p-1}
+ \prod_{p\nmid uvk}\left(1-\frac1{(p-1)^2}\right).
+\]
+
+\begin{theorem}\label{thm:limit}
+The following series converges and gives the limit for ordered pairs:
+\[
+ \lim_{x\to\infty}\frac{(\log x)^3}{x^2}S(x)
+ = C_\sigma
+ :=\sum_{(g,u,v)\in\mathcal H}
+      \frac{\mathcal S(u,v)}{2g^2kuv}.
+\]
+In particular $S(x)\ll x^2/(\log x)^3$. If there are positive
+integers $a,b$ with $I(a)=I(b)=I(a+b)$, then $C_\sigma>0$ and
+$S(x)\sim C_\sigma x^2/(\log x)^3$. If there are no such integers,
+then $S(x)\ll_A x^2/(\log x)^A$ for every fixed $A>0$.
+\end{theorem}
+
+\begin{proof}
+Put $U=\log x$. Section~\ref{sec:upper} bounds solutions having an
+entry in $G$ or $\mathcal B$, and those with a rank-two cofactor
+matrix, by $O(x^2U^{-10}+x^{13/10})$ in total. Every remaining
+solution has the rank-one representation from Section~\ref{sec:endpoint},
+with $(g,u,v)\in\mathcal H$. For fixed $g,u,v$ the bound preceding
+\eqref{eq:endpoint-sum} is $O(x^2/(U^2g^2uv\varphi(k)))$.
+Take $L=U^{10}$. The portion of \eqref{eq:endpoint-sum} with $g>L$
+or $k>L$ is
+\[
+ \ll \frac{x^2}{U^2}
+ \left(L^{-1}+L^{-1/2}\log(2L)\right)
+ =o(x^2/U^3),
+\]
+by the bounds on the two convergent sums used there.
+
+Now $g,k\le L$, so every cofactor is at most $U^{20}$. Put
+$D=x/U^{30}$. Omitting pairs with any $p_i<D$ costs $O(x^2/U^{10})$:
+the corresponding entry among $a,b,a+b$ is at most $x/U^{10}$ and
+each of its possible values allows at most $x$ choices of the pair.
+Conversely, for a retained cofactor triple every prime solution of
+$up_1+vp_2=kp_3$ with $p_i\ge D$ and $gkp_3\le x$ gives an exact
+solution, by multiplicativity and the defining condition of
+$\mathcal H$. Each $p_i>\sqrt x$ for large $x$, so it is the unique
+prime above $\sqrt x$ in its entry. The cofactors and hence $g,u,v$
+are recovered uniquely. Thus we may count all these prime solutions
+with a total error $o(x^2/U^3)$.
+
+The integral solutions to the prime-variable equation are parameterized by
+\[
+ (p_1,p_2,p_3)=(h+vt,h-ut,h),\qquad (h,t)\in\mathbb Z^2,
+\]
+since $(u,v)=1$. Put $H=x/(gk)$. The convex region determined by
+$h\le H$ and the three lower bounds $p_i\ge D$ has area
+\[
+ \frac{(H-D)^2}{2}\left(\frac1u+\frac1v\right)
+ =\frac{x^2}{2g^2kuv}\left(1+O(U^{-10})\right).
+\]
+Indeed at height $h\in[D,H]$ the interval for $t$ runs from
+$(D-h)/v$ to $(h-D)/u$, and $D/H\le U^{-10}$.
+
+The three forms have pairwise independent linear parts over
+$\mathbb Q$. Modulo $p$ their zero sets are three distinct lines
+through the origin for $p\nmid uvk$. When $p\mid uvk$, exactly two
+distinct lines remain because $u,v,k$ are pairwise coprime.
+The complement of $j$ distinct lines has $(p-1)(p+1-j)$ points.
+Division by $p^2$ and normalization by $(1-1/p)^{-3}$ give exactly
+the local factors in $\mathcal S(u,v)$. The prime 2 divides $uvk$,
+so every factor is positive, and the product over $p\nmid uvk$
+converges to a positive number.
+
+Apply \eqref{eq:bienvenu} with $N=\lceil x\rceil$, $d=2$, $t=3$,
+$A=52$ and $B=11$. The region lies in $[-N,N]^2$, its area is
+$\gg x^2/U^{50}$, coefficients are $O(U^{10})$, and all form
+values lie in $[D,x]$. In particular they exceed $N^{9/10}$ for
+large $x$, and their logarithms equal $U+O(\log U)$ uniformly.
+The unweighted count for each retained triple is consequently
+\[
+ (1+o(1))\,\frac{x^2}{U^3}
+ \frac{\mathcal S(u,v)}{2g^2kuv},
+\]
+with an error relative to the displayed main term uniform in the
+retained triples.
+
+For each $\epsilon>0$ the product is $\ll_\epsilon (uvk)^\epsilon$.
+Indeed each exceptional factor $p/(p-1)$ is at most $p^\epsilon$
+outside a fixed finite set of primes, and the other factors are at
+most one. Taking $\epsilon=1/6$ and using $uvk\le k^3$, the full
+series is bounded by a constant times
+\[
+ \sum_{g\ge1}g^{-2}\sum_{k\ge2}k^{-1/2}
+ \sum_{u=1}^{k-1}\frac1{u(k-u)}
+ \ll\sum_{k\ge2}\frac{\log(2k)}{k^{3/2}}<\infty .
+\]
+We may therefore sum the uniform estimate and let $L$ increase with
+$x$. Positivity of the local factors gives $C_\sigma>0$ exactly
+when $\mathcal H$ is nonempty. Dividing $a,b$ by their gcd shows
+that this is equivalent to the stated equal-abundancy condition.
+
+Finally suppose $\mathcal H$ is empty. To obtain the asserted bound
+for any fixed $A$, take an integer $J>2A+20$. In the proof of
+Lemma~\ref{lem:hybrid}, use $U^J$ as the denominator cutoff,
+$\lfloor PR/U^J\rfloor$ as the Dirichlet height, and choose $Q$
+in $[U^{2J},2U^{2J}]$ by the same averaging argument. The exceptional
+count from $Q\mid\sigma(n)$ is $O(xU^{1-2J})$, and the other exceptional
+sets are $O_A(xU^{-A})$ by their displayed bounds. For $q>U^J$ the
+squared normalized rectangle bound is $O(U^{1-J})$. For $q\le U^J$
+the modulus is at most $2U^{3J}\le(\log P)^{6J+2}$. After partial
+summation the error per inner prime sum is
+$O_J(PU^{4J}\exp(-c_J U^{1/4}))$, and the main term is $O(P/Q)$.
+Summation over rectangles and cofactors costs $O(U^3)$ as in the
+lemma. This gives the bound $O_A(xU^{-A})$ in \eqref{eq:hybrid}.
+Orthogonality and the rank-two count now give
+$O_A(x^2U^{-A}+x^{13/10})$, as required.
+\end{proof}
+
+\begin{remark}[An error bound for computing the constant]
+Write $C_\sigma(Y)$ for the portion of the series with $gk\le Y$.
+For any integer $Y\ge2$, put $s=19/20$ and $V=\log Y$. Then
+\[
+ 0\le C_\sigma-C_\sigma(Y)
+ \le 12Y^{-s}\left(V+\frac{V^2}{2}+\frac{1+V}{s}+\frac1{s^2}\right).
+\]
+In fact $p/(p-1)\le p^{1/60}$ for $p\ge23$ (check $p=23$ and
+use monotonicity). The product of $p/(p-1)$ for primes $p\le19$
+is $323323/55296<6$. Thus $\mathcal S(u,v)\le 6(uvk)^{1/60}
+\le6 k^{1/20}$. Summing over $u$ as above bounds the tail by
+$6\sum_{gk>Y}g^{-2}(1+\log k)k^{-1-s}$. For $k\le Y$ the sum
+over $g>Y/k$ is at most $1/\lfloor Y/k\rfloor\le 2k/Y$.
+Use $k^{1-s}\le Y^{1-s}$ and integrate the decreasing function
+$(1+\log t)/t$ from $1$ to $Y$. For $k>Y$ use
+$\sum_g g^{-2}<2$ and integrate $(1+\log t)t^{-1-s}$ from $Y$
+to infinity. These two estimates give the displayed inequality.
+The exhaustive search gives $C_\sigma(10^8)=0$, hence
+$0\le C_\sigma<6.32\cdot10^{-5}$.
 \end{remark}
 
 \section{What remains open}\label{sec:open}
-The two estimates leave open whether $S(x)=x^{1+o(1)}$. Given
+Theorem~\ref{thm:limit} reduces positivity of the leading constant to
+the existence of a single equal-abundancy additive triple. Its existence
+would rule out near-linear growth. If the constant vanishes, the bounds
+above still leave open whether $S(x)=x^{1+o(1)}$. Given
 Theorem~\ref{thm:lower}, this amounts to asking whether
 $S(x)\ll_\varepsilon x^{1+\varepsilon}$ for every $\varepsilon>0$.
 For example, growth on the scale $x\exp(\sqrt{\log x})$ and growth on
