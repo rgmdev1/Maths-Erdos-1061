@@ -21,15 +21,18 @@
 
 \begin{document}
 \maketitle
+\begin{center}
+\small Research draft for independent review
+\end{center}
 \begin{abstract}
 Let $S(x)$ count ordered positive integer pairs $(a,b)$ with $a+b\le x$
-and $\sigma(a)+\sigma(b)=\sigma(a+b)$. For some absolute $\delta>0$,
-the number of such pairs with $\gcd(a,b)=3600$ is at least
-$x\exp((\log x)^\delta)$ for all sufficiently large $x$. This answers
-Erd\H{o}s's question whether $S(x)\sim Cx$ in the negative. The lower
-bound uses Li's ruling with its denominator fixed at one and quantitative
-Gowers norm estimates for the primes. In the other
-direction, $S(x)(\log x)^3/x^2$ admits an expansion to every fixed
+and $\sigma(a)+\sigma(b)=\sigma(a+b)$. Li's preprint~\cite{Li} gives a negative
+answer to Erd\H{o}s's question whether $S(x)\sim Cx$. We strengthen its
+lower bound at fixed gcd: for some absolute $\delta>0$, there are at
+least $x\exp((\log x)^\delta)$ solutions with $\gcd(a,b)=3600$ for all
+sufficiently large $x$. The proof uses Li's ruling with its denominator
+fixed at one and quantitative Gowers norm estimates for the primes.
+We also show that $S(x)(\log x)^3/x^2$ admits an expansion to every fixed
 order in $1/\log x$. Its limit is positive exactly when
 some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
 Whether such a triple exists remains open here.
@@ -124,7 +127,9 @@ Here $\chi$ denotes the indicator of the displayed condition. A system is admiss
 where $\Lambda'(m)=\log m$ for prime $m$ and $0$ otherwise. The implicit constant in the volume lower bound is fixed in each application. We invoke this theorem as a black box; its proof is not reproduced here.
 
 \subsection{An activated six-prime construction}\label{sec:construction}
-Put $(K_0,M_0,N_0)=3600(15,31,508)=(54000,111600,1828800)$. Direct calculation gives
+Following Li~\cite[Section~2]{Li}, put
+$(K_0,M_0,N_0)=3600(15,31,508)=(54000,111600,1828800)$.
+Direct calculation gives
 \begin{equation}\label{eq:abundancy}
 \frac{\sig(K_0)}{K_0}=\frac{\sig(M_0)}{M_0}=\frac{\sig(N_0)}{N_0}=\frac{806}{225}.
 \end{equation}
@@ -142,7 +147,8 @@ is a solution. Define the reduced core and perimeter by
 The six primes avoid the fixed prime divisors and are distinct, hence $(u,v)=1$.
 
 \subsection{Ruling planes and geometry}\label{sec:planes}
-For real $\alpha,\beta,\gamma$, define affine forms in $(r,s)$ by
+We use Li's affine forms~\cite[Section~3 and Appendix~A]{Li}.
+For real $\alpha,\beta,\gamma$ they are
 \begin{align*}
 x_1&=-1+(1/15-\beta)r-\gamma s,\\
 x_2&=-1-462\beta+(-462\beta^2-\beta)r+(\alpha-462\beta\gamma-\gamma)s,\\
@@ -207,7 +213,9 @@ Indeed, its numerator is congruent to $15y_1+31y_3-46$ modulo 508. As $15^{-1}\e
 \begin{equation}\label{eq:basis}y_3=m,\qquad y_1=274+235m+508n,\qquad(m,n)\in\Z^2.\end{equation}
 The change of coordinates $(m,n)\mapsto(r,s)$ has absolute determinant $15\cdot31\cdot508$. Its inverse sends $\mathcal R_T$ into $[-C_1T,C_1T]^2$ for an absolute $C_1$, and its pullback has area $\asymp T^2$. The six resulting affine forms $\psi_i(m,n)$ have integer coefficients and constants $O(Z^2)$, uniformly in the parameter box.
 
-For every $p\mid W$, the point $(y_1,y_3)=(0,3918)$ lies on \eqref{eq:lattice}. It gives
+For every $p\mid W$, Li's local witness~\cite[Lemma~4.3]{Li} at ruling
+denominator one gives the point $(y_1,y_3)=(0,3918)$ on \eqref{eq:lattice}.
+It yields
 \[(x_1,\ldots,x_6)\equiv(-1,-1,3917,-1,-1,239)\pmod p.\]
 For the sixth coordinate one must reduce its numerator modulo $W=508P_0$ before dividing by 508: the numerator is $508\cdot239$ modulo $W$. Both 3917 and 239 are coprime to $W$. This gives a simultaneous unit point at each $p\mid W$.
 
@@ -833,9 +841,9 @@ Conversely, assigning the two stated valuations gives the required
 relative indices by the formula for $F_z$.
 \end{proof}
 
-The same integer must be a repunit in all three bases when all
-three reduced entries are prime powers, and the three prescribed
-valuations then suffice. If one entry is $2$, the other two are
+When all three reduced entries are prime powers, the same integer
+must be a repunit in all three bases, and the three prescribed
+valuations then suffice. In this case, if one entry is $2$, the other two are
 odd and differ by two (the entries exceed one). One odd base
 $z$ is $3\bmod4$. From base $2$ we have $T\equiv2\bmod4$.
 In base $z$, an even sum $T=z+\cdots+z^{j-1}$ has an even number
@@ -1121,8 +1129,8 @@ exhaustive as well. Each recursive choice strictly increases $J$.
 The large-core search produces $42$ distinct unordered pairs and
 both completions fail for each. Every witness of height at most $X$
 strips to two members at most $X$, proving the claimed exclusion.
-The Python program \texttt{search\_odd\_abundancy.py} checks the core
-coordinates and completions. Its companion \texttt{search\_odd\_core\_height.cpp}
+The Python program \texttt{checks/search\_odd\_abundancy.py} checks the core
+coordinates and completions. Its companion \texttt{checks/search\_odd\_core\_height.cpp}
 enumerates the larger cores.
 \end{proof}
 
@@ -1650,8 +1658,8 @@ Goormaghtigh equation for given $x$ and $y$}, Indag. Math.
 Graduate Studies in Mathematics, vol.~203, American Mathematical Society, 2019.
 \href{https://doi.org/10.1090/gsm/203}{doi:10.1090/gsm/203}.
 \bibitem{Leng} J. Leng, \emph{Efficient equidistribution of nilsequences},
-\href{https://arxiv.org/abs/2312.10772}{arXiv:2312.10772}.
-\bibitem{Li} E. Li, \emph{A resolution of Erd\H{o}s Problem 1061 on the sum-of-divisors function}, arXiv:2606.25849, version 1, 24 June 2026, \url{https://arxiv.org/abs/2606.25849}.
+\href{https://arxiv.org/abs/2312.10772v5}{arXiv:2312.10772v5}.
+\bibitem{Li} E. Li, \emph{A resolution of Erd\H{o}s Problem 1061 on the sum-of-divisors function}, 24 June 2026, \href{https://arxiv.org/abs/2606.25849v1}{arXiv:2606.25849v1}.
 \bibitem{Matveev} E. M. Matveev, \emph{An explicit lower bound for a
 homogeneous rational linear form in the logarithms of algebraic numbers.
 II}, Izv. Math. \textbf{64} (2000),
@@ -1672,7 +1680,7 @@ Int. Math. Forum \textbf{8} (2013),
 \href{https://doi.org/10.12988/imf.2013.13042}{427--432}.
 \bibitem{TT} T. Tao and J. Ter\"av\"ainen, \emph{Quantitative bounds for
 Gowers uniformity of the M\"obius and von Mangoldt functions},
-\href{https://arxiv.org/abs/2107.02158}{arXiv:2107.02158}.
+\href{https://arxiv.org/abs/2107.02158v4}{arXiv:2107.02158v4}.
 \bibitem{vKM} R. von K\"anel and B. Matschke,
 \emph{Data for elliptic curves and classical Diophantine equations},
 \href{https://bmatschke.github.io/solving-classical-diophantine-equations/}{Table~1

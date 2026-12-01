@@ -1,18 +1,25 @@
 # Erdős Problem 1061
 
+**Research draft by Richard F. Gall.** [Read the manuscript (PDF)](erdos_1061_main.pdf) · [LaTeX source](erdos_1061_main.tex)
+
 Let $S(x)$ count ordered positive integer pairs $(a,b)$ with
 $a+b\le x$ and $\sigma(a)+\sigma(b)=\sigma(a+b)$, where
 $\sigma(n)$ is the sum of the positive divisors of $n$.
 Erdős asked whether $S(x)\sim cx$ for a positive constant $c$.
+Eric Li's preprint gives a negative answer and already implies that
+the count with gcd exactly 3600 grows faster than $x(\log x)^R$ for
+every fixed $R$. See [Li's preprint, Theorems 1.1 and 1.3](https://arxiv.org/abs/2606.25849v1)
+and the [Erdős Problems discussion](https://www.erdosproblems.com/forum/thread/1061).
 
-The [main research draft](erdos_1061_main.pdf) develops a
-fixed-gcd version of [Eric Li's proposed disproof](https://arxiv.org/abs/2606.25849).
-It derives $S(x)\ge x\exp((\log x)^\delta)$ for some fixed
-$\delta>0$ and all sufficiently large $x$, even counting only pairs
-with greatest common divisor 3600.
-It also gives an argument that $S(x)(\log x)^3/x^2$ tends to an
-explicit nonnegative constant. The constant is positive exactly when
-some $a,b,a+b$ have the same abundancy index $\sigma(n)/n$.
+## Results in the draft
+
+Section 2 fixes the denominator in Li's ruling at one and strengthens
+the lower bound at gcd 3600 to $x\exp((\log x)^\delta)$ for some fixed
+$\delta>0$ and all sufficiently large $x$.
+
+Sections 3 and 4 derive an explicit nonnegative limit for
+$S(x)(\log x)^3/x^2$. The limit is positive exactly when some $a,b,a+b$
+have the same abundancy index $\sigma(n)/n$.
 Section 4 gives an expansion in inverse powers of $\log x$ to every
 fixed order. If the leading constant is positive, the rescaled count
 approaches it from above.
@@ -21,6 +28,7 @@ $S(x)\ll x^2\exp(-\sqrt{\log x\,\log\log x}/200)$.
 A search using the two odd entries after division by the common gcd
 excludes every such triple with $a+b\le 10^{15}$. This bounds the
 leading constant above by $4.52\times10^{-11}$.
+
 Section 4 also counts the equal-index triples themselves. Their number
 up to sum $x$ is $\kappa x+O_\epsilon(x^{3/7+\epsilon})$, where
 $\kappa$ is positive exactly when a witness exists.
@@ -31,14 +39,6 @@ these three reduced entries must have $a+b>2.5\times10^{62}$.
 Such a witness at any height would give a new solution to the
 Goormaghtigh equation. Witnesses involving five or more primes
 remain possible above the unrestricted $10^{15}$ search bound.
-The exact order of growth remains unresolved, and the manuscript awaits
-independent review. See the [public problem record](https://www.erdosproblems.com/1061).
-
-Section 6 gives a five-prime family with gcd 3600. Its count is at most
-a constant times $x^{3/2}/(\log x)^5$. A matching lower bound for this
-family would follow from the multivariate Bateman–Horn conjecture for
-four specified linear polynomials and one quadratic polynomial. The
-simultaneous-prime lower bound remains conjectural.
 
 Section 5 gives a sharp count when the prime factors of $a/g$, $b/g$
 and $(a+b)/g$ belong to a fixed finite set, where $g=\gcd(a,b)$ can
@@ -50,14 +50,29 @@ $c_2x+O(\log x/\log\log x)$ with $c_2=0.4274760656063457\ldots$.
 The coefficient is an explicit sum over primes of the form $2^r\pm1$,
 with one extra term from the consecutive prime powers 8 and 9.
 
-The [fixed-denominator note](erdos_1061_fixed_denominator.pdf) and
-[earlier upper-bound note](erdos_1061_growing_dimension_upper_bound.pdf)
-give background. Each PDF has a corresponding TeX source.
+Section 6 gives a five-prime family with gcd 3600. Its count is at most
+a constant times $x^{3/2}/(\log x)^5$. A matching lower bound for this
+family would follow from the multivariate Bateman–Horn conjecture for
+four specified linear polynomials and one quadratic polynomial.
+
+The exact order of growth and the existence of an additive triple with
+equal abundancy indices remain open in the draft. The manuscript awaits
+independent review. [Public problem record](https://www.erdosproblems.com/1061)
 
 ## Reproducing the checks
 
-These three Python scripts use SymPy to check the algebra in the lower-bound
-construction. Run them from the repository root with SymPy installed.
+Run the commands from the repository root. The Python checks were tested
+with Python 3.12 and SymPy 1.14.0. Install SymPy in a virtual environment
+for the algebra and factorization checks.
+
+~~~sh
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install sympy==1.14.0
+~~~
+
+These three scripts verify exact identities used in the lower-bound
+construction.
 
 ~~~sh
 python3 checks/check_li_algebra.py
@@ -101,7 +116,9 @@ python3 checks/search_abundancy_by_factors.py --primitive-pairs build/search_pri
 For the $10^{15}$ bound, the Python search handles odd friendly pairs
 whose squarefull parts are both at most $10^{11}$, with no limit on
 their squarefree factors. The C++ search covers larger squarefull parts
-up to the stated height. Python checks both possible completions of
+up to the stated height and uses 128-bit integer arithmetic through the
+`__uint128_t` extension available in GCC and Clang on 64-bit targets.
+Python checks both possible completions of
 each pair. The two searches return 2,999 and 42 primitive pairs,
 respectively, and zero witnesses.
 
@@ -139,10 +156,20 @@ the Python standard library.
 python3 checks/check_repunit_height.py
 ~~~
 
-To rebuild the main PDF in the build directory, run the following
-command with Tectonic installed.
+## Manuscripts
+
+The two historical notes document earlier approaches. The main draft
+contains the current bounds and their proofs.
+
+- Fixed-denominator construction ([PDF](erdos_1061_fixed_denominator.pdf), [LaTeX](erdos_1061_fixed_denominator.tex))
+- Growing-dimension upper bound ([PDF](erdos_1061_growing_dimension_upper_bound.pdf), [LaTeX](erdos_1061_growing_dimension_upper_bound.tex))
+
+To rebuild all three PDFs into `build/`, use Tectonic. The checked-in
+sources were tested with Tectonic 0.17.0.
 
 ~~~sh
 mkdir -p build
-tectonic -o build erdos_1061_main.tex
+for source in erdos_1061_*.tex; do
+  tectonic -o build "$source" || exit 1
+done
 ~~~
